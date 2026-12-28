@@ -1234,7 +1234,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.70.00";
+var APP_VERSION = "1.70.01";
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -2390,7 +2390,7 @@ window.app={editProduct:editProduct,deleteProduct:deleteProduct,restoreProduct:r
 
 
 /* MITRA EXPERIENCE: Tehran clock, Iranian calendar, interactions and privacy */
-var mitraSoundEnabled=false,mitraAudioContext=null,mitraIdleTimer=null,mitraLastActivity=Date.now(),mitraPrivacyEnabled=true;
+var mitraSoundEnabled=false,mitraAudioContext=null,mitraIdleTimer=null,mitraLastActivity=Date.now(),mitraPrivacyEnabled=true,mitraLastUiToneAt=0;
 var MITRA_IRAN_EVENTS=[
  {m:1,d:1,n:"نوروز؛ آغاز سال نو خورشیدی",i:"🌱"},{m:1,d:2,n:"تعطیلات نوروز",i:"🌿"},{m:1,d:3,n:"تعطیلات نوروز",i:"🌸"},{m:1,d:4,n:"تعطیلات نوروز",i:"🌷"},
  {m:1,d:12,n:"روز جمهوری اسلامی ایران",i:"🇮🇷"},{m:1,d:13,n:"سیزده‌بدر؛ روز طبیعت",i:"🌳"},
@@ -2462,6 +2462,7 @@ function mitraInitMagneticAndRipple(){
  document.addEventListener("click",function(e){var el=e.target.closest(".btn,.icon-btn,.quick-btn,.chart-tab");if(!el)return;var rect=el.getBoundingClientRect();el.style.setProperty("--ripple-x",(e.clientX-rect.left)+"px");el.style.setProperty("--ripple-y",(e.clientY-rect.top)+"px");el.classList.remove("mitra-ripple");void el.offsetWidth;el.classList.add("mitra-ripple");setTimeout(function(){el.classList.remove("mitra-ripple");},600);if(mitraSoundEnabled)mitraPlayUiTone();});
 }
 function mitraPlayUiTone(kind){
+ if(Date.now()-mitraLastUiToneAt<180)return;mitraLastUiToneAt=Date.now();
  try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!mitraAudioContext)mitraAudioContext=new AC();if(mitraAudioContext.state==="suspended")mitraAudioContext.resume();var osc=mitraAudioContext.createOscillator(),gain=mitraAudioContext.createGain();osc.type="sine";var base=kind==="err"?390:kind==="warn"?510:kind==="ok"?760:660;osc.frequency.setValueAtTime(base,mitraAudioContext.currentTime);osc.frequency.exponentialRampToValueAtTime(base*1.22,mitraAudioContext.currentTime+.07);gain.gain.setValueAtTime(.0001,mitraAudioContext.currentTime);gain.gain.exponentialRampToValueAtTime(.035,mitraAudioContext.currentTime+.012);gain.gain.exponentialRampToValueAtTime(.0001,mitraAudioContext.currentTime+.12);osc.connect(gain);gain.connect(mitraAudioContext.destination);osc.start();osc.stop(mitraAudioContext.currentTime+.13);}catch(error){console.warn("UI sound unavailable",error);}
 }
 function mitraLayoutStorageKey(){return "mitra_dashboard_layout_"+String(currentUser&&currentUser.id||"local");}
@@ -2535,7 +2536,7 @@ async function showFirstVisitUpdateNotice(){
   var close=document.getElementById("updateWelcomeClose");
   if(!modal||!close)return;
   var notes={
-    "1.70.00":[ "بازطراحی یکپارچه با ترکیب Cyber Future، Apple Vision و Royal Glass؛ نورهای هولوگرافیک، شیشه‌های چندلایه و عمق سه‌بعدی.", "افکت‌های تعاملی جدید: شمارنده‌های پویا، دکمه‌های مغناطیسی، موج لمس، انتقال نرم صفحات و انیمیشن آیکون‌ها.", "ساعت و تاریخ شمسی زنده بر اساس منطقه زمانی رسمی ایران، خوشامدگویی پویا و مرکز فرماندهی قابل‌چیدمان.", "نبض فعالیت و حلقه‌های سلامت موجودی به‌صورت زنده، همراه با تقویم جشن‌ها و مناسبت‌های ایرانی.", "افکت‌های مناسبتی نوروز، یلدا، مهرگان و سده؛ صدای رابط اختیاری و پرده حریم خصوصی پس از بی‌کاری." ],
+    "1.70.01":[ "بازطراحی یکپارچه با ترکیب Cyber Future، Apple Vision و Royal Glass؛ نورهای هولوگرافیک، شیشه‌های چندلایه و عمق سه‌بعدی.", "افکت‌های تعاملی جدید: شمارنده‌های پویا، دکمه‌های مغناطیسی، موج لمس، انتقال نرم صفحات و انیمیشن آیکون‌ها.", "ساعت و تاریخ شمسی زنده بر اساس منطقه زمانی رسمی ایران، خوشامدگویی پویا و مرکز فرماندهی قابل‌چیدمان.", "نبض فعالیت و حلقه‌های سلامت موجودی به‌صورت زنده، همراه با تقویم جشن‌ها و مناسبت‌های ایرانی.", "افکت‌های مناسبتی نوروز، یلدا، مهرگان و سده؛ صدای رابط اختیاری و پرده حریم خصوصی پس از بی‌کاری." ],
     "1.69.99":[ "اضافه شدن ۵ تم رنگی جدید؛ مجموع تم‌ها به ۱۶ رسید.", "هماهنگ‌سازی رنگ اجزای سایت با تم انتخابی و بازطراحی سطوح با Liquid Glass و Glassmorphism.", "افزودن افکت سه‌بعدی ملایم به کارت‌های کلیدی با رعایت تجربه موبایل و کاهش حرکت." ],
     "1.69.98":[ "رفع خطای شروع زودهنگام اتصال؛ ورود تا آماده‌شدن کتابخانه Supabase صبر می‌کند.", "نمایش دلیل دقیق‌تر خطای اتصال برای عیب‌یابی." ],
     "1.69.97":[ "اضافه شدن ۱۱ تم رنگی قابل انتخاب در تنظیمات؛ رنگ بخش‌های اصلی و فرم‌ها هماهنگ می‌شود.", "بارگذاری کتابخانه اتصال Supabase به‌صورت غیرمسدودکننده انجام می‌شود." ],
