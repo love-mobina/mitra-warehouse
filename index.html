@@ -774,7 +774,7 @@ body.perf #christmasDecor .christmas-snowflake{display:none!important}
             <div class="grid3">
               <div class="field"><label>نام کالا <span class="req">*</span></label><input class="input" name="name" required=""><div class="err-msg"></div></div>
               <div class="field"><label>برند <span class="req">*</span></label><select class="select" name="brand" required><option value="">در حال دریافت برندهای موجود...</option></select><div class="err-msg"></div></div>
-              <div class="field"><label>سایز <span class="req">*</span></label><select class="select" name="size" required><option value="">ابتدا برند را انتخاب کنید...</option></select><div class="err-msg"></div></div>
+              <div class="field"><label>سایز <span class="req">*</span></label><select class="select" name="size" required><option value="">ابتدا برند را انتخاب کنید...</option></select><div class="err-msg"></div></div><div class="hint" id="incomingStockInfo" style="grid-column:1/-1;margin-top:-8px"></div>
             </div>
             <div class="grid3">
               <div class="field"><label>تعداد <span class="req">*</span></label><input class="input" name="quantity" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" min="1" step="1" value="1" required=""><div class="err-msg"></div></div>
@@ -928,7 +928,7 @@ body.perf #christmasDecor .christmas-snowflake{display:none!important}
             <div class="support-info"><span>شماره تماس</span><strong dir="ltr">09045455385</strong></div>
             <a class="btn btn-primary support-call" href="tel:09045455385">تماس با پشتیبانی</a>
           </div>
-          <div class="card glass support-note"><h3>چه مواردی را گزارش کنیم؟</h3><ul><li>مشکل در ورود یا خروج کالا</li><li>مغایرت تعداد موجودی</li><li>خطا در همگام‌سازی اطلاعات</li><li>مشکل در بارگذاری یا مشاهده تصاویر<li>شماره نسخه نمایش‌داده‌شده در فوتر با نسخه واقعی برنامه هماهنگ شد.</li></ul><p class="muted">هنگام تماس، نام بخش و متن خطایی که مشاهده می‌کنید را اعلام کنید تا سریع‌تر راهنمایی شوید.</p></div>
+          <div class="card glass support-note"><h3>چه مواردی را گزارش کنیم؟</h3><ul><li>مشکل در ورود یا خروج کالا</li><li>مغایرت تعداد موجودی</li><li>خطا در همگام‌سازی اطلاعات</li><li>مشکل در بارگذاری یا مشاهده تصاویر<li>کالاهایی که موجودی‌شان صفر شود از فهرست موجودی خارج می‌شوند و فقط هنگام ثبت ورود با وضعیت «ناموجود» دیده می‌شوند.</li><li>ثبت ورود برای کالای ناموجود، همان کالا را دوباره به موجودی فعال برمی‌گرداند.</li></ul><p class="muted">هنگام تماس، نام بخش و متن خطایی که مشاهده می‌کنید را اعلام کنید تا سریع‌تر راهنمایی شوید.</p></div>
         </div>
       </section>
 
@@ -979,7 +979,7 @@ body.perf #christmasDecor .christmas-snowflake{display:none!important}
           </div>
         </div>
       </section>
-      <footer class="app-footer">Designed by Hossein · MITRA WAREHOUSE <span id="footerVersion">1.69.94</span></footer>
+      <footer class="app-footer">Designed by Hossein · MITRA WAREHOUSE <span id="footerVersion">1.69.95</span></footer>
     </main>
     <button type="button" class="floating-support" id="floatingSupportBtn" aria-label="رفتن به پشتیبانی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5Z"></path><path d="M8 12h8M8 8.5h5"></path></svg><span>پشتیبانی</span></button>
   </div>
@@ -1055,7 +1055,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.69.94";
+var APP_VERSION = "1.69.95";
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -1290,6 +1290,11 @@ function productKey(n,b,s){ return ((n||"").trim().toLowerCase()+"|"+(b||"").tri
 async function findProduct(name,brand,size){
   var all=await dbGetAll("products"); var key=productKey(name,brand,size);
   for(var i=0;i<all.length;i++){ if(productKey(all[i].name,all[i].brand,all[i].size)===key) return all[i]; }
+  return null;
+}
+async function findArchivedProduct(name,brand,size){
+  var all=await dbGetAll("recycleBin"),key=productKey(name,brand,size);
+  for(var i=0;i<all.length;i++){if(all[i].zeroStockArchived&&productKey(all[i].name,all[i].brand,all[i].size)===key)return all[i];}
   return null;
 }
 function statusOf(p){ if(!p||p.quantity<=0) return "err"; if(p.minimumStock&&p.quantity<=p.minimumStock) return "warn"; return "ok"; }
@@ -1559,6 +1564,9 @@ function uniqueStockValues(products,key,brand){
     if(!v||seen[v])return false;seen[v]=true;return true;
   }).sort(function(a,b){return a.localeCompare(b,"fa",{numeric:true});});
 }
+function uniqueChoiceValues(products,key,brand){
+  var seen={};return products.filter(function(p){return !brand||String(p.brand||"")===brand;}).map(function(p){return String(p[key]||"").trim();}).filter(function(v){if(!v||seen[v])return false;seen[v]=true;return true;}).sort(function(a,b){return a.localeCompare(b,"fa",{numeric:true});});
+}
 function fillSelect(select,label,values,selected){
   if(!select)return;
   var list=values.slice();
@@ -1573,14 +1581,26 @@ async function loadInventoryChoices(){
 }
 async function refreshIncomingChoices(){
   var form=document.getElementById("incomingForm");if(!form)return;
-  var data=await loadInventoryChoices(),brand=form.elements.brand,size=form.elements.size,selectedBrand=brand.value,selectedSize=size.value;
-  form._mitraChoiceProducts=data.products;
-  fillSelect(brand,"برند",data.brands,selectedBrand);
-  fillSelect(size,"سایز",uniqueStockValues(data.products,"size",brand.value),selectedSize);
+  var data=await loadInventoryChoices(),archived=(await dbGetAll("recycleBin")).filter(function(p){return p.zeroStockArchived;}),choices=data.products.concat(archived),brand=form.elements.brand,size=form.elements.size,selectedBrand=brand.value,selectedSize=size.value;
+  form._mitraChoiceProducts=choices;
+  fillSelect(brand,"برند",uniqueChoiceValues(choices,"brand"),selectedBrand);
+  fillSelect(size,"سایز",uniqueChoiceValues(choices,"size",brand.value),selectedSize);
   if(!brand.dataset.choiceBound){
-    brand.addEventListener("change",function(){fillSelect(size,"سایز",uniqueStockValues(form._mitraChoiceProducts||[],"size",brand.value),"");});
+    brand.addEventListener("change",function(){fillSelect(size,"سایز",uniqueChoiceValues(form._mitraChoiceProducts||[],"size",brand.value),"");updateIncomingAvailability(form);});
+    form.elements.name.addEventListener("input",function(){updateIncomingAvailability(form);});
+    size.addEventListener("change",function(){updateIncomingAvailability(form);});
     brand.dataset.choiceBound="1";
   }
+  updateIncomingAvailability(form);
+}
+async function updateIncomingAvailability(form){
+  var el=document.getElementById("incomingStockInfo");if(!el||!form)return;
+  var name=form.elements.name.value.trim(),brand=form.elements.brand.value,size=form.elements.size.value;
+  if(!name||!brand||!size){el.textContent="";return;}
+  var active=await findProduct(name,brand,size);
+  if(active){el.textContent="موجودی فعلی: "+toFa(active.quantity||0);return;}
+  var archived=await findArchivedProduct(name,brand,size);
+  el.textContent=archived?"ناموجود — با ثبت ورود، کالا دوباره به فهرست موجودی برمی‌گردد.":"";
 }
 async function openProductModal(product){
   var p=product||{name:"",brand:"",size:"",quantity:"",minimumStock:"",notes:""};
@@ -1656,12 +1676,16 @@ on("incomingForm","submit",async function(e){
   if(!size){showFieldError(f.size,"سایز الزامی است.");return;}
   if(quantity<=0){showFieldError(f.quantity,"تعداد باید بزرگتر از صفر باشد.");return;}
   var existing=notes?null:await findProduct(name,brand,size);
+  if(!existing&&!notes)existing=await findArchivedProduct(name,brand,size);
   if(existing){
-    confirmModal("این کالا قبلاً ثبت شده است.","کالای «"+escapeHtml(name)+" "+escapeHtml(brand)+" "+escapeHtml(size)+"» در انبار موجود است.<br><br>موجودی فعلی: <b>"+toFa(existing.quantity)+"</b><br>تعداد ورودی: <b>"+toFa(quantity)+"</b><br>موجودی جدید: <b>"+toFa(existing.quantity+quantity)+"</b><br><br>آیا می‌خواهید تعداد جدید به موجودی فعلی اضافه شود؟","تأیید و افزایش موجودی",async function(){
+    var wasArchived=!!existing.zeroStockArchived;
+    var confirmTitle=wasArchived?"این کالا ناموجود است.":"این کالا قبلاً ثبت شده است.";
+    var confirmBody=wasArchived?"کالای «"+escapeHtml(name)+" "+escapeHtml(brand)+" "+escapeHtml(size)+"» در حال حاضر ناموجود است.<br><br>با ثبت این ورود، دوباره به موجودی فعال اضافه می‌شود.<br>تعداد ورودی: <b>"+toFa(quantity)+"</b>":"کالای «"+escapeHtml(name)+" "+escapeHtml(brand)+" "+escapeHtml(size)+"» در انبار موجود است.<br><br>موجودی فعلی: <b>"+toFa(existing.quantity)+"</b><br>تعداد ورودی: <b>"+toFa(quantity)+"</b><br>موجودی جدید: <b>"+toFa(existing.quantity+quantity)+"</b><br><br>آیا می‌خواهید تعداد جدید به موجودی فعلی اضافه شود؟";
+    confirmModal(confirmTitle,confirmBody,wasArchived?"فعال‌سازی و ثبت ورود":"تأیید و افزایش موجودی",async function(){
       try{
-        existing.updatedAt=now();
-        await commitMovement("incoming",existing,quantity,notes,f,{});
-        toast("ورود کالا با تأیید سرور ثبت شد.","ok"); f.reset(); renderRecent("incoming"); if(currentView==="dashboard") renderDashboard();
+        var seed=Object.assign({},existing);delete seed.deletedAt;delete seed.zeroStockArchived;seed.updatedAt=now();
+        await commitMovement("incoming",seed,quantity,notes,f,{});
+        toast(wasArchived?"کالای ناموجود دوباره به موجودی اضافه شد.":"ورود کالا با تأیید سرور ثبت شد.","ok"); f.reset(); document.getElementById("incomingStockInfo").textContent=""; await refreshIncomingChoices();renderInventory();renderRecent("incoming"); if(currentView==="dashboard") renderDashboard();
       }catch(err){console.error("Incoming movement:",err);toast("ثبت ورود ناموفق بود: "+(err.message||"خطای سرور"),"err");}
     },{gold:true});
   } else {
@@ -1669,7 +1693,7 @@ on("incomingForm","submit",async function(e){
     prod.quantity=0;
     try{
       await commitMovement("incoming",prod,quantity,notes,f,{});
-      toast("کالای جدید و موجودی آن با تأیید سرور ثبت شد.","ok"); f.reset(); renderRecent("incoming"); if(currentView==="dashboard") renderDashboard();
+      toast("کالای جدید و موجودی آن با تأیید سرور ثبت شد.","ok"); f.reset(); document.getElementById("incomingStockInfo").textContent=""; await refreshIncomingChoices();renderInventory();renderRecent("incoming"); if(currentView==="dashboard") renderDashboard();
     }catch(err){console.error("Incoming movement:",err);toast("ثبت ورود ناموفق بود: "+(err.message||"خطای سرور"),"err");}
   }
 });
@@ -1870,7 +1894,7 @@ document.querySelectorAll("[data-inbox-filter]").forEach(function(b){b.addEventL
 
 /* RECYCLE */
 async function renderRecycle(){
-  var items=await dbGetAll("recycleBin"); items.sort(function(a,b){return (b.deletedAt||0)-(a.deletedAt||0);});
+  var items=(await dbGetAll("recycleBin")).filter(function(p){return !p.zeroStockArchived;}); items.sort(function(a,b){return (b.deletedAt||0)-(a.deletedAt||0);});
   var tbody=document.getElementById("recTbody"),cards=document.getElementById("recCards"),empty=document.getElementById("recEmpty");
   if(items.length===0){ tbody.innerHTML=""; cards.innerHTML=""; empty.style.display="block"; return; }
   empty.style.display="none";
