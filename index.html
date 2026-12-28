@@ -1018,7 +1018,7 @@ body[data-theme]:not([data-theme="default"]) .nav-item.active{background:color-m
           </div>
         </div>
       </section>
-      <footer class="app-footer">Designed by Hossein · MITRA WAREHOUSE <span id="footerVersion">1.69.97</span></footer>
+      <footer class="app-footer">Designed by Hossein · MITRA WAREHOUSE <span id="footerVersion">1.69.98</span></footer>
     </main>
     <button type="button" class="floating-support" id="floatingSupportBtn" aria-label="رفتن به پشتیبانی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5Z"></path><path d="M8 12h8M8 8.5h5"></path></svg><span>پشتیبانی</span></button>
   </div>
@@ -1094,7 +1094,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.69.97";
+var APP_VERSION = "1.69.98";
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -1212,8 +1212,21 @@ function getRecordId(store,val){
   if(store==="settings") return String(val.key);
   return String(val.id);
 }
+async function waitForSupabaseLibrary(){
+  if(window.supabase&&window.supabase.createClient)return;
+  await new Promise(function(resolve,reject){
+    var timer=setTimeout(function(){reject(new Error("کتابخانه Supabase از CDN بارگذاری نشد؛ اتصال اینترنت یا دسترسی به cdn.jsdelivr.net را بررسی کنید."));},15000);
+    function ready(){
+      clearTimeout(timer);
+      if(window.supabase&&window.supabase.createClient)resolve();
+      else reject(new Error("کتابخانه Supabase بارگذاری نشد؛ CDN در دسترس نیست."));
+    }
+    if(document.readyState==="complete")ready();
+    else window.addEventListener("load",ready,{once:true});
+  });
+}
 async function openDB(){
-  if(!window.supabase||!window.supabase.createClient) throw new Error("کتابخانه اتصال به سرور بارگذاری نشد.");
+  await waitForSupabaseLibrary();
   sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
     auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
   });
@@ -2264,6 +2277,7 @@ async function showFirstVisitUpdateNotice(){
   var close=document.getElementById("updateWelcomeClose");
   if(!modal||!close)return;
   var notes={
+    "1.69.98":[ "رفع خطای شروع زودهنگام اتصال؛ ورود تا آماده‌شدن کتابخانه Supabase صبر می‌کند.", "نمایش دلیل دقیق‌تر خطای اتصال برای عیب‌یابی." ],
     "1.69.97":[ "اضافه شدن ۱۱ تم رنگی قابل انتخاب در تنظیمات؛ رنگ بخش‌های اصلی و فرم‌ها هماهنگ می‌شود.", "بارگذاری کتابخانه اتصال Supabase به‌صورت غیرمسدودکننده انجام می‌شود." ],
     "1.69.96":[
       "تنظیمات به میانبر دانلود بکاپ کامل و بازیابی بکاپ مجهز شد.",
@@ -2293,7 +2307,7 @@ openDB().then(async function(){
   if(p){ p.className="status-pill online"; p.querySelector("span:last-child").textContent="آنلاین"; }
   await showFirstVisitUpdateNotice();
 }).catch(function(err){
-  console.error(err); showAuthGate("اتصال به دیتابیس برقرار نشد. تنظیمات پروژه و اجرای SQL را بررسی کن.");
+  console.error("MITRA startup/database:",err); showAuthGate("اتصال کامل نشد: "+(err&&err.message?err.message:"خطای ناشناخته")+". اینترنت و تنظیمات Supabase را بررسی کنید.");
 });
 
 })();
