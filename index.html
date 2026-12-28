@@ -1066,7 +1066,7 @@ var FA_DIGITS = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
 
 function uid(){ return Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8); }
 function now(){ return Date.now(); }
-function clamp(n){ var s=normalizeDigits(n).trim(); return /^-?\\d+$/.test(s)?Number(s):0; }
+function clamp(n){ var s=normalizeDigits(n).trim(); return /^-?\d+$/.test(s)?Number(s):0; }
 function escapeHtml(s){ if(s==null)return ""; return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 function toFa(n){ return String(n).replace(/[0-9]/g,function(d){return FA_DIGITS[+d];}); }
 function normalizeDigits(s){
