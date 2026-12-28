@@ -1681,9 +1681,12 @@ async function renderRecent(type){
   el.innerHTML=list.map(function(t){
     var tag=t.type==="incoming"?'<span class="tag in">ورود</span>':'<span class="tag out">خروج</span>';
     var extra=t.notes?'<div class="hint">توضیحات: '+escapeHtml(t.notes)+'</div>':"";
-    var hideButton=canManageRecent()?'<button type="button" class="btn btn-ghost btn-sm" onclick="app.hideRecent(\\''+t.id+'\\',\\''+type+'\\')">حذف از نمایش</button>':"";
+    var hideButton=canManageRecent()?'<button type="button" class="btn btn-ghost btn-sm" data-hide-recent="'+escapeHtml(t.id)+'" data-hide-type="'+type+'">حذف از نمایش</button>':"";
     return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div><div style="font-weight:600">'+escapeHtml(t.productName)+' '+escapeHtml(t.brand)+' <span class="muted">'+escapeHtml(t.size)+'</span></div>'+extra+'</div><div style="text-align:left;flex-shrink:0">'+tag+' <b style="margin-right:6px">'+toFa(t.quantity)+'</b><div class="hint">'+formatJalali(t.timestamp,true)+'</div>'+hideButton+'</div></div>';
   }).join("");
+  el.querySelectorAll("[data-hide-recent]").forEach(function(button){
+    button.addEventListener("click",function(){hideRecent(button.getAttribute("data-hide-recent"),button.getAttribute("data-hide-type"));});
+  });
 }
 
 /* OUTGOING */
