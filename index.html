@@ -751,8 +751,8 @@ body.perf #christmasDecor .christmas-snowflake{display:none!important}
         <div class="card glass">
           <div class="filter-bar">
             <div class="field"><label>نام کالا</label><input class="input" id="fName" placeholder="جستجو..."></div>
-            <div class="field"><label>برند</label><input class="input" id="fBrand" placeholder="جستجو..."></div>
-            <div class="field"><label>سایز</label><input class="input" id="fSize" placeholder="جستجو..."></div>
+            <div class="field"><label>برند</label><select class="select" id="fBrand"><option value="">همه برندها</option></select></div>
+            <div class="field"><label>سایز</label><select class="select" id="fSize"><option value="">همه سایزها</option></select></div>
             <div class="field"><label>وضعیت</label><select class="select" id="fStatus"><option value="">همه</option><option value="ok">موجود</option><option value="warn">کم‌موجود</option><option value="err">ناموجود</option></select></div>
           </div>
           <div class="table-wrap">
@@ -1481,16 +1481,29 @@ function drawStatusChart(products){
 /* INVENTORY */
 var invPage=1, invFiltered=[], invFilters={name:"",brand:"",size:"",status:""};
 on("addProductBtn","click",function(){ openProductModal(null); });
-["fName","fBrand","fSize","fStatus"].forEach(function(id){
-  on(id,"input",function(){
-    invFilters.name=document.getElementById("fName").value.trim().toLowerCase();
+on("fName","input",function(){
+  invFilters.name=document.getElementById("fName").value.trim().toLowerCase();invPage=1;renderInventory();
+});
+["fBrand","fSize","fStatus"].forEach(function(id){
+  on(id,"change",function(){
     invFilters.brand=document.getElementById("fBrand").value.trim().toLowerCase();
     invFilters.size=document.getElementById("fSize").value.trim().toLowerCase();
-    invFilters.status=document.getElementById("fStatus").value; invPage=1; renderInventory();
+    invFilters.status=document.getElementById("fStatus").value;invPage=1;renderInventory();
   });
 });
+function setInventoryFilterOptions(select,values,placeholder,selected){
+  var html='<option value="">'+placeholder+'</option>'+values.map(function(v){return '<option value="'+escapeHtml(v)+'">'+escapeHtml(v)+'</option>';}).join("");
+  select.innerHTML=html;select.value=selected&&values.indexOf(selected)>=0?selected:"";
+}
 async function renderInventory(){
   var products=await dbGetAll("products"); products.sort(function(a,b){return (b.updatedAt||0)-(a.updatedAt||0);});
+  var inStock=products.filter(function(p){return Number(p.quantity||0)>0;});
+  var brands=uniqueStockValues(inStock,"brand"),sizes=uniqueStockValues(inStock,"size");
+  var brandSelect=document.getElementById("fBrand"),sizeSelect=document.getElementById("fSize");
+  var selectedBrand=brandSelect.value||invFilters.brand,selectedSize=sizeSelect.value||invFilters.size;
+  setInventoryFilterOptions(brandSelect,brands,"همه برندها",selectedBrand);
+  setInventoryFilterOptions(sizeSelect,uniqueStockValues(inStock,"size",brandSelect.value),"همه سایزها",selectedSize);
+  invFilters.brand=brandSelect.value.toLowerCase();invFilters.size=sizeSelect.value.toLowerCase();
   invFiltered=products.filter(function(p){
     if(invFilters.name&&(p.name||"").toLowerCase().indexOf(invFilters.name)<0) return false;
     if(invFilters.brand&&(p.brand||"").toLowerCase().indexOf(invFilters.brand)<0) return false;
