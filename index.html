@@ -775,6 +775,31 @@ body.perf .mitra-widget{backdrop-filter:none;-webkit-backdrop-filter:none}
 .toast.ok .ic{animation:mitraSuccessPop .58s cubic-bezier(.16,1,.3,1)}
 @keyframes mitraSuccessPop{0%{transform:scale(.35) rotate(-35deg);opacity:.2}65%{transform:scale(1.22) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0)}}
 
+
+/* MITRA 1.70.03 — mobile rendering stability and fast navigation */
+body::before{display:none!important;animation:none!important;filter:none!important}
+.view{animation:none!important;filter:none!important;transform:none!important}
+@media (max-width:760px), (pointer:coarse){
+  html,body{background-attachment:scroll!important;scroll-behavior:auto!important}
+  body{background-image:linear-gradient(145deg,var(--bg),var(--bg2))!important}
+  body::before{display:none!important}
+  .glass,.modal,.status-pill,.mitra-widget,.bottom-nav,.sidebar,.topbar,
+  .input,select,textarea,.modal-overlay,.mandatory-update-overlay{
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important
+  }
+  .view,.view.active,.inbox-item,.modal-overlay.show .modal,.toast{
+    animation:none!important;filter:none!important
+  }
+  .view{transition:none!important;transform:none!important}
+  .glass::after,.stat-card::after{filter:none!important}
+  .photo-card img,.btn,.icon-btn,.nav-item,.bn-item,.quick-btn,.chart-tab,.ic{
+    transition:none!important;filter:none!important
+  }
+  .mitra-widget{transition:none!important}
+  .mitra-widget::before{display:none!important}
+  .stat-card,.quick-btn,.glass{transform:none!important}
+}
+
 </style>
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -1233,7 +1258,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.70.02";
+var APP_VERSION = "1.70.03";
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -1533,7 +1558,9 @@ function showView(name){
   document.querySelectorAll(".nav-item").forEach(function(n){ n.classList.toggle("active",n.dataset.view===name); });
   var mobileTab=(name==="incoming"||name==="outgoing"||name==="photos"||name==="inbox"||name==="backup"||name==="settings"||name==="support"||name==="recycle")?"operations":name;
   document.querySelectorAll(".bn-item").forEach(function(n){ n.classList.toggle("active",n.dataset.view===mobileTab); });
-  closeSidebar(); window.scrollTo(0,0); renderView(name);
+  closeSidebar();
+  try{window.scrollTo({top:0,left:0,behavior:"instant"});}catch(_){window.scrollTo(0,0);}
+  renderView(name);
 }
 function renderView(name){
   if(name==="operations") return;
@@ -2536,6 +2563,7 @@ async function showFirstVisitUpdateNotice(){
   if(!modal||!close)return;
   var notes={
     "1.70.02":[ "حذف کامل افکت عمق اسکرول (Parallax) و توقف تغییر پس‌زمینه هنگام اسکرول.", "بهینه‌سازی رندر پس‌زمینه برای کاهش احتمال سفیدشدن صفحه در اسکرول طولانی، به‌ویژه در مرورگرهای موبایل." ],
+    "1.70.03":[ "سبک‌سازی جدی نمایش موبایل: حذف محوشدگی‌های سنگین، هاله متحرک پس‌زمینه و انیمیشن‌های فیلترمحور.", "کوتاه‌سازی انیمیشن جابه‌جایی صفحات و حذف افکت‌های اضافی هنگام بازشدن صفحه.", "اصلاح اسکرول و بازگشت فوری به بالای صفحه هنگام جابه‌جایی بین بخش‌ها." ],
     "1.70.01":[ "بازطراحی یکپارچه با ترکیب Cyber Future، Apple Vision و Royal Glass؛ نورهای هولوگرافیک، شیشه‌های چندلایه و عمق سه‌بعدی.", "افکت‌های تعاملی جدید: شمارنده‌های پویا، دکمه‌های مغناطیسی، موج لمس، انتقال نرم صفحات و انیمیشن آیکون‌ها.", "ساعت و تاریخ شمسی زنده بر اساس منطقه زمانی رسمی ایران، خوشامدگویی پویا و مرکز فرماندهی قابل‌چیدمان.", "نبض فعالیت و حلقه‌های سلامت موجودی به‌صورت زنده، همراه با تقویم جشن‌ها و مناسبت‌های ایرانی.", "افکت‌های مناسبتی نوروز، یلدا، مهرگان و سده؛ صدای رابط اختیاری و پرده حریم خصوصی پس از بی‌کاری." ],
     "1.69.99":[ "اضافه شدن ۵ تم رنگی جدید؛ مجموع تم‌ها به ۱۶ رسید.", "هماهنگ‌سازی رنگ اجزای سایت با تم انتخابی و بازطراحی سطوح با Liquid Glass و Glassmorphism.", "افزودن افکت سه‌بعدی ملایم به کارت‌های کلیدی با رعایت تجربه موبایل و کاهش حرکت." ],
     "1.69.98":[ "رفع خطای شروع زودهنگام اتصال؛ ورود تا آماده‌شدن کتابخانه Supabase صبر می‌کند.", "نمایش دلیل دقیق‌تر خطای اتصال برای عیب‌یابی." ],
