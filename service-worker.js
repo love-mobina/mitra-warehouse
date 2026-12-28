@@ -1,9 +1,11 @@
-/* MITRA WAREHOUSE PWA — v1.69.92 */
-const CACHE_NAME = "mitra-warehouse-v11";
+/* MITRA WAREHOUSE PWA — v1.69.93 */
+const CACHE_NAME = "mitra-warehouse-v12";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./icons/warehouse.svg",
+  "./icons/apple-touch-180.png",
   "./version.json"
 ];
 
