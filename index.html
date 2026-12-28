@@ -54,7 +54,7 @@ body{
     radial-gradient(1100px 600px at 85% -10%, rgba(124,58,237,.22), transparent 60%),
     radial-gradient(900px 500px at 10% 110%, rgba(214,183,124,.10), transparent 55%),
     var(--bg);
-  background-attachment:fixed;
+  background-attachment:scroll;
   min-height:100vh; line-height:1.6;
   -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
   overflow-x:hidden;
@@ -771,8 +771,7 @@ body.perf .mitra-widget{backdrop-filter:none;-webkit-backdrop-filter:none}
 @media(prefers-reduced-motion:reduce){body::before,.mitra-pulse i{animation:none!important}.mitra-widget,.mitra-ring .progress{transition:none!important}}
 
 
-/* Subtle scroll depth and celebratory success feedback */
-body{background-position:0 var(--mitra-parallax-y,0px),0 calc(var(--mitra-parallax-y,0px)*-.65),0 0,0 0}
+/* Stable background rendering; no scroll-linked depth effect. */
 .toast.ok .ic{animation:mitraSuccessPop .58s cubic-bezier(.16,1,.3,1)}
 @keyframes mitraSuccessPop{0%{transform:scale(.35) rotate(-35deg);opacity:.2}65%{transform:scale(1.22) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0)}}
 
@@ -1234,7 +1233,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.70.01";
+var APP_VERSION = "1.70.02";
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -2454,7 +2453,7 @@ function mitraAnimateCounters(){
  var observer=new MutationObserver(function(){root.querySelectorAll(".val").forEach(function(el){if(el.dataset.mitraAnimated===el.textContent)return;var raw=normalizeDigits(el.textContent).replace(/[^\d.-]/g,""),target=Number(raw);if(!Number.isFinite(target))return;el.dataset.mitraAnimated=el.textContent;var start=performance.now(),duration=650;el.classList.add("mitra-counting");function frame(t){var k=Math.min(1,(t-start)/duration);el.textContent=toFa(Math.round(target*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(frame);else el.classList.remove("mitra-counting");}requestAnimationFrame(frame);});});
  observer.observe(root,{childList:true,subtree:true,characterData:true});
 }
-window.addEventListener("scroll",function(){document.body.style.setProperty("--mitra-parallax-y",Math.min(36,window.scrollY*.025).toFixed(1)+"px");},{passive:true});
+/* Scroll depth/parallax removed: keep scrolling free of background-position work. */
 function mitraInitMagneticAndRipple(){
  if(window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){
   document.querySelectorAll(".btn,.icon-btn").forEach(function(el){if(el.dataset.mitraMagnetic)return;el.dataset.mitraMagnetic="1";el.addEventListener("pointermove",function(e){if(document.body.classList.contains("perf"))return;var r=el.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)/r.width,dy=(e.clientY-r.top-r.height/2)/r.height;el.style.transform="translate3d("+(dx*4).toFixed(1)+"px,"+(dy*3).toFixed(1)+"px,0)";});el.addEventListener("pointerleave",function(){el.style.transform="";});});
@@ -2536,6 +2535,7 @@ async function showFirstVisitUpdateNotice(){
   var close=document.getElementById("updateWelcomeClose");
   if(!modal||!close)return;
   var notes={
+    "1.70.02":[ "حذف کامل افکت عمق اسکرول (Parallax) و توقف تغییر پس‌زمینه هنگام اسکرول.", "بهینه‌سازی رندر پس‌زمینه برای کاهش احتمال سفیدشدن صفحه در اسکرول طولانی، به‌ویژه در مرورگرهای موبایل." ],
     "1.70.01":[ "بازطراحی یکپارچه با ترکیب Cyber Future، Apple Vision و Royal Glass؛ نورهای هولوگرافیک، شیشه‌های چندلایه و عمق سه‌بعدی.", "افکت‌های تعاملی جدید: شمارنده‌های پویا، دکمه‌های مغناطیسی، موج لمس، انتقال نرم صفحات و انیمیشن آیکون‌ها.", "ساعت و تاریخ شمسی زنده بر اساس منطقه زمانی رسمی ایران، خوشامدگویی پویا و مرکز فرماندهی قابل‌چیدمان.", "نبض فعالیت و حلقه‌های سلامت موجودی به‌صورت زنده، همراه با تقویم جشن‌ها و مناسبت‌های ایرانی.", "افکت‌های مناسبتی نوروز، یلدا، مهرگان و سده؛ صدای رابط اختیاری و پرده حریم خصوصی پس از بی‌کاری." ],
     "1.69.99":[ "اضافه شدن ۵ تم رنگی جدید؛ مجموع تم‌ها به ۱۶ رسید.", "هماهنگ‌سازی رنگ اجزای سایت با تم انتخابی و بازطراحی سطوح با Liquid Glass و Glassmorphism.", "افزودن افکت سه‌بعدی ملایم به کارت‌های کلیدی با رعایت تجربه موبایل و کاهش حرکت." ],
     "1.69.98":[ "رفع خطای شروع زودهنگام اتصال؛ ورود تا آماده‌شدن کتابخانه Supabase صبر می‌کند.", "نمایش دلیل دقیق‌تر خطای اتصال برای عیب‌یابی." ],
