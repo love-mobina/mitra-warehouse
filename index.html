@@ -1136,7 +1136,7 @@ function tehranDayStart(date){
 }
 function jalaliDateStart(value){
   var v=normalizeDigits(value).trim().replace(/-/g,"/");
-  var m=v.match(/^(\\d{4})\\/(\\d{1,2})\\/(\\d{1,2})$/);
+  var m=v.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
   if(!m)return null;
   var jy=Number(m[1]),jm=Number(m[2]),jd=Number(m[3]);
   if(jm<1||jm>12||jd<1||jd>(jm<=6?31:jm<=11?30:30))return null;
