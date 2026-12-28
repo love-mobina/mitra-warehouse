@@ -663,6 +663,39 @@ body[data-theme]:not([data-theme="default"]) .sidebar{background:linear-gradient
 body[data-theme]:not([data-theme="default"]) .topbar{background:color-mix(in srgb,var(--bg) 82%,transparent)}
 body[data-theme]:not([data-theme="default"]) .nav-item.active{background:color-mix(in srgb,var(--pri) 22%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pri) 42%,transparent)}
 
+
+/* MITRA 1.69.99 — cohesive liquid glass + accessible theme palettes */
+body[data-theme="sapphire"]{--bg:#081426;--bg2:#10233d;--bg3:#183557;--pri:#3978d7;--pri2:#8bb8ff;--pri-deep:#214c91;--gold:#c8b47d;--gold2:#f0dfa9;--muted:#d4e2f5;--muted2:#93a9c5;--glass:rgba(139,184,255,.075);--glass2:rgba(139,184,255,.12);--glass-brd:rgba(139,184,255,.24);--glow:0 0 26px rgba(57,120,215,.3)}
+body[data-theme="lavender"]{--bg:#171126;--bg2:#241b3a;--bg3:#35274f;--pri:#a17be8;--pri2:#d1baff;--pri-deep:#6543a8;--gold:#d8bf8c;--gold2:#f1dfb5;--muted:#e5dcf4;--muted2:#b4a5ce;--glass:rgba(209,186,255,.07);--glass2:rgba(209,186,255,.115);--glass-brd:rgba(209,186,255,.22);--glow:0 0 26px rgba(161,123,232,.28)}
+body[data-theme="copper"]{--bg:#1b100d;--bg2:#2b1b16;--bg3:#422820;--pri:#bf704e;--pri2:#f0ad88;--pri-deep:#7b422d;--gold:#dfbb83;--gold2:#f4dfb7;--muted:#eedbd2;--muted2:#bda397;--glass:rgba(240,173,136,.065);--glass2:rgba(240,173,136,.11);--glass-brd:rgba(240,173,136,.22);--glow:0 0 26px rgba(191,112,78,.28)}
+body[data-theme="ice"]{--bg:#0c1a22;--bg2:#142a35;--bg3:#1e3a47;--pri:#55a9bf;--pri2:#a5e5f1;--pri-deep:#286b7e;--gold:#d5c99b;--gold2:#f2e9c7;--muted:#d7e9ed;--muted2:#9bb8c0;--glass:rgba(165,229,241,.07);--glass2:rgba(165,229,241,.115);--glass-brd:rgba(165,229,241,.22);--glow:0 0 26px rgba(85,169,191,.27)}
+body[data-theme="midnight"]{--bg:#090d19;--bg2:#121a2b;--bg3:#1b2940;--pri:#657ce0;--pri2:#aab8ff;--pri-deep:#394b9c;--gold:#c9b77f;--gold2:#eddfa9;--muted:#d9def0;--muted2:#9ca8c6;--glass:rgba(170,184,255,.065);--glass2:rgba(170,184,255,.105);--glass-brd:rgba(170,184,255,.20);--glow:0 0 26px rgba(101,124,224,.27)}
+body[data-theme]{--surface-tint:color-mix(in srgb,var(--pri) 9%,var(--bg2));--surface-raised:color-mix(in srgb,var(--pri) 13%,var(--bg2));--focus-ring:color-mix(in srgb,var(--pri2) 32%,transparent)}
+body[data-theme] .glass,body[data-theme] .quick-btn,body[data-theme] .icon-btn,body[data-theme] .status-pill,body[data-theme] .chart-tab,body[data-theme] .pager button,body[data-theme] .toast,body[data-theme] .modal,body[data-theme] .photo-card,body[data-theme] .product-card{background-color:var(--glass);border-color:var(--glass-brd);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.10)}
+body[data-theme] .sidebar{background:linear-gradient(155deg,color-mix(in srgb,var(--bg2) 94%,var(--pri)),var(--bg))}
+body[data-theme] .topbar,body[data-theme] .bottom-nav{background:color-mix(in srgb,var(--bg2) 82%,transparent);border-color:var(--glass-brd)}
+body[data-theme] .nav-item.active,body[data-theme] .chart-tab.active,body[data-theme] .pager button.active{background:linear-gradient(135deg,color-mix(in srgb,var(--pri) 76%,white 4%),var(--pri-deep));border-color:var(--pri2);color:#fff}
+body[data-theme] .btn-primary{background:linear-gradient(135deg,var(--pri2),var(--pri-deep));border-color:color-mix(in srgb,var(--pri2) 45%,transparent);box-shadow:0 8px 22px color-mix(in srgb,var(--pri) 28%,transparent),inset 0 1px 0 rgba(255,255,255,.24)}
+body[data-theme] .btn-ghost,body[data-theme] .input,body[data-theme] .select,body[data-theme] .textarea,body[data-theme] .search-wrap input{background:var(--glass2);border-color:var(--glass-brd)}
+body[data-theme] .input:focus,body[data-theme] .select:focus,body[data-theme] .textarea:focus,body[data-theme] .search-wrap input:focus{border-color:var(--pri2);box-shadow:0 0 0 3px var(--focus-ring)}
+body[data-theme] .nav-item:hover,body[data-theme] .quick-btn:hover,body[data-theme] .icon-btn:hover{background:var(--glass2);border-color:var(--pri2)}
+body[data-theme] .quick-btn .ic,body[data-theme] .bn-item.active,body[data-theme] a{color:var(--pri2)}
+body[data-theme] .stat-card.accent{border-color:color-mix(in srgb,var(--pri2) 48%,var(--glass-brd))}
+body[data-theme] .badge.neutral{background:var(--glass2);border-color:var(--glass-brd);color:var(--muted)}
+body[data-theme] .table-wrap{border:1px solid var(--glass-brd)}
+body[data-theme] table.tbl tbody tr:hover{background:color-mix(in srgb,var(--pri) 10%,transparent)}
+body[data-theme] .modal-overlay{background:color-mix(in srgb,var(--bg) 62%,transparent)}
+body[data-theme="light"] .glass,body[data-theme="light"] .quick-btn,body[data-theme="light"] .icon-btn,body[data-theme="light"] .status-pill,body[data-theme="light"] .chart-tab,body[data-theme="light"] .pager button,body[data-theme="light"] .toast,body[data-theme="light"] .photo-card,body[data-theme="light"] .product-card{background:rgba(255,255,255,.68);border-color:rgba(62,90,145,.18);box-shadow:0 10px 28px rgba(31,45,61,.09),inset 0 1px 0 #fff}
+body[data-theme="light"] .sidebar{background:linear-gradient(155deg,rgba(255,255,255,.96),rgba(230,237,247,.92))}
+body[data-theme="light"] .topbar,body[data-theme="light"] .bottom-nav{background:rgba(245,248,253,.82)}
+body[data-theme="light"] .btn-primary{background:linear-gradient(135deg,#718cc2,#34486e)}
+.tilt-card{transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateZ(0);transform-style:preserve-3d;transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease;will-change:transform;position:relative;overflow:hidden}
+.tilt-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.13),transparent 38%,transparent 68%,color-mix(in srgb,var(--pri) 9%,transparent));opacity:.48}
+.tilt-card>*{transform:translateZ(8px)}
+@media(hover:hover) and (pointer:fine){.tilt-card:hover{box-shadow:0 18px 38px rgba(0,0,0,.22),var(--glow)}}
+@media(hover:none),(pointer:coarse){.tilt-card{transform:none!important;transition:box-shadow .2s ease;will-change:auto}.tilt-card:active{box-shadow:var(--shadow),var(--glow)}}
+@media(prefers-reduced-motion:reduce){.tilt-card,.tilt-card:hover{transform:none!important;transition:none!important}}
+body.perf .tilt-card{transform:none!important;transition:none!important;will-change:auto}
 </style>
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -994,7 +1027,7 @@ body[data-theme]:not([data-theme="default"]) .nav-item.active{background:color-m
           <div class="kv" id="settingsDataInfo"><div class="item"><div class="k">وضعیت</div><div class="v">در حال بررسی…</div></div></div>
         </div>
         <div class="card glass" style="margin-top:14px">
-          <h2 style="font-size:var(--fs-lg);margin:0 0 12px">رنگ‌بندی محیط</h2><p class="hint" style="margin:0 0 12px">رنگ انتخابی فقط برای همین دستگاه و حساب کاربری ذخیره می‌شود.</p><div class="field"><label for="themeSelect">انتخاب تم</label><select class="select" id="themeSelect"><option value="default">بنفش کلاسیک</option><option value="emerald">زمردی</option><option value="ocean">اقیانوسی</option><option value="ruby">یاقوتی</option><option value="amber">کهربایی</option><option value="rose">رزگلد</option><option value="teal">فیروزه‌ای</option><option value="slate">خاکستری آبی</option><option value="plum">آلویی</option><option value="forest">جنگلی</option><option value="light">روشن</option></select></div><div class="divider"></div><h2 style="font-size:var(--fs-lg);margin:0 0 14px">نمایش و کارایی</h2>
+          <h2 style="font-size:var(--fs-lg);margin:0 0 12px">رنگ‌بندی محیط</h2><p class="hint" style="margin:0 0 12px">رنگ انتخابی فقط برای همین دستگاه و حساب کاربری ذخیره می‌شود.</p><div class="field"><label for="themeSelect">انتخاب تم</label><select class="select" id="themeSelect"><option value="default">بنفش کلاسیک</option><option value="emerald">زمردی</option><option value="ocean">اقیانوسی</option><option value="ruby">یاقوتی</option><option value="amber">کهربایی</option><option value="rose">رزگلد</option><option value="teal">فیروزه‌ای</option><option value="slate">خاکستری آبی</option><option value="plum">آلویی</option><option value="forest">جنگلی</option><option value="light">روشن</option><option value="sapphire">یاقوت کبود</option><option value="lavender">اسطوخودوسی</option><option value="copper">مسی</option><option value="ice">یخی</option><option value="midnight">نیمه‌شب</option></select></div><div class="divider"></div><h2 style="font-size:var(--fs-lg);margin:0 0 14px">نمایش و کارایی</h2>
           <div class="field" style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px">
             <div><div style="font-weight:700">انیمیشن‌ها و افکت‌های حرکتی</div><div class="hint">خاموش‌کردن حرکت‌ها و ترنزیشن‌ها برای تجربه ساده‌تر یا دستگاه‌های ضعیف</div></div>
             <label class="switch"><input type="checkbox" id="perfToggle"><span class="slider"></span></label>
@@ -1094,7 +1127,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.69.98";
+var APP_VERSION = "1.69.99";
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -1445,13 +1478,13 @@ window.addEventListener("online",updateNet); window.addEventListener("offline",u
 /* Performance mode */
 var perfToggle=document.getElementById("perfToggle");
 var perfBtn=document.getElementById("perfBtn");
-var MITRA_THEMES=["default","emerald","ocean","ruby","amber","rose","teal","slate","plum","forest","light"];
+var MITRA_THEMES=["default","emerald","ocean","ruby","amber","rose","teal","slate","plum","forest","light","sapphire","lavender","copper","ice","midnight"];
 function applyTheme(theme){
   theme=MITRA_THEMES.indexOf(theme)>=0?theme:"default";
   document.body.setAttribute("data-theme",theme);
   var selector=document.getElementById("themeSelect");if(selector)selector.value=theme;
   var meta=document.querySelector('meta[name="theme-color"]');
-  if(meta){var color=theme==="light"?"#f2f4f7":theme==="emerald"?"#071b17":theme==="ocean"?"#071526":theme==="ruby"?"#1d0b13":theme==="amber"?"#1b1308":theme==="rose"?"#1c1019":theme==="teal"?"#071b1c":theme==="slate"?"#101820":theme==="plum"?"#160d20":theme==="forest"?"#111a10":"#0D0818";meta.setAttribute("content",color);}
+  if(meta){var color=getComputedStyle(document.body).getPropertyValue("--bg").trim()||"#0D0818";meta.setAttribute("content",color);}
 }
 async function initPerf(){applyPerf(await getSetting("perf",false));applyTheme(await getSetting("theme","default"));}
 var themeSelector=document.getElementById("themeSelect");
@@ -1461,9 +1494,26 @@ function applyPerf(on){ document.body.classList.toggle("perf",on); perfToggle.ch
 perfToggle.addEventListener("change",function(){ applyPerf(perfToggle.checked); setSetting("perf",perfToggle.checked); toast(perfToggle.checked?"انیمیشن‌ها و افکت‌ها خاموش شدند.":"انیمیشن‌ها و افکت‌ها روشن شدند.","info"); });
 perfBtn.addEventListener("click",function(){ perfToggle.checked=!perfToggle.checked; perfToggle.dispatchEvent(new Event("change")); });
 
+/* Gentle 3D tilt for important dashboard cards */
+function initCardTilt(){
+  if(!window.matchMedia||!window.matchMedia("(hover: hover) and (pointer: fine)").matches)return;
+  var targets=document.querySelectorAll("#statsGrid .stat-card,.quick-actions .quick-btn,.view.active .card.glass");
+  targets.forEach(function(card){
+    if(card.dataset.tiltReady==="1")return;
+    card.dataset.tiltReady="1";card.classList.add("tilt-card");
+    card.addEventListener("pointermove",function(e){
+      if(document.body.classList.contains("perf"))return;
+      var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      card.style.setProperty("--tilt-x",((.5-y)*5).toFixed(2)+"deg");
+      card.style.setProperty("--tilt-y",((x-.5)*6).toFixed(2)+"deg");
+    });
+    card.addEventListener("pointerleave",function(){card.style.setProperty("--tilt-x","0deg");card.style.setProperty("--tilt-y","0deg");});
+  });
+}
 /* DASHBOARD */
 var dashboardRange=7;
 async function renderDashboard(){
+  initCardTilt();
   var products=await dbGetAll("products"); var txns=await dbGetAll("transactions");
   var totalQty=products.reduce(function(a,p){return a+(p.quantity||0);},0);
   var todayMs=tehranDayStart(new Date());
@@ -2277,6 +2327,7 @@ async function showFirstVisitUpdateNotice(){
   var close=document.getElementById("updateWelcomeClose");
   if(!modal||!close)return;
   var notes={
+    "1.69.99":[ "اضافه شدن ۵ تم رنگی جدید؛ مجموع تم‌ها به ۱۶ رسید.", "هماهنگ‌سازی رنگ اجزای سایت با تم انتخابی و بازطراحی سطوح با Liquid Glass و Glassmorphism.", "افزودن افکت سه‌بعدی ملایم به کارت‌های کلیدی با رعایت تجربه موبایل و کاهش حرکت." ],
     "1.69.98":[ "رفع خطای شروع زودهنگام اتصال؛ ورود تا آماده‌شدن کتابخانه Supabase صبر می‌کند.", "نمایش دلیل دقیق‌تر خطای اتصال برای عیب‌یابی." ],
     "1.69.97":[ "اضافه شدن ۱۱ تم رنگی قابل انتخاب در تنظیمات؛ رنگ بخش‌های اصلی و فرم‌ها هماهنگ می‌شود.", "بارگذاری کتابخانه اتصال Supabase به‌صورت غیرمسدودکننده انجام می‌شود." ],
     "1.69.96":[
@@ -2302,7 +2353,7 @@ async function showFirstVisitUpdateNotice(){
 
 /* INIT */
 openDB().then(async function(){
-  await initPerf(); renderView(currentView); renderOutgoingSelect(); await updateInboxBadge();
+  await initPerf(); renderView(currentView); initCardTilt(); renderOutgoingSelect(); await updateInboxBadge();
   var p=document.getElementById("netStatus");
   if(p){ p.className="status-pill online"; p.querySelector("span:last-child").textContent="آنلاین"; }
   await showFirstVisitUpdateNotice();
