@@ -1,20 +1,27 @@
-
 {
   "name": "سیستم مدیریت انبار میترا",
-  "short_name": "انبار میترا",
+  "short_name": "میترا",
+  "description": "سامانه آنلاین مدیریت موجودی و عملیات انبار میترا",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0D0818",
-  "theme_color": "#0D0818",
+  "orientation": "portrait",
+  "background_color": "#062316",
+  "theme_color": "#063B25",
   "icons": [
     {
       "src": "./icons/warehouse.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/apple-touch-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
