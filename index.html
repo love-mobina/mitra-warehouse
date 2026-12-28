@@ -1550,10 +1550,11 @@ async function loadInventoryChoices(){
 async function refreshIncomingChoices(){
   var form=document.getElementById("incomingForm");if(!form)return;
   var data=await loadInventoryChoices(),brand=form.elements.brand,size=form.elements.size,selectedBrand=brand.value,selectedSize=size.value;
+  form._mitraChoiceProducts=data.products;
   fillSelect(brand,"برند",data.brands,selectedBrand);
   fillSelect(size,"سایز",uniqueStockValues(data.products,"size",brand.value),selectedSize);
   if(!brand.dataset.choiceBound){
-    brand.addEventListener("change",function(){fillSelect(size,"سایز",uniqueStockValues(data.products,"size",brand.value),"");});
+    brand.addEventListener("change",function(){fillSelect(size,"سایز",uniqueStockValues(form._mitraChoiceProducts||[],"size",brand.value),"");});
     brand.dataset.choiceBound="1";
   }
 }
