@@ -1279,7 +1279,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.70.04";
+var APP_VERSION = "1.70.05";
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -2454,14 +2454,24 @@ function mitraTehranParts(date){
 function mitraPersianDate(date){
  return new Intl.DateTimeFormat("fa-IR-u-ca-persian",{timeZone:"Asia/Tehran",weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(date);
 }
+var mitraClockTimeFormatter=new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+var mitraClockLastMinute=-1,mitraClockLastHour=-1;
 function mitraUpdateClock(){
- var now=new Date(),p=mitraTehranParts(now),time=new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).format(now);
- var clock=document.getElementById("clock"),dateLine=document.getElementById("dateLine"),bigClock=document.getElementById("mitraClock"),bigDate=document.getElementById("mitraDate");
- if(clock)clock.textContent=time;if(dateLine)dateLine.textContent=mitraPersianDate(now);
- if(bigClock)bigClock.textContent=time;if(bigDate)bigDate.textContent=mitraPersianDate(now)+" · ساعت رسمی ایران";
- var greeting=document.getElementById("mitraGreeting"),hour=p.hour;
- if(greeting){var name=(currentProfile&&currentProfile.display_name)||"همکار عزیز",hello=hour>=5&&hour<12?"صبح بخیر":hour>=12&&hour<17?"ظهر بخیر":hour>=17&&hour<21?"عصر بخیر":"شب بخیر";greeting.textContent=hello+"، "+name;}
- mitraUpdateIranSeason(now,p);
+ var now=new Date(),time=mitraClockTimeFormatter.format(now);
+ var clock=document.getElementById("clock"),bigClock=document.getElementById("mitraClock");
+ if(clock)clock.textContent=time;if(bigClock)bigClock.textContent=time;
+ var minuteKey=Math.floor(now.getTime()/60000),hourKey=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Tehran",hour:"2-digit",hourCycle:"h23"}).format(now);
+ if(minuteKey!==mitraClockLastMinute){
+  mitraClockLastMinute=minuteKey;
+  var dateText=mitraPersianDate(now),dateLine=document.getElementById("dateLine"),bigDate=document.getElementById("mitraDate");
+  if(dateLine)dateLine.textContent=dateText;if(bigDate)bigDate.textContent=dateText+" · ساعت رسمی ایران";
+  var p=mitraTehranParts(now);mitraUpdateIranSeason(now,p);
+ }
+ if(hourKey!==mitraClockLastHour){
+  mitraClockLastHour=hourKey;
+  var p=mitraTehranParts(now),greeting=document.getElementById("mitraGreeting"),hour=p.hour;
+  if(greeting){var name=(currentProfile&&currentProfile.display_name)||"همکار عزیز",hello=hour>=5&&hour<12?"صبح بخیر":hour>=12&&hour<17?"ظهر بخیر":hour>=17&&hour<21?"عصر بخیر":"شب بخیر";greeting.textContent=hello+"، "+name;}
+ }
 }
 function mitraUpdateIranSeason(now,p){
  var body=document.body,season=p.month===1&&p.day<=13?"nowruz":p.month===9&&p.day>=25?"yalda":p.month===7&&p.day>=13&&p.day<=20?"mehrgan":p.month===10&&p.day>=8&&p.day<=12?"sadeh":"";
@@ -2530,7 +2540,7 @@ function mitraInitPrivacyCurtain(){
  setInterval(function(){if(mitraPrivacyEnabled&&!document.hidden&&Date.now()-mitraLastActivity>5*60*1000&&!curtain.classList.contains("show"))curtain.classList.add("show");},15000);
 }
 function mitraInitExperience(){
- mitraUpdateClock();setInterval(mitraUpdateClock,60000);mitraInitDashboardLayout();mitraInitPrivacyCurtain();
+ mitraUpdateClock();setInterval(mitraUpdateClock,1000);mitraInitDashboardLayout();mitraInitPrivacyCurtain();
  var sound=document.getElementById("mitraSoundToggle");mitraSoundEnabled=false;if(sound){sound.checked=false;sound.disabled=true;}
 }
 
@@ -2581,6 +2591,7 @@ async function showFirstVisitUpdateNotice(){
   if(!modal||!close)return;
   var notes={
     "1.70.02":[ "حذف کامل افکت عمق اسکرول (Parallax) و توقف تغییر پس‌زمینه هنگام اسکرول.", "بهینه‌سازی رندر پس‌زمینه برای کاهش احتمال سفیدشدن صفحه در اسکرول طولانی، به‌ویژه در مرورگرهای موبایل." ],
+    "1.70.05":[ "بازگردانی ساعت زنده پایین داشبورد با نمایش ثانیه و به‌روزرسانی دقیق هر ثانیه.", "بهینه‌سازی محاسبه تاریخ، مناسبت‌ها و پیام خوشامدگویی تا پردازش‌های سنگین فقط در زمان لازم اجرا شوند." ],
     "1.70.04":[ "حذف سراسری افکت‌های بصری سنگین، محوشدگی، سایه، انیمیشن و حرکت کارت‌ها.", "غیرفعال‌سازی افکت برف، موج لمس، دکمه مغناطیسی و شمارنده متحرک.", "سبک‌سازی رندر و کاهش کارهای دوره‌ای غیرضروری برای عملکرد روان‌تر." ],
     "1.70.03":[ "سبک‌سازی جدی نمایش موبایل: حذف محوشدگی‌های سنگین، هاله متحرک پس‌زمینه و انیمیشن‌های فیلترمحور.", "کوتاه‌سازی انیمیشن جابه‌جایی صفحات و حذف افکت‌های اضافی هنگام بازشدن صفحه.", "اصلاح اسکرول و بازگشت فوری به بالای صفحه هنگام جابه‌جایی بین بخش‌ها." ],
     "1.70.01":[ "بازطراحی یکپارچه با ترکیب Cyber Future، Apple Vision و Royal Glass؛ نورهای هولوگرافیک، شیشه‌های چندلایه و عمق سه‌بعدی.", "افکت‌های تعاملی جدید: شمارنده‌های پویا، دکمه‌های مغناطیسی، موج لمس، انتقال نرم صفحات و انیمیشن آیکون‌ها.", "ساعت و تاریخ شمسی زنده بر اساس منطقه زمانی رسمی ایران، خوشامدگویی پویا و مرکز فرماندهی قابل‌چیدمان.", "نبض فعالیت و حلقه‌های سلامت موجودی به‌صورت زنده، همراه با تقویم جشن‌ها و مناسبت‌های ایرانی.", "افکت‌های مناسبتی نوروز، یلدا، مهرگان و سده؛ صدای رابط اختیاری و پرده حریم خصوصی پس از بی‌کاری." ],
