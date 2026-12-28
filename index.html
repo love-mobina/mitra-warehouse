@@ -1662,15 +1662,27 @@ on("incomingForm","submit",async function(e){
     }catch(err){console.error("Incoming movement:",err);toast("ثبت ورود ناموفق بود: "+(err.message||"خطای سرور"),"err");}
   }
 });
+function canManageRecent(){return !!(currentUser&&String(currentUser.email||"").toLowerCase()==="hosseinnajafi.138585@gmail.com");}
+async function hideRecent(id,type){
+  if(!canManageRecent()){toast("اجازه حذف این مورد را ندارید.","err");return;}
+  var hidden=await getSetting("recent_hidden_"+type,[]);
+  if(hidden.indexOf(id)<0)hidden.push(id);
+  await setSetting("recent_hidden_"+type,hidden);
+  toast("این مورد از فهرست آخرین عملیات پنهان شد.","ok");
+  renderRecent(type);
+}
 async function renderRecent(type){
   var txns=await dbGetAll("transactions"); txns.sort(function(a,b){return b.timestamp-a.timestamp;});
-  var list=txns.filter(function(t){return t.type===type;}).slice(0,5);
+  var hidden=await getSetting("recent_hidden_"+type,[]),hiddenSet={};
+  (hidden||[]).forEach(function(id){hiddenSet[id]=true;});
+  var list=txns.filter(function(t){return t.type===type&&!hiddenSet[t.id];}).slice(0,5);
   var el=document.getElementById(type==="incoming"?"recentIncoming":"recentOutgoing");
   if(list.length===0){ el.innerHTML='<div class="muted" style="font-size:var(--fs-sm);padding:8px 0">هنوز عملیاتی ثبت نشده است.</div>'; return; }
   el.innerHTML=list.map(function(t){
     var tag=t.type==="incoming"?'<span class="tag in">ورود</span>':'<span class="tag out">خروج</span>';
-    var extra="";
-    return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div><div style="font-weight:600">'+escapeHtml(t.productName)+' '+escapeHtml(t.brand)+' <span class="muted">'+escapeHtml(t.size)+'</span></div>'+extra+'</div><div style="text-align:left">'+tag+' <b style="margin-right:6px">'+toFa(t.quantity)+'</b><div class="hint">'+formatJalali(t.timestamp,true)+'</div></div></div>';
+    var extra=t.notes?'<div class="hint">توضیحات: '+escapeHtml(t.notes)+'</div>':"";
+    var hideButton=canManageRecent()?'<button type="button" class="btn btn-ghost btn-sm" onclick="app.hideRecent(\\''+t.id+'\\',\\''+type+'\\')">حذف از نمایش</button>':"";
+    return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div><div style="font-weight:600">'+escapeHtml(t.productName)+' '+escapeHtml(t.brand)+' <span class="muted">'+escapeHtml(t.size)+'</span></div>'+extra+'</div><div style="text-align:left;flex-shrink:0">'+tag+' <b style="margin-right:6px">'+toFa(t.quantity)+'</b><div class="hint">'+formatJalali(t.timestamp,true)+'</div>'+hideButton+'</div></div>';
   }).join("");
 }
 
@@ -2103,7 +2115,7 @@ function showSwUpdateToast(reg){
 }
 
 /* PUBLIC API */
-window.app={editProduct:editProduct,deleteProduct:deleteProduct,restoreProduct:restoreProduct,purgeProduct:purgeProduct,markInboxRead:markInboxRead,closeModal:closeModal};
+window.app={editProduct:editProduct,deleteProduct:deleteProduct,restoreProduct:restoreProduct,purgeProduct:purgeProduct,markInboxRead:markInboxRead,hideRecent:hideRecent,closeModal:closeModal};
 
 
 
