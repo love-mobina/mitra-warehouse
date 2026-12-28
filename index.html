@@ -1615,6 +1615,7 @@ var dashboardRange=7;
 async function renderDashboard(){
   initCardTilt();
   var products=await dbGetAll("products"); var txns=await dbGetAll("transactions");
+  mitraUpdateWidgets(products,txns); setTimeout(initCardTilt,80);
   var totalQty=products.reduce(function(a,p){return a+(p.quantity||0);},0);
   var todayMs=tehranDayStart(new Date());
   var inToday=0,outToday=0;
@@ -2417,9 +2418,9 @@ function mitraUpdateIranSeason(now,p){
  if(name&&ev){name.textContent=ev.today?"امروز: "+ev.event.n:ev.event.n;detail.textContent=ev.today?"امروز "+mitraPersianDate(now):"مناسبت پیش‌رو در تقویم شمسی";if(icon)icon.textContent=ev.event.i;if(count)count.textContent=ev.today?"امروز روز جشن است ✨":" "+toFa(ev.days)+" روز تا مناسبت بعدی";}
 }
 function mitraFindNextIranEvent(now,parts){
- var start=new Date(now.getTime());start.setHours(0,0,0,0);
+ var gp=tehranGregorianParts(now),base=Date.UTC(gp.year,gp.month-1,gp.day,12);
  for(var i=0;i<=370;i++){
-  var d=new Date(start.getTime()+i*86400000),p=mitraTehranParts(d);
+  var d=i===0?now:new Date(base+i*86400000),p=mitraTehranParts(d);
   var found=MITRA_IRAN_EVENTS.find(function(e){return e.m===p.month&&e.d===p.day;});
   if(found)return {event:found,days:i,today:i===0};
  }
