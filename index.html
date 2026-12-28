@@ -1057,7 +1057,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.69.89";
+var APP_VERSION = "1.69.90";
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -1590,7 +1590,7 @@ async function openProductModal(product){
   });
 }
 async function saveProduct(existing,data){
-  var ex=await findProduct(data.name,data.brand,data.size);
+  var ex=data.notes?null:await findProduct(data.name,data.brand,data.size);
   if(ex&&(!existing||ex.id!==existing.id)){ toast("این کالا (نام + برند + سایز) قبلاً ثبت شده است.","err"); return; }
   var ts=now();
   if(existing){ var u=Object.assign({},existing,data,{updatedAt:ts}); await dbPut("products",u); await logHistory("product_edited",{productName:u.name,brand:u.brand,size:u.size,quantity:u.quantity}); toast("کالا ویرایش شد.","ok"); }
