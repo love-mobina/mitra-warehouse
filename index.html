@@ -955,6 +955,17 @@ body.perf #christmasDecor .christmas-snowflake{display:none!important}
       <section class="view" id="view-settings">
         <div class="page-head"><div><h1 class="page-title">تنظیمات</h1><div class="page-sub">پیکربندی برنامه</div></div></div>
         <div class="card glass">
+          <h2 style="font-size:var(--fs-lg);margin:0 0 14px">پشتیبان‌گیری سریع</h2>
+          <p class="muted" style="font-size:var(--fs-sm);margin:0 0 12px">برای جلوگیری از ازدست‌رفتن اطلاعات، می‌توانی همین‌جا نسخه پشتیبان بگیری یا فایل قبلی را بازیابی کنی.</p>
+          <div class="grid2">
+            <button class="btn btn-primary btn-block" id="settingsBackupBtn" type="button">دانلود بکاپ کامل</button>
+            <button class="btn btn-gold btn-block" id="settingsRestoreBtn" type="button">بازیابی بکاپ</button>
+          </div>
+          <div class="divider"></div>
+          <h2 style="font-size:var(--fs-lg);margin:0 0 10px">وضعیت اطلاعات انبار</h2>
+          <div class="kv" id="settingsDataInfo"><div class="item"><div class="k">وضعیت</div><div class="v">در حال بررسی…</div></div></div>
+        </div>
+        <div class="card glass" style="margin-top:14px">
           <h2 style="font-size:var(--fs-lg);margin:0 0 14px">نمایش و کارایی</h2>
           <div class="field" style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px">
             <div><div style="font-weight:700">انیمیشن‌ها و افکت‌های حرکتی</div><div class="hint">خاموش‌کردن حرکت‌ها و ترنزیشن‌ها برای تجربه ساده‌تر یا دستگاه‌های ضعیف</div></div>
@@ -979,7 +990,7 @@ body.perf #christmasDecor .christmas-snowflake{display:none!important}
           </div>
         </div>
       </section>
-      <footer class="app-footer">Designed by Hossein · MITRA WAREHOUSE <span id="footerVersion">1.69.95</span></footer>
+      <footer class="app-footer">Designed by Hossein · MITRA WAREHOUSE <span id="footerVersion">1.69.96</span></footer>
     </main>
     <button type="button" class="floating-support" id="floatingSupportBtn" aria-label="رفتن به پشتیبانی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5Z"></path><path d="M8 12h8M8 8.5h5"></path></svg><span>پشتیبانی</span></button>
   </div>
@@ -1055,7 +1066,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.69.95";
+var APP_VERSION = "1.69.96";
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -1970,7 +1981,16 @@ async function renderSettings(){
   document.getElementById("dbVersionInfo").textContent=toFa(DB_VERSION);
   document.getElementById("displayMode").textContent=(window.matchMedia("(display-mode: standalone)").matches)?"نصب‌شده (Standalone)":"مرورگر";
   document.getElementById("swStatus").textContent=("serviceWorker" in navigator)?"فعال":"پشتیبانی نمی‌شود";
+  var perf=await getSetting("perf",false),toggle=document.getElementById("perfToggle");if(toggle)toggle.checked=!!perf;
+  var products=await dbGetAll("products"),tx=await dbGetAll("transactions"),archived=await dbGetAll("recycleBin");
+  var zero=archived.filter(function(p){return !!p.zeroStockArchived;}).length;
+  var total=products.reduce(function(n,p){return n+Number(p.quantity||0);},0);
+  var info=document.getElementById("settingsDataInfo");
+  if(info)info.innerHTML='<div class="item"><div class="k">کالاهای فعال</div><div class="v">'+toFa(products.length)+'</div></div><div class="item"><div class="k">مجموع تعداد موجودی</div><div class="v">'+toFa(total)+'</div></div><div class="item"><div class="k">تراکنش‌های ثبت‌شده</div><div class="v">'+toFa(tx.length)+'</div></div><div class="item"><div class="k">کالاهای ناموجود</div><div class="v">'+toFa(zero)+'</div></div>';
   renderInstallArea();
+  var backup=document.getElementById("settingsBackupBtn"),restore=document.getElementById("settingsRestoreBtn");
+  if(backup)backup.onclick=function(){var target=document.getElementById("backupBtn");if(target)target.click();else toast("بخش بکاپ در دسترس نیست.","err");};
+  if(restore)restore.onclick=function(){var target=document.getElementById("restoreBtn");if(target)target.click();else toast("بخش بازیابی در دسترس نیست.","err");};
 }
 var deferredPrompt=null;
 window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); deferredPrompt=e; renderInstallArea(); });
@@ -2204,6 +2224,15 @@ async function showFirstVisitUpdateNotice(){
   var modal=document.getElementById("updateWelcomeModal");
   var close=document.getElementById("updateWelcomeClose");
   if(!modal||!close)return;
+  var notes={
+    "1.69.96":[
+      "تنظیمات به میانبر دانلود بکاپ کامل و بازیابی بکاپ مجهز شد.",
+      "در تنظیمات، تعداد کالاهای فعال، مجموع موجودی، تراکنش‌ها و کالاهای ناموجود نمایش داده می‌شود.",
+      "فهرست تغییرات پاپ‌آپ فقط شامل تغییرات همین نسخه است."
+    ]
+  };
+  var list=document.getElementById("updateWelcomeChanges");
+  if(list)list.innerHTML=(notes[APP_VERSION]||["بهبودهای فنی و پایداری برنامه."]).map(function(item){return "<li>"+escapeHtml(item)+"</li>";}).join("");
   modal.style.display="flex";
   close.onclick=async function(){
     close.disabled=true;
@@ -2235,7 +2264,7 @@ openDB().then(async function(){
   <div role="dialog" aria-modal="true" aria-labelledby="updateWelcomeTitle" style="width:min(100%,420px);padding:28px 22px;text-align:center;border-radius:24px;border:1px solid rgba(214,183,124,.45);background:linear-gradient(145deg,#211633,#100b1b);box-shadow:0 20px 70px rgba(0,0,0,.45)">
     <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true" fill="none" stroke="#E8D39B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:8px"><path d="M8 14h32v25H8z"/><path d="M8 20l16 11 16-11M17 8h14M21 4h6"/></svg>
     <h2 id="updateWelcomeTitle" style="margin:0 0 10px;font-size:22px;color:#E8D39B">سایت آپدیت شد، عشق کنین!</h2>
-    <p style="margin:0 0 12px;color:#d7cfe5">میترا بهتر و آماده‌تر از قبل کنار شماست.</p><div style="margin:0 0 22px;padding:13px 15px;border-radius:14px;text-align:right;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09)"><div style="font-weight:700;color:#E8D39B;margin-bottom:7px">تغییرات این نسخه</div><ul style="margin:0;padding:0 18px 0 0;color:#d7cfe5;line-height:1.9;font-size:13px"><li>نمودار موجودی برندها بازطراحی شد و نام همه برندها و تعداد موجودی آن‌ها نمایش داده می‌شود.</li><li>نمایش نمودار در اندازه‌های مختلف صفحه بهینه شد.</li><li>آیکون اختصاصی میترا با طراحی زمردی و طلایی برای صفحه اصلی iPhone و Android اضافه شد.</li><li>فاوآیکون و آیکون نصب برنامه در اندازه‌های مختلف بهینه شدند.</li></ul></div>
+    <p style="margin:0 0 12px;color:#d7cfe5">میترا بهتر و آماده‌تر از قبل کنار شماست.</p><div style="margin:0 0 22px;padding:13px 15px;border-radius:14px;text-align:right;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09)"><div style="font-weight:700;color:#E8D39B;margin-bottom:7px">تغییرات نسخه جاری</div><ul id="updateWelcomeChanges" style="margin:0;padding:0 18px 0 0;color:#d7cfe5;line-height:1.9;font-size:13px"></ul></div>
     <button id="updateWelcomeClose" type="button" class="btn btn-primary" style="min-width:140px">بزن بریم</button>
   </div>
 </div>
