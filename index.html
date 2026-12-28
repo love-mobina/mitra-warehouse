@@ -2096,15 +2096,25 @@ applyChristmasTheme();
 setInterval(applyChristmasTheme,60000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)applyChristmasTheme();});
 
-function showFirstVisitUpdateNotice(){
+async function showFirstVisitUpdateNotice(){
   if(!currentUser)return;
-  var key="mitra_warehouse_update_notice_1_69_87_"+currentUser.id;
-  if(localStorage.getItem(key)==="1")return;
+  var key="welcome_update_1_69_87_"+currentUser.id;
+  var seen=await dbGet("settings",key);
+  if(seen&&seen.value===true)return;
   var modal=document.getElementById("updateWelcomeModal");
   var close=document.getElementById("updateWelcomeClose");
   if(!modal||!close)return;
   modal.style.display="flex";
-  close.onclick=function(){localStorage.setItem(key,"1");modal.style.display="none";};
+  close.onclick=async function(){
+    close.disabled=true;
+    try{
+      await dbPut("settings",{key:key,value:true});
+      modal.style.display="none";
+    }catch(error){
+      close.disabled=false;
+      toast("ثبت تأیید پیام انجام نشد؛ لطفاً دوباره تلاش کنید.","err");
+    }
+  };
 }
 
 /* INIT */
@@ -2112,7 +2122,7 @@ openDB().then(async function(){
   await initPerf(); renderView(currentView); renderOutgoingSelect(); await updateInboxBadge();
   var p=document.getElementById("netStatus");
   if(p){ p.className="status-pill online"; p.querySelector("span:last-child").textContent="اتصال ابری"; }
-  showFirstVisitUpdateNotice();
+  await showFirstVisitUpdateNotice();
 }).catch(function(err){
   console.error(err); showAuthGate("اتصال به دیتابیس برقرار نشد. تنظیمات پروژه و اجرای SQL را بررسی کن.");
 });
