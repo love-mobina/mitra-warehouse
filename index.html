@@ -14,7 +14,7 @@
 <link rel="shortcut icon" href="./icons/warehouse.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-180.png">
 <title>mitra warehouse</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 /* ============================== THEME ============================== */
 :root{
@@ -635,6 +635,34 @@ body.christmas-theme #christmasDecor{display:block}
 body.perf #christmasDecor .christmas-snowflake{display:none!important}
 @media print{#christmasDecor{display:none!important}}
 
+
+/* User-selectable MITRA themes */
+body[data-theme="emerald"]{--bg:#071b17;--bg2:#0d2922;--bg3:#153a30;--pri:#0d9b78;--pri2:#55d6b1;--pri-deep:#075c49;--gold:#c8ad75;--gold2:#f0d99b;--muted:#c9ded6;--muted2:#8ca99e;--glass:rgba(255,255,255,.065);--glass2:rgba(255,255,255,.10);--glass-brd:rgba(105,214,177,.20);--glow:0 0 24px rgba(13,155,120,.28)}
+body[data-theme="ocean"]{--bg:#071526;--bg2:#0c2138;--bg3:#12304c;--pri:#168acb;--pri2:#71c8f2;--pri-deep:#07517e;--gold:#d4b879;--gold2:#f2dda7;--muted:#d0dfeb;--muted2:#8ea8bb;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.095);--glass-brd:rgba(113,200,242,.20);--glow:0 0 24px rgba(22,138,203,.28)}
+body[data-theme="ruby"]{--bg:#1d0b13;--bg2:#2b101d;--bg3:#42182b;--pri:#d43c67;--pri2:#ff8cab;--pri-deep:#811d42;--gold:#d7b77d;--gold2:#f0d9a3;--muted:#ead1dc;--muted2:#b998a8;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.10);--glass-brd:rgba(255,140,171,.2);--glow:0 0 24px rgba(212,60,103,.28)}
+body[data-theme="amber"]{--bg:#1b1308;--bg2:#2a1e0e;--bg3:#3e2b14;--pri:#c47b24;--pri2:#f3bd68;--pri-deep:#75420f;--gold:#e4c27e;--gold2:#f8e4ae;--muted:#e7d8c1;--muted2:#b8a486;--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--glass-brd:rgba(243,189,104,.2);--glow:0 0 24px rgba(196,123,36,.26)}
+body[data-theme="rose"]{--bg:#1c1019;--bg2:#2a1927;--bg3:#3d2338;--pri:#bd5c91;--pri2:#f0a8cb;--pri-deep:#713253;--gold:#d9bd91;--gold2:#f2dfbd;--muted:#ead8e4;--muted2:#b49aaa;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.10);--glass-brd:rgba(240,168,203,.2);--glow:0 0 24px rgba(189,92,145,.26)}
+body[data-theme="teal"]{--bg:#071b1c;--bg2:#0d292a;--bg3:#143b3c;--pri:#159b9b;--pri2:#66d8d1;--pri-deep:#086060;--gold:#c9b77d;--gold2:#efe0a8;--muted:#cce3e1;--muted2:#8eadaa;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.095);--glass-brd:rgba(102,216,209,.2);--glow:0 0 24px rgba(21,155,155,.26)}
+body[data-theme="slate"]{--bg:#101820;--bg2:#1b2732;--bg3:#273746;--pri:#6486a8;--pri2:#a9c5df;--pri-deep:#344d67;--gold:#c6b27f;--gold2:#e8d9aa;--muted:#d1dce5;--muted2:#9aaab8;--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--glass-brd:rgba(169,197,223,.18);--glow:0 0 24px rgba(100,134,168,.24)}
+body[data-theme="plum"]{--bg:#160d20;--bg2:#241431;--bg3:#352047;--pri:#9255bd;--pri2:#c99ce8;--pri-deep:#542c75;--gold:#d2b77f;--gold2:#f0dca8;--muted:#dfd1e8;--muted2:#ad98bc;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.095);--glass-brd:rgba(201,156,232,.2);--glow:0 0 24px rgba(146,85,189,.26)}
+body[data-theme="forest"]{--bg:#111a10;--bg2:#1c2a19;--bg3:#2b3c26;--pri:#71964d;--pri2:#b3d58c;--pri-deep:#405b2c;--gold:#d0b77b;--gold2:#f0dda8;--muted:#d8e2d0;--muted2:#a2b197;--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--glass-brd:rgba(179,213,140,.19);--glow:0 0 24px rgba(113,150,77,.24)}
+body[data-theme="light"]{--bg:#f2f4f7;--bg2:#ffffff;--bg3:#e7ebf0;--pri:#536b9c;--pri2:#3e5a91;--pri-deep:#34486e;--gold:#b18b46;--gold2:#8c6b2e;--white:#202a36;--muted:#4e5b69;--muted2:#778493;--ok:#16834d;--warn:#ad7100;--err:#c73535;--glass:rgba(255,255,255,.72);--glass2:rgba(255,255,255,.92);--glass-brd:rgba(54,73,99,.16);--shadow:0 8px 26px rgba(31,45,61,.10);--glow:0 0 22px rgba(83,107,156,.16);color-scheme:light}
+body[data-theme="light"] .sidebar{background:linear-gradient(180deg,#fff,#edf1f6)}
+body[data-theme="light"] .topbar{background:rgba(248,250,253,.88)}
+body[data-theme="light"] .bottom-nav{background:rgba(255,255,255,.94);border-color:rgba(54,73,99,.18)}
+body[data-theme="light"] .input,body[data-theme="light"] .select,body[data-theme="light"] .textarea,body[data-theme="light"] .search-wrap input{background:#fff;color:#202a36;border-color:rgba(54,73,99,.22)}
+body[data-theme="light"] .nav-item.active{background:rgba(83,107,156,.13);color:#263b60}
+body[data-theme="light"] .mandatory-update-card{background:#fff!important;color:#202a36}
+body[data-theme="light"] .modal{background:#fff;color:#202a36}
+body[data-theme="light"] .btn-primary{color:#fff}
+body[data-theme="light"] .app-footer{color:#687586}
+body[data-theme="light"] .operation-symbol{background:rgba(83,107,156,.12);color:#34486e}
+body[data-theme="light"] .stat-card,body[data-theme="light"] .card.glass{color:#202a36}
+body[data-theme="light"] .christmas-theme{color-scheme:dark}
+body[data-theme]:not([data-theme="default"]) .sidebar{background:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 96%,transparent),var(--bg))}
+body[data-theme]:not([data-theme="default"]) .topbar{background:color-mix(in srgb,var(--bg) 82%,transparent)}
+body[data-theme]:not([data-theme="default"]) .nav-item.active{background:color-mix(in srgb,var(--pri) 22%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pri) 42%,transparent)}
+
 </style>
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -966,7 +994,7 @@ body.perf #christmasDecor .christmas-snowflake{display:none!important}
           <div class="kv" id="settingsDataInfo"><div class="item"><div class="k">وضعیت</div><div class="v">در حال بررسی…</div></div></div>
         </div>
         <div class="card glass" style="margin-top:14px">
-          <h2 style="font-size:var(--fs-lg);margin:0 0 14px">نمایش و کارایی</h2>
+          <h2 style="font-size:var(--fs-lg);margin:0 0 12px">رنگ‌بندی محیط</h2><p class="hint" style="margin:0 0 12px">رنگ انتخابی فقط برای همین دستگاه و حساب کاربری ذخیره می‌شود.</p><div class="field"><label for="themeSelect">انتخاب تم</label><select class="select" id="themeSelect"><option value="default">بنفش کلاسیک</option><option value="emerald">زمردی</option><option value="ocean">اقیانوسی</option><option value="ruby">یاقوتی</option><option value="amber">کهربایی</option><option value="rose">رزگلد</option><option value="teal">فیروزه‌ای</option><option value="slate">خاکستری آبی</option><option value="plum">آلویی</option><option value="forest">جنگلی</option><option value="light">روشن</option></select></div><div class="divider"></div><h2 style="font-size:var(--fs-lg);margin:0 0 14px">نمایش و کارایی</h2>
           <div class="field" style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px">
             <div><div style="font-weight:700">انیمیشن‌ها و افکت‌های حرکتی</div><div class="hint">خاموش‌کردن حرکت‌ها و ترنزیشن‌ها برای تجربه ساده‌تر یا دستگاه‌های ضعیف</div></div>
             <label class="switch"><input type="checkbox" id="perfToggle"><span class="slider"></span></label>
@@ -990,7 +1018,7 @@ body.perf #christmasDecor .christmas-snowflake{display:none!important}
           </div>
         </div>
       </section>
-      <footer class="app-footer">Designed by Hossein · MITRA WAREHOUSE <span id="footerVersion">1.69.96</span></footer>
+      <footer class="app-footer">Designed by Hossein · MITRA WAREHOUSE <span id="footerVersion">1.69.97</span></footer>
     </main>
     <button type="button" class="floating-support" id="floatingSupportBtn" aria-label="رفتن به پشتیبانی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5Z"></path><path d="M8 12h8M8 8.5h5"></path></svg><span>پشتیبانی</span></button>
   </div>
@@ -1066,7 +1094,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.69.96";
+var APP_VERSION = "1.69.97";
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -1404,7 +1432,18 @@ window.addEventListener("online",updateNet); window.addEventListener("offline",u
 /* Performance mode */
 var perfToggle=document.getElementById("perfToggle");
 var perfBtn=document.getElementById("perfBtn");
-async function initPerf(){ applyPerf(await getSetting("perf",false)); }
+var MITRA_THEMES=["default","emerald","ocean","ruby","amber","rose","teal","slate","plum","forest","light"];
+function applyTheme(theme){
+  theme=MITRA_THEMES.indexOf(theme)>=0?theme:"default";
+  document.body.setAttribute("data-theme",theme);
+  var selector=document.getElementById("themeSelect");if(selector)selector.value=theme;
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(meta){var color=theme==="light"?"#f2f4f7":theme==="emerald"?"#071b17":theme==="ocean"?"#071526":theme==="ruby"?"#1d0b13":theme==="amber"?"#1b1308":theme==="rose"?"#1c1019":theme==="teal"?"#071b1c":theme==="slate"?"#101820":theme==="plum"?"#160d20":theme==="forest"?"#111a10":"#0D0818";meta.setAttribute("content",color);}
+}
+async function initPerf(){applyPerf(await getSetting("perf",false));applyTheme(await getSetting("theme","default"));}
+var themeSelector=document.getElementById("themeSelect");
+if(themeSelector)themeSelector.addEventListener("change",async function(){applyTheme(this.value);try{await setSetting("theme",this.value);toast("رنگ‌بندی سایت ذخیره شد.","ok");}catch(err){toast("ذخیره رنگ‌بندی انجام نشد.","err");}});
+
 function applyPerf(on){ document.body.classList.toggle("perf",on); perfToggle.checked=on; perfBtn.style.color=on?"var(--gold2)":""; }
 perfToggle.addEventListener("change",function(){ applyPerf(perfToggle.checked); setSetting("perf",perfToggle.checked); toast(perfToggle.checked?"انیمیشن‌ها و افکت‌ها خاموش شدند.":"انیمیشن‌ها و افکت‌ها روشن شدند.","info"); });
 perfBtn.addEventListener("click",function(){ perfToggle.checked=!perfToggle.checked; perfToggle.dispatchEvent(new Event("change")); });
@@ -2225,6 +2264,7 @@ async function showFirstVisitUpdateNotice(){
   var close=document.getElementById("updateWelcomeClose");
   if(!modal||!close)return;
   var notes={
+    "1.69.97":[ "اضافه شدن ۱۱ تم رنگی قابل انتخاب در تنظیمات؛ رنگ بخش‌های اصلی و فرم‌ها هماهنگ می‌شود.", "بارگذاری کتابخانه اتصال Supabase به‌صورت غیرمسدودکننده انجام می‌شود." ],
     "1.69.96":[
       "تنظیمات به میانبر دانلود بکاپ کامل و بازیابی بکاپ مجهز شد.",
       "در تنظیمات، تعداد کالاهای فعال، مجموع موجودی، تراکنش‌ها و کالاهای ناموجود نمایش داده می‌شود.",
