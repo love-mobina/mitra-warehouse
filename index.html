@@ -1509,7 +1509,7 @@ async function renderInventory(){
     if(invFilters.brand&&(p.brand||"").toLowerCase().indexOf(invFilters.brand)<0) return false;
     if(invFilters.size&&(p.size||"").toLowerCase().indexOf(invFilters.size)<0) return false;
     if(invFilters.status&&statusOf(p)!==invFilters.status) return false;
-    if(globalSearchQuery){ var q=globalSearchQuery.toLowerCase(); var hay=[p.name,p.brand,p.size,p.sku].join(" ").toLowerCase(); if(hay.indexOf(q)<0) return false; }
+    if(globalSearchQuery){ var q=globalSearchQuery.toLowerCase(); var hay=[p.name,p.brand,p.size].join(" ").toLowerCase(); if(hay.indexOf(q)<0) return false; }
     return true;
   });
   var empty=document.getElementById("invEmpty"),tbody=document.getElementById("invTbody"),cards=document.getElementById("invCards");
@@ -1572,7 +1572,7 @@ async function refreshIncomingChoices(){
   }
 }
 async function openProductModal(product){
-  var p=product||{name:"",brand:"",size:"",sku:"",quantity:"",minimumStock:"",notes:""};
+  var p=product||{name:"",brand:"",size:"",quantity:"",minimumStock:"",notes:""};
   var data=await loadInventoryChoices();
   var brandHtml=optionSelectHtml("brand","برند",data.brands,p.brand);
   var sizeHtml=optionSelectHtml("size","سایز",uniqueStockValues(data.products,"size",p.brand),p.size);
@@ -1586,7 +1586,7 @@ async function openProductModal(product){
     var name=f.name.value.trim(),brand=f.brand.value.trim(),size=f.size.value.trim();
     var quantity=clamp(toEn(f.quantity.value)),minimumStock=clamp(toEn(f.minimumStock.value));
     if(!name||!brand||!size){ toast("نام، برند و سایز الزامی هستند.","err"); return; }
-    saveProduct(product,{name:name,brand:brand,size:size,sku:f.sku.value.trim(),quantity:quantity,minimumStock:minimumStock,notes:f.notes.value.trim()});
+    saveProduct(product,{name:name,brand:brand,size:size,quantity:quantity,minimumStock:minimumStock,notes:f.notes.value.trim()});
   });
 }
 async function saveProduct(existing,data){
@@ -1594,7 +1594,7 @@ async function saveProduct(existing,data){
   if(ex&&(!existing||ex.id!==existing.id)){ toast("این کالا (نام + برند + سایز) قبلاً ثبت شده است.","err"); return; }
   var ts=now();
   if(existing){ var u=Object.assign({},existing,data,{updatedAt:ts}); await dbPut("products",u); await logHistory("product_edited",{productName:u.name,brand:u.brand,size:u.size,quantity:u.quantity}); toast("کالا ویرایش شد.","ok"); }
-  else { var prod={id:uid(),name:data.name,brand:data.brand,size:data.size,sku:data.sku,quantity:data.quantity,minimumStock:data.minimumStock,notes:data.notes,createdAt:ts,updatedAt:ts}; await dbPut("products",prod); await logHistory("product_created",{productName:prod.name,brand:prod.brand,size:prod.size,quantity:prod.quantity}); toast("کالا ثبت شد.","ok"); }
+  else { var prod={id:uid(),name:data.name,brand:data.brand,size:data.size,quantity:data.quantity,minimumStock:data.minimumStock,notes:data.notes,createdAt:ts,updatedAt:ts}; await dbPut("products",prod); await logHistory("product_created",{productName:prod.name,brand:prod.brand,size:prod.size,quantity:prod.quantity}); toast("کالا ثبت شد.","ok"); }
   closeModal(); renderInventory(); if(currentView==="dashboard") renderDashboard();
 }
 async function editProduct(id){ var p=await dbGet("products",id); if(p) openProductModal(p); }
