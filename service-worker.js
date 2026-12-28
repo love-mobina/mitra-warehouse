@@ -1,5 +1,5 @@
-/* MITRA WAREHOUSE PWA — v1.69.95 */
-const CACHE_NAME = "mitra-warehouse-v14";
+/* MITRA WAREHOUSE PWA — v1.69.96 */
+const CACHE_NAME = "mitra-warehouse-v15";
 const APP_SHELL = [
   "./",
   "./index.html",
