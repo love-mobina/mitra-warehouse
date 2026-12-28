@@ -7,14 +7,12 @@
 <meta name="description" content="MITRA WAREHOUSE - سامانه آنلاین مدیریت موجودی و عملیات انبار">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="mitra warehouse">
+<meta name="apple-mobile-web-app-title" content="میترا">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
-<link rel="apple-touch-icon" href="./icons/apple-touch-180.png">
+<link rel="icon" type="image/svg+xml" href="./icons/warehouse.svg">
+<link rel="shortcut icon" href="./icons/warehouse.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-180.png">
 <title>mitra warehouse</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -1057,7 +1055,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.69.92";
+var APP_VERSION = "1.69.93";
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -2213,7 +2211,7 @@ openDB().then(async function(){
   <div role="dialog" aria-modal="true" aria-labelledby="updateWelcomeTitle" style="width:min(100%,420px);padding:28px 22px;text-align:center;border-radius:24px;border:1px solid rgba(214,183,124,.45);background:linear-gradient(145deg,#211633,#100b1b);box-shadow:0 20px 70px rgba(0,0,0,.45)">
     <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true" fill="none" stroke="#E8D39B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:8px"><path d="M8 14h32v25H8z"/><path d="M8 20l16 11 16-11M17 8h14M21 4h6"/></svg>
     <h2 id="updateWelcomeTitle" style="margin:0 0 10px;font-size:22px;color:#E8D39B">سایت آپدیت شد، عشق کنین!</h2>
-    <p style="margin:0 0 12px;color:#d7cfe5">میترا بهتر و آماده‌تر از قبل کنار شماست.</p><div style="margin:0 0 22px;padding:13px 15px;border-radius:14px;text-align:right;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09)"><div style="font-weight:700;color:#E8D39B;margin-bottom:7px">تغییرات این نسخه</div><ul style="margin:0;padding:0 18px 0 0;color:#d7cfe5;line-height:1.9;font-size:13px"><li>نمودار موجودی برندها بازطراحی شد و نام همه برندها و تعداد موجودی آن‌ها نمایش داده می‌شود.</li><li>نمایش نمودار در اندازه‌های مختلف صفحه بهینه شد.</li><li>آیکون پیام آپدیت با SVG جایگزین شد و از ایموجی استفاده نمی‌شود.</li></ul></div>
+    <p style="margin:0 0 12px;color:#d7cfe5">میترا بهتر و آماده‌تر از قبل کنار شماست.</p><div style="margin:0 0 22px;padding:13px 15px;border-radius:14px;text-align:right;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09)"><div style="font-weight:700;color:#E8D39B;margin-bottom:7px">تغییرات این نسخه</div><ul style="margin:0;padding:0 18px 0 0;color:#d7cfe5;line-height:1.9;font-size:13px"><li>نمودار موجودی برندها بازطراحی شد و نام همه برندها و تعداد موجودی آن‌ها نمایش داده می‌شود.</li><li>نمایش نمودار در اندازه‌های مختلف صفحه بهینه شد.</li><li>آیکون اختصاصی میترا با طراحی زمردی و طلایی برای صفحه اصلی iPhone و Android اضافه شد.</li><li>فاوآیکون و آیکون نصب برنامه در اندازه‌های مختلف بهینه شدند.</li></ul></div>
     <button id="updateWelcomeClose" type="button" class="btn btn-primary" style="min-width:140px">بزن بریم</button>
   </div>
 </div>
