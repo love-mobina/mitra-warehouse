@@ -756,7 +756,7 @@ body.perf #christmasDecor .christmas-snowflake{display:none!important}
             <div class="field"><label>وضعیت</label><select class="select" id="fStatus"><option value="">همه</option><option value="ok">موجود</option><option value="warn">کم‌موجود</option><option value="err">ناموجود</option></select></div>
           </div>
           <div class="table-wrap">
-            <table class="tbl"><thead><tr><th>نام کالا</th><th>برند</th><th>سایز</th><th>SKU</th><th>موجودی</th><th>حداقل</th><th>وضعیت</th><th>بروزرسانی</th><th>عملیات</th></tr></thead><tbody id="invTbody"></tbody></table>
+            <table class="tbl"><thead><tr><th>نام کالا</th><th>برند</th><th>سایز</th><th>موجودی</th><th>حداقل</th><th>وضعیت</th><th>بروزرسانی</th><th>عملیات</th></tr></thead><tbody id="invTbody"></tbody></table>
           </div>
           <div class="cards-list" id="invCards"></div>
           <div id="invEmpty" class="empty" style="display:none">
@@ -780,7 +780,7 @@ body.perf #christmasDecor .christmas-snowflake{display:none!important}
             </div>
             <div class="grid3">
               <div class="field"><label>تعداد <span class="req">*</span></label><input class="input" name="quantity" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" min="1" step="1" value="1" required=""><div class="err-msg"></div></div>
-              <div class="field"><label>SKU</label><input class="input" name="sku"></div>
+              
               <div class="field"><label>یادداشت</label><input class="input" name="notes"></div>
             </div>
             <div class="form-row-end">
@@ -1518,10 +1518,10 @@ async function renderInventory(){
   var totalPages=Math.ceil(invFiltered.length/PAGE_SIZE); if(invPage>totalPages) invPage=totalPages;
   var start=(invPage-1)*PAGE_SIZE,items=invFiltered.slice(start,start+PAGE_SIZE);
   tbody.innerHTML=items.map(function(p){
-    return '<tr><td>'+escapeHtml(p.name)+'</td><td>'+escapeHtml(p.brand)+'</td><td>'+escapeHtml(p.size)+'</td><td>'+(p.sku?escapeHtml(p.sku):'<span class="muted2">—</span>')+'</td><td style="font-weight:700">'+toFa(p.quantity||0)+'</td><td>'+toFa(p.minimumStock||0)+'</td><td>'+statusBadge(statusOf(p))+'</td><td class="muted" style="font-size:var(--fs-xs)">'+formatJalali(p.updatedAt||p.createdAt)+'</td><td><div class="row-actions"><button class="icon-btn" title="ویرایش" onclick="app.editProduct(\''+p.id+'\')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="icon-btn" title="حذف" onclick="app.deleteProduct(\''+p.id+'\')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button></div></td></tr>';
+    return '<tr><td>'+escapeHtml(p.name)+'</td><td>'+escapeHtml(p.brand)+'</td><td>'+escapeHtml(p.size)+'</td><td style="font-weight:700">'+toFa(p.quantity||0)+'</td><td>'+toFa(p.minimumStock||0)+'</td><td>'+statusBadge(statusOf(p))+'</td><td class="muted" style="font-size:var(--fs-xs)">'+formatJalali(p.updatedAt||p.createdAt)+'</td><td><div class="row-actions"><button class="icon-btn" title="ویرایش" onclick="app.editProduct(\''+p.id+'\')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="icon-btn" title="حذف" onclick="app.deleteProduct(\''+p.id+'\')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button></div></td></tr>';
   }).join("");
   cards.innerHTML=items.map(function(p){
-    return '<div class="product-card glass"><div class="pc-head"><div><div class="pc-title">'+escapeHtml(p.name)+'</div><div class="pc-meta">'+escapeHtml(p.brand)+' • سایز '+escapeHtml(p.size)+'</div></div>'+statusBadge(statusOf(p))+'</div><div class="pc-grid"><div class="pc-cell"><div class="k">موجودی</div><div class="v">'+toFa(p.quantity||0)+'</div></div><div class="pc-cell"><div class="k">حداقل</div><div class="v">'+toFa(p.minimumStock||0)+'</div></div><div class="pc-cell"><div class="k">SKU</div><div class="v">'+(p.sku?escapeHtml(p.sku):"—")+'</div></div><div class="pc-cell"><div class="k">بروزرسانی</div><div class="v" style="font-size:var(--fs-xs)">'+formatJalali(p.updatedAt||p.createdAt)+'</div></div></div><div class="pc-actions"><button class="btn btn-ghost btn-sm" onclick="app.editProduct(\''+p.id+'\')">ویرایش</button><button class="btn btn-danger btn-sm" onclick="app.deleteProduct(\''+p.id+'\')">حذف</button></div></div>';
+    return '<div class="product-card glass"><div class="pc-head"><div><div class="pc-title">'+escapeHtml(p.name)+'</div><div class="pc-meta">'+escapeHtml(p.brand)+' • سایز '+escapeHtml(p.size)+'</div></div>'+statusBadge(statusOf(p))+'</div><div class="pc-grid"><div class="pc-cell"><div class="k">موجودی</div><div class="v">'+toFa(p.quantity||0)+'</div></div><div class="pc-cell"><div class="k">حداقل</div><div class="v">'+toFa(p.minimumStock||0)+'</div></div><div class="pc-cell"><div class="k">بروزرسانی</div><div class="v" style="font-size:var(--fs-xs)">'+formatJalali(p.updatedAt||p.createdAt)+'</div></div></div><div class="pc-actions"><button class="btn btn-ghost btn-sm" onclick="app.editProduct(\''+p.id+'\')">ویرایش</button><button class="btn btn-danger btn-sm" onclick="app.deleteProduct(\''+p.id+'\')">حذف</button></div></div>';
   }).join("");
   renderPager("invPager",invPage,totalPages,function(p){invPage=p;renderInventory();});
 }
@@ -1576,7 +1576,7 @@ async function openProductModal(product){
   var data=await loadInventoryChoices();
   var brandHtml=optionSelectHtml("brand","برند",data.brands,p.brand);
   var sizeHtml=optionSelectHtml("size","سایز",uniqueStockValues(data.products,"size",p.brand),p.size);
-  showModal('<div class="modal-head"><h2 class="modal-title">'+(product?"ویرایش کالا":"کالای جدید")+'</h2><button class="icon-btn" onclick="app.closeModal()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><form id="productForm"><div class="grid3"><div class="field"><label>نام کالا <span class="req">*</span></label><input class="input" name="name" value="'+escapeHtml(p.name)+'" required autofocus></div>'+brandHtml+' '+sizeHtml+'</div><div class="grid3"><div class="field"><label>موجودی <span class="req">*</span></label><input class="input" name="quantity" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" min="0" value="'+(p.quantity!=null?p.quantity:"")+'" required></div><div class="field"><label>حداقل موجودی</label><input class="input" name="minimumStock" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" min="0" value="'+(p.minimumStock||"")+'"></div><div class="field"><label>SKU</label><input class="input" name="sku" value="'+escapeHtml(p.sku||"")+'"></div></div><div class="field"><label>یادداشت</label><textarea class="textarea" name="notes">'+escapeHtml(p.notes||"")+'</textarea></div><div class="modal-foot"><button type="submit" class="btn btn-primary">ذخیره</button><button type="button" class="btn btn-ghost" onclick="app.closeModal()">لغو</button></div></form>');
+  showModal('<div class="modal-head"><h2 class="modal-title">'+(product?"ویرایش کالا":"کالای جدید")+'</h2><button class="icon-btn" onclick="app.closeModal()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><form id="productForm"><div class="grid3"><div class="field"><label>نام کالا <span class="req">*</span></label><input class="input" name="name" value="'+escapeHtml(p.name)+'" required autofocus></div>'+brandHtml+' '+sizeHtml+'</div><div class="grid3"><div class="field"><label>موجودی <span class="req">*</span></label><input class="input" name="quantity" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" min="0" value="'+(p.quantity!=null?p.quantity:"")+'" required></div><div class="field"><label>حداقل موجودی</label><input class="input" name="minimumStock" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" min="0" value="'+(p.minimumStock||"")+'"></div></div><div class="field"><label>یادداشت</label><textarea class="textarea" name="notes">'+escapeHtml(p.notes||"")+'</textarea></div><div class="modal-foot"><button type="submit" class="btn btn-primary">ذخیره</button><button type="button" class="btn btn-ghost" onclick="app.closeModal()">لغو</button></div></form>');
   var form=document.getElementById("productForm");
   form.elements.brand.addEventListener("change",function(){
     fillSelect(form.elements.size,"سایز",uniqueStockValues(data.products,"size",this.value),"");
@@ -1616,7 +1616,7 @@ async function commitMovement(type,product,quantity,notes,form,extra){
   if(form) form.dataset.busy="1";
   if(submit){submit.disabled=true;submit.dataset.oldText=submit.textContent;submit.textContent="در حال ثبت…";}
   var operationId=uid(),stamp=now(),before=Number(product.quantity||0);
-  var tx={id:operationId,type:type,productId:product.id,productName:product.name,brand:product.brand,size:product.size,quantity:quantity,sku:(extra&&extra.sku)||product.sku||"",notes:notes||"",timestamp:stamp,operationId:operationId,actorId:currentUser.id,actorName:(currentProfile&&currentProfile.display_name)||"کاربر"};
+  var tx={id:operationId,type:type,productId:product.id,productName:product.name,brand:product.brand,size:product.size,quantity:quantity,notes:notes||"",timestamp:stamp,operationId:operationId,actorId:currentUser.id,actorName:(currentProfile&&currentProfile.display_name)||"کاربر"};
   var history={id:operationId,action:type,details:{productId:product.id,productName:product.name,brand:product.brand,size:product.size,quantity:quantity,beforeQuantity:before,actorName:(currentProfile&&currentProfile.display_name)||"کاربر",actorId:currentUser.id,notes:notes||"",operationId:operationId},timestamp:stamp};
   try{
     var result=await sb.rpc("warehouse_apply_movement",{
@@ -1638,26 +1638,26 @@ async function commitMovement(type,product,quantity,notes,form,extra){
 on("incomingForm","submit",async function(e){
   e.preventDefault(); var f=e.target;
   var name=f.name.value.trim(),brand=f.brand.value.trim(),size=f.size.value.trim();
-  var quantity=clamp(toEn(f.quantity.value)),sku=f.sku.value.trim(),notes=f.notes.value.trim();
+  var quantity=clamp(toEn(f.quantity.value)),notes=f.notes.value.trim();
   clearFormErrors(f);
   if(!name){showFieldError(f.name,"نام کالا الزامی است.");return;}
   if(!brand){showFieldError(f.brand,"برند الزامی است.");return;}
   if(!size){showFieldError(f.size,"سایز الزامی است.");return;}
   if(quantity<=0){showFieldError(f.quantity,"تعداد باید بزرگتر از صفر باشد.");return;}
-  var existing=await findProduct(name,brand,size);
+  var existing=notes?null:await findProduct(name,brand,size);
   if(existing){
     confirmModal("این کالا قبلاً ثبت شده است.","کالای «"+escapeHtml(name)+" "+escapeHtml(brand)+" "+escapeHtml(size)+"» در انبار موجود است.<br><br>موجودی فعلی: <b>"+toFa(existing.quantity)+"</b><br>تعداد ورودی: <b>"+toFa(quantity)+"</b><br>موجودی جدید: <b>"+toFa(existing.quantity+quantity)+"</b><br><br>آیا می‌خواهید تعداد جدید به موجودی فعلی اضافه شود؟","تأیید و افزایش موجودی",async function(){
       try{
-        existing.sku=existing.sku||sku; existing.updatedAt=now();
-        await commitMovement("incoming",existing,quantity,notes,f,{sku:sku});
+        existing.updatedAt=now();
+        await commitMovement("incoming",existing,quantity,notes,f,{});
         toast("ورود کالا با تأیید سرور ثبت شد.","ok"); f.reset(); renderRecent("incoming"); if(currentView==="dashboard") renderDashboard();
       }catch(err){console.error("Incoming movement:",err);toast("ثبت ورود ناموفق بود: "+(err.message||"خطای سرور"),"err");}
     },{gold:true});
   } else {
-    var prod={id:uid(),name:name,brand:brand,size:size,sku:sku,quantity:quantity,minimumStock:0,notes:notes,createdAt:now(),updatedAt:now()};
+    var prod={id:uid(),name:name,brand:brand,size:size,quantity:quantity,minimumStock:0,notes:notes,createdAt:now(),updatedAt:now()};
     prod.quantity=0;
     try{
-      await commitMovement("incoming",prod,quantity,notes,f,{sku:sku});
+      await commitMovement("incoming",prod,quantity,notes,f,{});
       toast("کالای جدید و موجودی آن با تأیید سرور ثبت شد.","ok"); f.reset(); renderRecent("incoming"); if(currentView==="dashboard") renderDashboard();
     }catch(err){console.error("Incoming movement:",err);toast("ثبت ورود ناموفق بود: "+(err.message||"خطای سرور"),"err");}
   }
@@ -1684,10 +1684,10 @@ async function renderOutgoingSelect(query){
   var current=sel.value;
   var q=(query!==undefined?query:(document.getElementById("outProductSearch")||{}).value||"").trim().toLocaleLowerCase("fa");
   var filtered=products.filter(function(p){
-    var hay=[p.name,p.brand,p.size].join(" ").toLocaleLowerCase("fa");
+    var hay=[p.name,p.brand,p.size,p.notes||""].join(" ").toLocaleLowerCase("fa");
     return !q || hay.indexOf(q)!==-1;
   });
-  sel.innerHTML='<option value="">'+(filtered.length?'انتخاب کالا از نتایج جست‌وجو...':'کالایی با این عبارت پیدا نشد')+'</option>'+filtered.map(function(p){return '<option value="'+escapeHtml(p.id)+'" data-qty="'+p.quantity+'">'+escapeHtml(p.name)+' - '+escapeHtml(p.brand)+' - '+escapeHtml(p.size)+' (موجودی: '+toFa(p.quantity)+')</option>';}).join("");
+  sel.innerHTML='<option value="">'+(filtered.length?'انتخاب کالا از نتایج جست‌وجو...':'کالایی با این عبارت پیدا نشد')+'</option>'+filtered.map(function(p){return '<option value="'+escapeHtml(p.id)+'" data-qty="'+p.quantity+'">'+escapeHtml(p.name)+' - '+escapeHtml(p.brand)+' - '+escapeHtml(p.size)+(p.notes?' • دارای توضیحات':'')+' (موجودی: '+toFa(p.quantity)+')</option>';}).join("");
   if(current && filtered.some(function(p){return p.id===current;})) sel.value=current;
   else document.getElementById("outStockInfo").innerHTML="";
 }
