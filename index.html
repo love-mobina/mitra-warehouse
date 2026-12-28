@@ -1057,7 +1057,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.69.87";
+var APP_VERSION = "1.69.88";
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -2135,7 +2135,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)appl
 
 async function showFirstVisitUpdateNotice(){
   if(!currentUser)return;
-  var key="welcome_update_1_69_87_"+currentUser.id;
+  var key="welcome_update_"+String(APP_VERSION).replace(/[^a-zA-Z0-9_-]/g,"_")+"_"+currentUser.id;
   var seen=await dbGet("settings",key);
   if(seen&&seen.value===true)return;
   var modal=document.getElementById("updateWelcomeModal");
