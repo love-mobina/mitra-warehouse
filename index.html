@@ -1279,7 +1279,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.70.05";
+var APP_VERSION = "1.70.06";
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -2583,34 +2583,94 @@ function applyChristmasTheme(){
 
 async function showFirstVisitUpdateNotice(){
   if(!currentUser)return;
-  var key="welcome_update_"+String(APP_VERSION).replace(/[^a-zA-Z0-9_-]/g,"_")+"_"+currentUser.id;
-  var seen=await dbGet("settings",key);
-  if(seen&&seen.value===true)return;
+  var userId=String(currentUser.id);
+  var progressKey="welcome_update_last_seen_"+userId;
   var modal=document.getElementById("updateWelcomeModal");
   var close=document.getElementById("updateWelcomeClose");
-  if(!modal||!close)return;
+  var list=document.getElementById("updateWelcomeChanges");
+  if(!modal||!close||!list)return;
+
+  /* Keep every release note here; users receive all releases after their last acknowledged version. */
   var notes={
-    "1.70.02":[ "حذف کامل افکت عمق اسکرول (Parallax) و توقف تغییر پس‌زمینه هنگام اسکرول.", "بهینه‌سازی رندر پس‌زمینه برای کاهش احتمال سفیدشدن صفحه در اسکرول طولانی، به‌ویژه در مرورگرهای موبایل." ],
-    "1.70.05":[ "بازگردانی ساعت زنده پایین داشبورد با نمایش ثانیه و به‌روزرسانی دقیق هر ثانیه.", "بهینه‌سازی محاسبه تاریخ، مناسبت‌ها و پیام خوشامدگویی تا پردازش‌های سنگین فقط در زمان لازم اجرا شوند." ],
-    "1.70.04":[ "حذف سراسری افکت‌های بصری سنگین، محوشدگی، سایه، انیمیشن و حرکت کارت‌ها.", "غیرفعال‌سازی افکت برف، موج لمس، دکمه مغناطیسی و شمارنده متحرک.", "سبک‌سازی رندر و کاهش کارهای دوره‌ای غیرضروری برای عملکرد روان‌تر." ],
-    "1.70.03":[ "سبک‌سازی جدی نمایش موبایل: حذف محوشدگی‌های سنگین، هاله متحرک پس‌زمینه و انیمیشن‌های فیلترمحور.", "کوتاه‌سازی انیمیشن جابه‌جایی صفحات و حذف افکت‌های اضافی هنگام بازشدن صفحه.", "اصلاح اسکرول و بازگشت فوری به بالای صفحه هنگام جابه‌جایی بین بخش‌ها." ],
-    "1.70.01":[ "بازطراحی یکپارچه با ترکیب Cyber Future، Apple Vision و Royal Glass؛ نورهای هولوگرافیک، شیشه‌های چندلایه و عمق سه‌بعدی.", "افکت‌های تعاملی جدید: شمارنده‌های پویا، دکمه‌های مغناطیسی، موج لمس، انتقال نرم صفحات و انیمیشن آیکون‌ها.", "ساعت و تاریخ شمسی زنده بر اساس منطقه زمانی رسمی ایران، خوشامدگویی پویا و مرکز فرماندهی قابل‌چیدمان.", "نبض فعالیت و حلقه‌های سلامت موجودی به‌صورت زنده، همراه با تقویم جشن‌ها و مناسبت‌های ایرانی.", "افکت‌های مناسبتی نوروز، یلدا، مهرگان و سده؛ صدای رابط اختیاری و پرده حریم خصوصی پس از بی‌کاری." ],
-    "1.69.99":[ "اضافه شدن ۵ تم رنگی جدید؛ مجموع تم‌ها به ۱۶ رسید.", "هماهنگ‌سازی رنگ اجزای سایت با تم انتخابی و بازطراحی سطوح با Liquid Glass و Glassmorphism.", "افزودن افکت سه‌بعدی ملایم به کارت‌های کلیدی با رعایت تجربه موبایل و کاهش حرکت." ],
-    "1.69.98":[ "رفع خطای شروع زودهنگام اتصال؛ ورود تا آماده‌شدن کتابخانه Supabase صبر می‌کند.", "نمایش دلیل دقیق‌تر خطای اتصال برای عیب‌یابی." ],
-    "1.69.97":[ "اضافه شدن ۱۱ تم رنگی قابل انتخاب در تنظیمات؛ رنگ بخش‌های اصلی و فرم‌ها هماهنگ می‌شود.", "بارگذاری کتابخانه اتصال Supabase به‌صورت غیرمسدودکننده انجام می‌شود." ],
     "1.69.96":[
       "تنظیمات به میانبر دانلود بکاپ کامل و بازیابی بکاپ مجهز شد.",
-      "در تنظیمات، تعداد کالاهای فعال، مجموع موجودی، تراکنش‌ها و کالاهای ناموجود نمایش داده می‌شود.",
-      "فهرست تغییرات پاپ‌آپ فقط شامل تغییرات همین نسخه است."
+      "در تنظیمات، تعداد کالاهای فعال، مجموع موجودی، تراکنش‌ها و کالاهای ناموجود نمایش داده می‌شود."
+    ],
+    "1.69.97":[
+      "اضافه شدن ۱۱ تم رنگی قابل انتخاب در تنظیمات؛ رنگ بخش‌های اصلی و فرم‌ها هماهنگ می‌شود.",
+      "بارگذاری کتابخانه اتصال Supabase به‌صورت غیرمسدودکننده انجام می‌شود."
+    ],
+    "1.69.98":[
+      "رفع خطای شروع زودهنگام اتصال؛ ورود تا آماده‌شدن کتابخانه Supabase صبر می‌کند.",
+      "نمایش دلیل دقیق‌تر خطای اتصال برای عیب‌یابی."
+    ],
+    "1.69.99":[
+      "اضافه شدن ۵ تم رنگی جدید؛ مجموع تم‌ها به ۱۶ رسید.",
+      "هماهنگ‌سازی رنگ اجزای سایت با تم انتخابی و بازطراحی سطوح با Liquid Glass و Glassmorphism.",
+      "افزودن افکت سه‌بعدی ملایم به کارت‌های کلیدی با رعایت تجربه موبایل و کاهش حرکت."
+    ],
+    "1.70.01":[
+      "بازطراحی یکپارچه با ترکیب Cyber Future، Apple Vision و Royal Glass؛ نورهای هولوگرافیک، شیشه‌های چندلایه و عمق سه‌بعدی.",
+      "افکت‌های تعاملی جدید: شمارنده‌های پویا، دکمه‌های مغناطیسی، موج لمس، انتقال نرم صفحات و انیمیشن آیکون‌ها.",
+      "ساعت و تاریخ شمسی زنده بر اساس منطقه زمانی رسمی ایران، خوشامدگویی پویا و مرکز فرماندهی قابل‌چیدمان.",
+      "نبض فعالیت و حلقه‌های سلامت موجودی به‌صورت زنده، همراه با تقویم جشن‌ها و مناسبت‌های ایرانی.",
+      "افکت‌های مناسبتی نوروز، یلدا، مهرگان و سده؛ صدای رابط اختیاری و پرده حریم خصوصی پس از بی‌کاری."
+    ],
+    "1.70.02":[
+      "حذف کامل افکت عمق اسکرول (Parallax) و توقف تغییر پس‌زمینه هنگام اسکرول.",
+      "بهینه‌سازی رندر پس‌زمینه برای کاهش احتمال سفیدشدن صفحه در اسکرول طولانی، به‌ویژه در مرورگرهای موبایل."
+    ],
+    "1.70.03":[
+      "سبک‌سازی جدی نمایش موبایل: حذف محوشدگی‌های سنگین، هاله متحرک پس‌زمینه و انیمیشن‌های فیلترمحور.",
+      "کوتاه‌سازی انیمیشن جابه‌جایی صفحات و حذف افکت‌های اضافی هنگام بازشدن صفحه.",
+      "اصلاح اسکرول و بازگشت فوری به بالای صفحه هنگام جابه‌جایی بین بخش‌ها."
+    ],
+    "1.70.04":[
+      "حذف سراسری افکت‌های بصری سنگین، محوشدگی، سایه، انیمیشن و حرکت کارت‌ها.",
+      "غیرفعال‌سازی افکت برف، موج لمس، دکمه مغناطیسی و شمارنده متحرک.",
+      "سبک‌سازی رندر و کاهش کارهای دوره‌ای غیرضروری برای عملکرد روان‌تر."
+    ],
+    "1.70.05":[
+      "بازگردانی ساعت زنده پایین داشبورد با نمایش ثانیه و به‌روزرسانی دقیق هر ثانیه.",
+      "بهینه‌سازی محاسبه تاریخ، مناسبت‌ها و پیام خوشامدگویی تا پردازش‌های سنگین فقط در زمان لازم اجرا شوند."
+    ],
+    "1.70.06":[
+      "از این پس اگر چند نسخه منتشر شده باشد و هنوز وارد سایت نشده باشید، تغییرات تمام نسخه‌های ندیده را یک‌جا مشاهده می‌کنید.",
+      "فهرست تغییرات برای هر حساب جداگانه ثبت می‌شود و فقط پس از زدن دکمه «بزن بریم» به‌عنوان دیده‌شده علامت می‌خورد.",
+      "اگر پنجره را تأیید نکنید، در ورود بعدی همچنان همان تغییرات به شما نمایش داده می‌شود."
     ]
   };
-  var list=document.getElementById("updateWelcomeChanges");
-  if(list)list.innerHTML=(notes[APP_VERSION]||["بهبودهای فنی و پایداری برنامه."]).map(function(item){return "<li>"+escapeHtml(item)+"</li>";}).join("");
+  var versions=Object.keys(notes).sort(function(a,b){
+    var aa=a.split(".").map(Number),bb=b.split(".").map(Number);
+    for(var i=0;i<Math.max(aa.length,bb.length);i++){var d=(aa[i]||0)-(bb[i]||0);if(d)return d;}
+    return 0;
+  });
+  var lastSeen=await getSetting(progressKey,null);
+  if(!lastSeen){
+    /* Migrate the old per-version acknowledgement keys without losing users' history. */
+    for(var i=versions.length-1;i>=0;i--){
+      var legacy=await dbGet("settings","welcome_update_"+versions[i].replace(/[^a-zA-Z0-9_-]/g,"_")+"_"+userId);
+      if(legacy&&legacy.value===true){lastSeen=versions[i];break;}
+    }
+  }
+  var pending=versions.filter(function(version){
+    return (!lastSeen||versions.indexOf(version)>versions.indexOf(String(lastSeen))) &&
+      versions.indexOf(version)<=versions.indexOf(APP_VERSION);
+  });
+  if(!pending.length)return;
+
+  list.innerHTML=pending.map(function(version){
+    return "<li style='list-style:none;margin:0 0 14px;padding:0'><div style='font-weight:800;color:#E8D39B;margin:0 0 5px'>نسخه "+escapeHtml(version)+"</div><ul style='margin:0;padding:0 18px 0 0'>"+
+      notes[version].map(function(item){return "<li style='margin:3px 0'>"+escapeHtml(item)+"</li>";}).join("")+
+      "</ul></li>";
+  }).join("");
+  var heading=document.getElementById("updateWelcomeChangesHeading");
+  if(heading)heading.textContent=pending.length===1?"تغییرات نسخه جدید":"تغییرات "+toFa(pending.length)+" نسخه‌ای که ندیده‌اید";
   modal.style.display="flex";
   close.onclick=async function(){
     close.disabled=true;
     try{
-      await dbPut("settings",{key:key,value:true});
+      await setSetting(progressKey,APP_VERSION);
       modal.style.display="none";
     }catch(error){
       close.disabled=false;
@@ -2638,10 +2698,10 @@ openDB().then(async function(){
   <div><div class="mitra-lock-mark" aria-hidden="true">✧</div><h2 id="mitraPrivacyTitle" style="margin:0 0 8px;font-size:24px">میترا در حالت استراحت</h2><p style="color:#c9c3d6;margin:0 0 22px">برای حفظ حریم خصوصی، محتوای صفحه موقتاً پوشانده شده است.</p><button class="btn btn-primary" id="mitraPrivacyResume" type="button">بازگشت به میترا</button><div style="margin-top:12px;font-size:11px;color:#8a829c">این پرده حریم خصوصی است و جایگزین احراز هویت حساب نیست.</div></div>
 </div>
 <div id="updateWelcomeModal" style="display:none;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;padding:18px;background:rgba(5,2,12,.72);backdrop-filter:blur(8px)">
-  <div role="dialog" aria-modal="true" aria-labelledby="updateWelcomeTitle" style="width:min(100%,420px);padding:28px 22px;text-align:center;border-radius:24px;border:1px solid rgba(214,183,124,.45);background:linear-gradient(145deg,#211633,#100b1b);box-shadow:0 20px 70px rgba(0,0,0,.45)">
+  <div role="dialog" aria-modal="true" aria-labelledby="updateWelcomeTitle" style="width:min(100%,520px);max-height:88vh;overflow-y:auto;padding:24px 20px;text-align:center;border-radius:24px;border:1px solid rgba(214,183,124,.45);background:linear-gradient(145deg,#211633,#100b1b);box-shadow:0 20px 70px rgba(0,0,0,.45)">
     <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true" fill="none" stroke="#E8D39B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:8px"><path d="M8 14h32v25H8z"/><path d="M8 20l16 11 16-11M17 8h14M21 4h6"/></svg>
     <h2 id="updateWelcomeTitle" style="margin:0 0 10px;font-size:22px;color:#E8D39B">سایت آپدیت شد، عشق کنین!</h2>
-    <p style="margin:0 0 12px;color:#d7cfe5">میترا بهتر و آماده‌تر از قبل کنار شماست.</p><div style="margin:0 0 22px;padding:13px 15px;border-radius:14px;text-align:right;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09)"><div style="font-weight:700;color:#E8D39B;margin-bottom:7px">تغییرات نسخه جاری</div><ul id="updateWelcomeChanges" style="margin:0;padding:0 18px 0 0;color:#d7cfe5;line-height:1.9;font-size:13px"></ul></div>
+    <p style="margin:0 0 12px;color:#d7cfe5">میترا بهتر و آماده‌تر از قبل کنار شماست.</p><div style="margin:0 0 22px;padding:13px 15px;border-radius:14px;text-align:right;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09)"><div style="font-weight:700;color:#E8D39B;margin-bottom:7px"><span id="updateWelcomeChangesHeading">تغییرات نسخه‌هایی که ندیده‌اید</span></div><ul id="updateWelcomeChanges" style="margin:0;padding:0 18px 0 0;color:#d7cfe5;line-height:1.9;font-size:13px"></ul></div>
     <button id="updateWelcomeClose" type="button" class="btn btn-primary" style="min-width:140px">بزن بریم</button>
   </div>
 </div>
