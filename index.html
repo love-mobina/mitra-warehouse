@@ -800,6 +800,27 @@ body::before{display:none!important;animation:none!important;filter:none!importa
   .stat-card,.quick-btn,.glass{transform:none!important}
 }
 
+
+/* MITRA 1.70.04 — global lightweight mode: no decorative visual effects */
+*,*::before,*::after{
+  animation:none!important;transition:none!important;filter:none!important;
+  -webkit-filter:none!important;backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;box-shadow:none!important;
+  text-shadow:none!important;scroll-behavior:auto!important;
+}
+html,body{background:var(--bg)!important;background-image:none!important}
+.glass,.card.glass,.stat-card.glass,.mitra-widget,.sidebar,.topbar,.bottom-nav,.modal,.modal-overlay,.mandatory-update-overlay{
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;
+}
+.glass,.card.glass,.stat-card.glass,.mitra-widget{background-color:var(--bg2)!important;background-image:none!important}
+.sidebar,.topbar,.bottom-nav{background-color:var(--bg2)!important;background-image:none!important}
+.btn-primary{background:var(--pri)!important}.btn-gold{background:var(--gold)!important}
+.btn-danger{background:#b91c1c!important}.btn-ok{background:#15803d!important}
+body::before,#christmasDecor,.mitra-widget::before,.mitra-widget::after,
+.btn::after,.icon-btn::after,.quick-btn::after,.stat-card .ic-bg{display:none!important;content:none!important}
+.tilt-card,.tilt-card:hover,.card.glass:hover,.photo-card:hover,.stat-card:hover,
+.btn:active,.nav-item:active,.bn-item:active,.icon-btn:active,.quick-btn:active{transform:none!important}
+.view,.view.active{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}
 </style>
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -1258,7 +1279,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.70.03";
+var APP_VERSION = "1.70.04";
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -1629,7 +1650,7 @@ perfToggle.addEventListener("change",function(){ applyPerf(perfToggle.checked); 
 perfBtn.addEventListener("click",function(){ perfToggle.checked=!perfToggle.checked; perfToggle.dispatchEvent(new Event("change")); });
 
 /* Gentle 3D tilt for important dashboard cards */
-function initCardTilt(){
+function initCardTilt(){ return; /* visual tilt intentionally disabled */
   if(!window.matchMedia||!window.matchMedia("(hover: hover) and (pointer: fine)").matches)return;
   var targets=document.querySelectorAll("#statsGrid .stat-card,.quick-actions .quick-btn,.view.active .card.glass");
   targets.forEach(function(card){
@@ -2475,13 +2496,13 @@ function mitraUpdateWidgets(products,txns){
   if(value)value.textContent=toFa(x.v)+"٪";
  });
 }
-function mitraAnimateCounters(){
+function mitraAnimateCounters(){ return; /* counter animation intentionally disabled */
  var root=document.getElementById("statsGrid");if(!root||root.dataset.counterObserver)return;root.dataset.counterObserver="1";
  var observer=new MutationObserver(function(){root.querySelectorAll(".val").forEach(function(el){if(el.dataset.mitraAnimated===el.textContent)return;var raw=normalizeDigits(el.textContent).replace(/[^\d.-]/g,""),target=Number(raw);if(!Number.isFinite(target))return;el.dataset.mitraAnimated=el.textContent;var start=performance.now(),duration=650;el.classList.add("mitra-counting");function frame(t){var k=Math.min(1,(t-start)/duration);el.textContent=toFa(Math.round(target*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(frame);else el.classList.remove("mitra-counting");}requestAnimationFrame(frame);});});
  observer.observe(root,{childList:true,subtree:true,characterData:true});
 }
 /* Scroll depth/parallax removed: keep scrolling free of background-position work. */
-function mitraInitMagneticAndRipple(){
+function mitraInitMagneticAndRipple(){ return; /* ripple and magnetic effects intentionally disabled */
  if(window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){
   document.querySelectorAll(".btn,.icon-btn").forEach(function(el){if(el.dataset.mitraMagnetic)return;el.dataset.mitraMagnetic="1";el.addEventListener("pointermove",function(e){if(document.body.classList.contains("perf"))return;var r=el.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)/r.width,dy=(e.clientY-r.top-r.height/2)/r.height;el.style.transform="translate3d("+(dx*4).toFixed(1)+"px,"+(dy*3).toFixed(1)+"px,0)";});el.addEventListener("pointerleave",function(){el.style.transform="";});});
  }
@@ -2509,9 +2530,8 @@ function mitraInitPrivacyCurtain(){
  setInterval(function(){if(mitraPrivacyEnabled&&!document.hidden&&Date.now()-mitraLastActivity>5*60*1000&&!curtain.classList.contains("show"))curtain.classList.add("show");},15000);
 }
 function mitraInitExperience(){
- mitraUpdateClock();setInterval(mitraUpdateClock,1000);mitraInitMagneticAndRipple();mitraAnimateCounters();mitraInitDashboardLayout();mitraInitPrivacyCurtain();
- var sound=document.getElementById("mitraSoundToggle");if(sound){sound.checked=mitraSoundEnabled;sound.addEventListener("change",function(){mitraSoundEnabled=sound.checked;setSetting("mitraSound",mitraSoundEnabled).catch(function(){});if(mitraSoundEnabled)mitraPlayUiTone();});}
- getSetting("mitraSound",false).then(function(v){mitraSoundEnabled=!!v;if(sound)sound.checked=mitraSoundEnabled;}).catch(function(){});
+ mitraUpdateClock();setInterval(mitraUpdateClock,60000);mitraInitDashboardLayout();mitraInitPrivacyCurtain();
+ var sound=document.getElementById("mitraSoundToggle");mitraSoundEnabled=false;if(sound){sound.checked=false;sound.disabled=true;}
 }
 
 /* AUTOMATIC CHRISTMAS THEME — annually from Dec 25 through Dec 28, Asia/Tehran */
@@ -2549,9 +2569,7 @@ function applyChristmasTheme(){
   if(active){if(!christmasDecorNode)christmasDecorNode=createChristmasDecor();}
   else if(christmasDecorNode){christmasDecorNode.remove();christmasDecorNode=null;}
 }
-applyChristmasTheme();
-setInterval(applyChristmasTheme,60000);
-document.addEventListener("visibilitychange",function(){if(!document.hidden)applyChristmasTheme();});
+/* Seasonal animated decorations disabled for a lightweight interface. */
 
 async function showFirstVisitUpdateNotice(){
   if(!currentUser)return;
@@ -2563,6 +2581,7 @@ async function showFirstVisitUpdateNotice(){
   if(!modal||!close)return;
   var notes={
     "1.70.02":[ "حذف کامل افکت عمق اسکرول (Parallax) و توقف تغییر پس‌زمینه هنگام اسکرول.", "بهینه‌سازی رندر پس‌زمینه برای کاهش احتمال سفیدشدن صفحه در اسکرول طولانی، به‌ویژه در مرورگرهای موبایل." ],
+    "1.70.04":[ "حذف سراسری افکت‌های بصری سنگین، محوشدگی، سایه، انیمیشن و حرکت کارت‌ها.", "غیرفعال‌سازی افکت برف، موج لمس، دکمه مغناطیسی و شمارنده متحرک.", "سبک‌سازی رندر و کاهش کارهای دوره‌ای غیرضروری برای عملکرد روان‌تر." ],
     "1.70.03":[ "سبک‌سازی جدی نمایش موبایل: حذف محوشدگی‌های سنگین، هاله متحرک پس‌زمینه و انیمیشن‌های فیلترمحور.", "کوتاه‌سازی انیمیشن جابه‌جایی صفحات و حذف افکت‌های اضافی هنگام بازشدن صفحه.", "اصلاح اسکرول و بازگشت فوری به بالای صفحه هنگام جابه‌جایی بین بخش‌ها." ],
     "1.70.01":[ "بازطراحی یکپارچه با ترکیب Cyber Future، Apple Vision و Royal Glass؛ نورهای هولوگرافیک، شیشه‌های چندلایه و عمق سه‌بعدی.", "افکت‌های تعاملی جدید: شمارنده‌های پویا، دکمه‌های مغناطیسی، موج لمس، انتقال نرم صفحات و انیمیشن آیکون‌ها.", "ساعت و تاریخ شمسی زنده بر اساس منطقه زمانی رسمی ایران، خوشامدگویی پویا و مرکز فرماندهی قابل‌چیدمان.", "نبض فعالیت و حلقه‌های سلامت موجودی به‌صورت زنده، همراه با تقویم جشن‌ها و مناسبت‌های ایرانی.", "افکت‌های مناسبتی نوروز، یلدا، مهرگان و سده؛ صدای رابط اختیاری و پرده حریم خصوصی پس از بی‌کاری." ],
     "1.69.99":[ "اضافه شدن ۵ تم رنگی جدید؛ مجموع تم‌ها به ۱۶ رسید.", "هماهنگ‌سازی رنگ اجزای سایت با تم انتخابی و بازطراحی سطوح با Liquid Glass و Glassmorphism.", "افزودن افکت سه‌بعدی ملایم به کارت‌های کلیدی با رعایت تجربه موبایل و کاهش حرکت." ],
