@@ -1066,7 +1066,7 @@ var FA_DIGITS = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
 
 function uid(){ return Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8); }
 function now(){ return Date.now(); }
-function clamp(n){ n = parseInt(n,10); return isNaN(n)?0:n; }
+function clamp(n){ var s=normalizeDigits(n).trim(); return /^-?\\d+$/.test(s)?Number(s):0; }
 function escapeHtml(s){ if(s==null)return ""; return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 function toFa(n){ return String(n).replace(/[0-9]/g,function(d){return FA_DIGITS[+d];}); }
 function normalizeDigits(s){
@@ -1399,7 +1399,7 @@ var dashboardRange=7;
 async function renderDashboard(){
   var products=await dbGetAll("products"); var txns=await dbGetAll("transactions");
   var totalQty=products.reduce(function(a,p){return a+(p.quantity||0);},0);
-  var today=new Date(); today.setHours(0,0,0,0); var todayMs=today.getTime();
+  var todayMs=tehranDayStart(new Date());
   var inToday=0,outToday=0;
   txns.forEach(function(t){ if(t.timestamp>=todayMs){ if(t.type==="incoming") inToday+=t.quantity; else if(t.type==="outgoing") outToday+=t.quantity; } });
   var lowCount=0,outCount=0;
@@ -1425,7 +1425,7 @@ on("rangeTabs","click",function(e){
     document.querySelectorAll("#rangeTabs .chart-tab").forEach(function(t){t.classList.toggle("active",t===e.target);}); renderDashboard(); }
 });
 function drawIOChart(txns,days){
-  var today=new Date(); today.setHours(0,0,0,0); var buckets=[];
+  var today=new Date(tehranDayStart(new Date())); var buckets=[];
   for(var i=days-1;i>=0;i--){ var d=new Date(today.getTime()-i*86400000); var j=gregorianToJalali(d.getFullYear(),d.getMonth()+1,d.getDate()); buckets.push({date:toFa(j[2])+" "+JALALI_MONTH_CHART[j[1]-1],in:0,out:0,ts:d.getTime()}); }
   txns.forEach(function(t){ var idx=Math.floor((t.timestamp-buckets[0].ts)/86400000); if(idx>=0&&idx<buckets.length){ if(t.type==="incoming") buckets[idx].in+=t.quantity; else if(t.type==="outgoing") buckets[idx].out+=t.quantity; } });
   var maxV=1; buckets.forEach(function(b){ if(b.in>maxV)maxV=b.in; if(b.out>maxV)maxV=b.out; });
