@@ -1530,7 +1530,7 @@ async function renderDashboard(){
     {lbl:"ناموجود",val:toFa(outCount),ic:"err",accent:outCount>0}
   ];
   document.getElementById("statsGrid").innerHTML=stats.map(function(s){return '<div class="stat-card glass'+(s.accent?" accent":"")+'"><div class="ic-bg '+s.ic+'"></div><div class="lbl">'+s.lbl+'</div><div class="val">'+s.val+'</div></div>';}).join("");
-  drawIOChart(txns,dashboardRange); drawBrandChart(products); drawStatusChart(products);
+  drawIOChart(txns,dashboardRange); drawBrandChart(products); drawStatusChart(products); initCardTilt();
   var low=products.filter(function(p){return statusOf(p)!=="ok";}).sort(function(a,b){return (a.quantity||0)-(b.quantity||0);});
   var lcCard=document.getElementById("lowStockCard");
   if(low.length){ lcCard.style.display="block"; document.getElementById("lowStockList").innerHTML=low.slice(0,8).map(function(p){
