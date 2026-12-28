@@ -775,8 +775,8 @@ body.perf #christmasDecor .christmas-snowflake{display:none!important}
           <form id="incomingForm" autocomplete="off">
             <div class="grid3">
               <div class="field"><label>نام کالا <span class="req">*</span></label><input class="input" name="name" required=""><div class="err-msg"></div></div>
-              <div class="field"><label>برند <span class="req">*</span></label><select class="select" name="brand" required><option value="">انتخاب برند...</option><option>میترا</option><option>خوشخواب</option><option>دکتر بیست</option><option>بهخواب</option><option>رویا</option><option>دنیز</option><option>توس</option><option>ماکسیمم</option><option>متفرقه</option></select><div class="err-msg"></div></div>
-              <div class="field"><label>سایز <span class="req">*</span></label><select class="select" name="size" required><option value="">انتخاب سایز...</option><option>80*180</option><option>90*200</option><option>100*200</option><option>120*200</option><option>140*200</option><option>160*200</option><option>180*200</option><option>200*200</option></select><div class="err-msg"></div></div>
+              <div class="field"><label>برند <span class="req">*</span></label><select class="select" name="brand" required><option value="">در حال دریافت برندهای موجود...</option></select><div class="err-msg"></div></div>
+              <div class="field"><label>سایز <span class="req">*</span></label><select class="select" name="size" required><option value="">ابتدا برند را انتخاب کنید...</option></select><div class="err-msg"></div></div>
             </div>
             <div class="grid3">
               <div class="field"><label>تعداد <span class="req">*</span></label><input class="input" name="quantity" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" min="1" step="1" value="1" required=""><div class="err-msg"></div></div>
@@ -1332,6 +1332,7 @@ var currentView="dashboard";
 function showView(name){
   if(name==="more") name="operations";
   currentView=name;
+  if(name==="incoming") refreshIncomingChoices().catch(function(err){console.error("Inventory choices:",err);toast("دریافت فهرست برند و سایز ناموفق بود.","err");});
   document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
   var el=document.getElementById("view-"+name); if(el) el.classList.add("active");
   document.querySelectorAll(".nav-item").forEach(function(n){ n.classList.toggle("active",n.dataset.view===name); });
@@ -1526,11 +1527,46 @@ function optionSelectHtml(name,label,options,value){
   if(value && opts.indexOf(value)<0) opts.unshift(value);
   return '<div class="field"><label>'+label+' <span class="req">*</span></label><select class="select" name="'+name+'" required><option value="">انتخاب '+label+'...</option>'+opts.map(function(v){return '<option value="'+escapeHtml(v)+'" '+(v===value?'selected':'')+'>'+escapeHtml(v)+'</option>';}).join('')+'</select></div>';
 }
-var MITRA_BRANDS=["میترا","خوشخواب","دکتر بیست","بهخواب","رویا","دنیز","توس","ماکسیمم","متفرقه"];
-var MITRA_SIZES=["80*180","90*200","100*200","120*200","140*200","160*200","180*200","200*200"];
-function openProductModal(product){
+function uniqueStockValues(products,key,brand){
+  var seen={};
+  return products.filter(function(p){
+    return Number(p.quantity||0)>0 && (!brand || String(p.brand||"")===brand);
+  }).map(function(p){return String(p[key]||"").trim();}).filter(function(v){
+    if(!v||seen[v])return false;seen[v]=true;return true;
+  }).sort(function(a,b){return a.localeCompare(b,"fa",{numeric:true});});
+}
+function fillSelect(select,label,values,selected){
+  if(!select)return;
+  var list=values.slice();
+  if(selected&&list.indexOf(selected)<0)list.unshift(selected);
+  select.innerHTML='<option value="">'+(list.length?'انتخاب '+label+'...':'فعلاً '+label+' موجودی ثبت‌شده ندارد')+'</option>'+
+    list.map(function(v){return '<option value="'+escapeHtml(v)+'">'+escapeHtml(v)+'</option>';}).join('');
+  select.value=selected&&list.indexOf(selected)>=0?selected:"";
+}
+async function loadInventoryChoices(){
+  var products=await dbGetAll("products");
+  return {products:products,brands:uniqueStockValues(products,"brand"),sizes:uniqueStockValues(products,"size")};
+}
+async function refreshIncomingChoices(){
+  var form=document.getElementById("incomingForm");if(!form)return;
+  var data=await loadInventoryChoices(),brand=form.elements.brand,size=form.elements.size,selectedBrand=brand.value,selectedSize=size.value;
+  fillSelect(brand,"برند",data.brands,selectedBrand);
+  fillSelect(size,"سایز",uniqueStockValues(data.products,"size",brand.value),selectedSize);
+  if(!brand.dataset.choiceBound){
+    brand.addEventListener("change",function(){fillSelect(size,"سایز",uniqueStockValues(data.products,"size",brand.value),"");});
+    brand.dataset.choiceBound="1";
+  }
+}
+async function openProductModal(product){
   var p=product||{name:"",brand:"",size:"",sku:"",quantity:"",minimumStock:"",notes:""};
-  showModal('<div class="modal-head"><h2 class="modal-title">'+(product?"ویرایش کالا":"کالای جدید")+'</h2><button class="icon-btn" onclick="app.closeModal()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><form id="productForm"><div class="grid3"><div class="field"><label>نام کالا <span class="req">*</span></label><input class="input" name="name" value="'+escapeHtml(p.name)+'" required autofocus></div>'+optionSelectHtml("brand","برند",MITRA_BRANDS,p.brand)+' '+optionSelectHtml("size","سایز",MITRA_SIZES,p.size)+'</div><div class="grid3"><div class="field"><label>موجودی <span class="req">*</span></label><input class="input" name="quantity" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" min="0" value="'+(p.quantity!=null?p.quantity:"")+'" required></div><div class="field"><label>حداقل موجودی</label><input class="input" name="minimumStock" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" min="0" value="'+(p.minimumStock||"")+'"></div><div class="field"><label>SKU</label><input class="input" name="sku" value="'+escapeHtml(p.sku||"")+'"></div></div><div class="field"><label>یادداشت</label><textarea class="textarea" name="notes">'+escapeHtml(p.notes||"")+'</textarea></div><div class="modal-foot"><button type="submit" class="btn btn-primary">ذخیره</button><button type="button" class="btn btn-ghost" onclick="app.closeModal()">لغو</button></div></form>');
+  var data=await loadInventoryChoices();
+  var brandHtml=optionSelectHtml("brand","برند",data.brands,p.brand);
+  var sizeHtml=optionSelectHtml("size","سایز",uniqueStockValues(data.products,"size",p.brand),p.size);
+  showModal('<div class="modal-head"><h2 class="modal-title">'+(product?"ویرایش کالا":"کالای جدید")+'</h2><button class="icon-btn" onclick="app.closeModal()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><form id="productForm"><div class="grid3"><div class="field"><label>نام کالا <span class="req">*</span></label><input class="input" name="name" value="'+escapeHtml(p.name)+'" required autofocus></div>'+brandHtml+' '+sizeHtml+'</div><div class="grid3"><div class="field"><label>موجودی <span class="req">*</span></label><input class="input" name="quantity" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" min="0" value="'+(p.quantity!=null?p.quantity:"")+'" required></div><div class="field"><label>حداقل موجودی</label><input class="input" name="minimumStock" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" min="0" value="'+(p.minimumStock||"")+'"></div><div class="field"><label>SKU</label><input class="input" name="sku" value="'+escapeHtml(p.sku||"")+'"></div></div><div class="field"><label>یادداشت</label><textarea class="textarea" name="notes">'+escapeHtml(p.notes||"")+'</textarea></div><div class="modal-foot"><button type="submit" class="btn btn-primary">ذخیره</button><button type="button" class="btn btn-ghost" onclick="app.closeModal()">لغو</button></div></form>');
+  var form=document.getElementById("productForm");
+  form.elements.brand.addEventListener("change",function(){
+    fillSelect(form.elements.size,"سایز",uniqueStockValues(data.products,"size",this.value),"");
+  });
   on("productForm","submit",function(e){
     e.preventDefault(); var f=e.target;
     var name=f.name.value.trim(),brand=f.brand.value.trim(),size=f.size.value.trim();
