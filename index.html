@@ -1037,6 +1037,7 @@ body::before,#christmasDecor,.mitra-widget::before,.mitra-widget::after,
           <div><h1 class="page-title">گزارش‌ها</h1><div class="page-sub">تحلیل عملیات انبار</div></div>
           <div class="actions no-print">
             <button class="btn btn-ghost" id="printReportBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>چاپ</button>
+            <button class="btn btn-danger" id="clearReportsBtn" style="display:none">پاک کردن گزارش‌ها</button>
             <button class="btn btn-primary" id="csvBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>خروجی CSV</button>
           </div>
         </div>
@@ -1279,7 +1280,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.70.06";
+var APP_VERSION = "1.70.07";
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -1393,6 +1394,7 @@ function showAuthGate(message){
   if(errorNode)errorNode.textContent=message||"";
 }
 function hideAuthGate(){ var gate=document.getElementById("authGate"); if(gate)gate.style.display="none"; }
+function isReportsAdmin(){ return !!(currentUser&&String(currentUser.email||"").toLowerCase()==="hosseinnajafi.138585@gmail.com"); }
 function getRecordId(store,val){
   if(store==="settings") return String(val.key);
   return String(val.id);
@@ -1451,6 +1453,8 @@ async function openDB(){
   currentProfile=profileResult.data||{display_name:(currentUser.email||"کاربر").split("@")[0]};
   var userLabel=document.getElementById("currentUserLabel");
   if(userLabel) userLabel.textContent=currentProfile.display_name;
+  var reportDeleteBtn=document.getElementById("clearReportsBtn");if(reportDeleteBtn)reportDeleteBtn.style.display=isReportsAdmin()?"inline-flex":"none";
+  var historyDeleteBtn=document.getElementById("clearHistBtn");if(historyDeleteBtn)historyDeleteBtn.style.display=isReportsAdmin()?"inline-flex":"none";
   document.getElementById("logoutBtn").onclick=async function(){
     if(confirm("از حساب کاربری خارج می‌شوی. ادامه می‌دهی؟")) await sb.auth.signOut();
   };
@@ -2102,6 +2106,17 @@ async function renderReports(){
   cards.innerHTML=items.map(function(t){ return '<div class="product-card glass"><div class="pc-head"><div><div class="pc-title">'+escapeHtml(t.productName)+'</div><div class="pc-meta">'+escapeHtml(t.brand)+' • '+escapeHtml(t.size)+'</div></div>'+(t.type==="incoming"?'<span class="tag in">ورود</span>':'<span class="tag out">خروج</span>')+'</div><div class="pc-grid"><div class="pc-cell"><div class="k">تعداد</div><div class="v">'+toFa(t.quantity)+'</div></div><div class="pc-cell"><div class="k">تاریخ</div><div class="v" style="font-size:var(--fs-xs)">'+formatJalali(t.timestamp)+'</div></div><div class="pc-cell"><div class="k">مشتری</div><div class="v">'+(t.customerName?escapeHtml(t.customerName):"—")+'</div></div><div class="pc-cell"><div class="k">فاکتور</div><div class="v">'+(t.invoiceNumber?escapeHtml(t.invoiceNumber):"—")+'</div></div></div></div>'; }).join("");
   renderPager("reportPager",reportPage,totalPages,function(p){reportPage=p;renderReports();});
 }
+on("clearReportsBtn","click",function(){
+  if(!isReportsAdmin()){toast("فقط مدیر مجاز به پاک کردن گزارش‌هاست.","err");return;}
+  confirmModal("پاک کردن تمام گزارش‌های ورود و خروج","تمام گزارش‌های ثبت‌شده ورود و خروج برای همه کاربران حذف می‌شوند. موجودی فعلی کالاها تغییر نمی‌کند و این عمل قابل بازگشت نیست.","حذف همه گزارش‌ها",async function(){
+    try{
+      await dbClear("transactions");
+      toast("تمام گزارش‌های ورود و خروج برای همه کاربران پاک شد.","ok");
+      reportPage=1;reportFiltered=[];await renderReports();
+      if(currentView==="dashboard")renderDashboard();
+    }catch(error){console.error("Clear reports:",error);toast("پاک کردن گزارش‌ها انجام نشد.","err");}
+  },{danger:true});
+});
 on("csvBtn","click",async function(){
   var txns=reportFiltered;
   if(txns.length===0){ toast("داده‌ای برای خروجی وجود ندارد.","warn"); return; }
@@ -2137,6 +2152,7 @@ async function renderHistory(){
   renderPager("histPager",histPage,totalPages,function(p){histPage=p;renderHistory();});
 }
 on("clearHistBtn","click",function(){
+  if(!isReportsAdmin()){toast("اجازه پاک کردن تاریخچه را ندارید.","err");return;}
   confirmModal("پاک کردن تاریخچه","تمام رکوردهای تاریخچه حذف می‌شوند. این عمل قابل بازگشت نیست.","پاک کردن",async function(){ await dbClear("history"); toast("تاریخچه پاک شد.","ok"); renderHistory(); },{danger:true});
 });
 
