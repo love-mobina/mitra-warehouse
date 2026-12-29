@@ -1280,7 +1280,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.70.07";
+var APP_VERSION = "1.70.08";
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -1533,11 +1533,6 @@ async function findProduct(name,brand,size){
   for(var i=0;i<all.length;i++){ if(productKey(all[i].name,all[i].brand,all[i].size)===key) return all[i]; }
   return null;
 }
-async function findArchivedProduct(name,brand,size){
-  var all=await dbGetAll("recycleBin"),key=productKey(name,brand,size);
-  for(var i=0;i<all.length;i++){if(all[i].zeroStockArchived&&productKey(all[i].name,all[i].brand,all[i].size)===key)return all[i];}
-  return null;
-}
 function statusOf(p){ if(!p||p.quantity<=0) return "err"; if(p.minimumStock&&p.quantity<=p.minimumStock) return "warn"; return "ok"; }
 function statusLabel(s){ return s==="ok"?"موجود":(s==="warn"?"کم‌موجود":"ناموجود"); }
 function statusBadge(s){ var ic=s==="ok"?"🟢":(s==="warn"?"🟡":"🔴"); return '<span class="badge '+s+'">'+ic+' '+statusLabel(s)+'</span>'; }
@@ -1786,8 +1781,7 @@ function setInventoryFilterOptions(select,values,placeholder,selected){
 }
 async function renderInventory(){
   var products=await dbGetAll("products"); products.sort(function(a,b){return (b.updatedAt||0)-(a.updatedAt||0);});
-  var inStock=products.filter(function(p){return Number(p.quantity||0)>0;});
-  var brands=uniqueStockValues(inStock,"brand"),sizes=uniqueStockValues(inStock,"size");
+  var brands=uniqueStockValues(products,"brand"),sizes=uniqueStockValues(products,"size");
   var brandSelect=document.getElementById("fBrand"),sizeSelect=document.getElementById("fSize");
   var selectedBrand=brandSelect.value||invFilters.brand,selectedSize=sizeSelect.value||invFilters.size;
   setInventoryFilterOptions(brandSelect,brands,"همه برندها",selectedBrand);
@@ -1832,7 +1826,7 @@ function optionSelectHtml(name,label,options,value){
 function uniqueStockValues(products,key,brand){
   var seen={};
   return products.filter(function(p){
-    return Number(p.quantity||0)>0 && (!brand || String(p.brand||"")===brand);
+    return (!brand || String(p.brand||"")===brand);
   }).map(function(p){return String(p[key]||"").trim();}).filter(function(v){
     if(!v||seen[v])return false;seen[v]=true;return true;
   }).sort(function(a,b){return a.localeCompare(b,"fa",{numeric:true});});
@@ -1854,7 +1848,7 @@ async function loadInventoryChoices(){
 }
 async function refreshIncomingChoices(){
   var form=document.getElementById("incomingForm");if(!form)return;
-  var data=await loadInventoryChoices(),archived=(await dbGetAll("recycleBin")).filter(function(p){return p.zeroStockArchived;}),choices=data.products.concat(archived),brand=form.elements.brand,size=form.elements.size,selectedBrand=brand.value,selectedSize=size.value;
+  var data=await loadInventoryChoices(),choices=data.products,brand=form.elements.brand,size=form.elements.size,selectedBrand=brand.value,selectedSize=size.value;
   form._mitraChoiceProducts=choices;
   fillSelect(brand,"برند",uniqueChoiceValues(choices,"brand"),selectedBrand);
   fillSelect(size,"سایز",uniqueChoiceValues(choices,"size",brand.value),selectedSize);
@@ -1872,8 +1866,7 @@ async function updateIncomingAvailability(form){
   if(!name||!brand||!size){el.textContent="";return;}
   var active=await findProduct(name,brand,size);
   if(active){el.textContent="موجودی فعلی: "+toFa(active.quantity||0);return;}
-  var archived=await findArchivedProduct(name,brand,size);
-  el.textContent=archived?"ناموجود — با ثبت ورود، کالا دوباره به فهرست موجودی برمی‌گردد.":"";
+  el.textContent=Number(active.quantity||0)<=0?"ناموجود — با ثبت ورود، موجودی همین کالا افزایش پیدا می‌کند.":"موجودی فعلی: "+toFa(active.quantity||0);
 }
 async function openProductModal(product){
   var p=product||{name:"",brand:"",size:"",quantity:"",minimumStock:"",notes:""};
@@ -1949,16 +1942,15 @@ on("incomingForm","submit",async function(e){
   if(!size){showFieldError(f.size,"سایز الزامی است.");return;}
   if(quantity<=0){showFieldError(f.quantity,"تعداد باید بزرگتر از صفر باشد.");return;}
   var existing=notes?null:await findProduct(name,brand,size);
-  if(!existing&&!notes)existing=await findArchivedProduct(name,brand,size);
   if(existing){
-    var wasArchived=!!existing.zeroStockArchived;
-    var confirmTitle=wasArchived?"این کالا ناموجود است.":"این کالا قبلاً ثبت شده است.";
-    var confirmBody=wasArchived?"کالای «"+escapeHtml(name)+" "+escapeHtml(brand)+" "+escapeHtml(size)+"» در حال حاضر ناموجود است.<br><br>با ثبت این ورود، دوباره به موجودی فعال اضافه می‌شود.<br>تعداد ورودی: <b>"+toFa(quantity)+"</b>":"کالای «"+escapeHtml(name)+" "+escapeHtml(brand)+" "+escapeHtml(size)+"» در انبار موجود است.<br><br>موجودی فعلی: <b>"+toFa(existing.quantity)+"</b><br>تعداد ورودی: <b>"+toFa(quantity)+"</b><br>موجودی جدید: <b>"+toFa(existing.quantity+quantity)+"</b><br><br>آیا می‌خواهید تعداد جدید به موجودی فعلی اضافه شود؟";
-    confirmModal(confirmTitle,confirmBody,wasArchived?"فعال‌سازی و ثبت ورود":"تأیید و افزایش موجودی",async function(){
+    var wasOutOfStock=Number(existing.quantity||0)<=0;
+    var confirmTitle=wasOutOfStock?"این کالا ناموجود است.":"این کالا قبلاً ثبت شده است.";
+    var confirmBody="کالای «"+escapeHtml(name)+" "+escapeHtml(brand)+" "+escapeHtml(size)+"» در فهرست کالاها ثبت شده است.<br><br>موجودی فعلی: <b>"+toFa(existing.quantity||0)+"</b><br>تعداد ورودی: <b>"+toFa(quantity)+"</b><br>موجودی جدید: <b>"+toFa((Number(existing.quantity)||0)+quantity)+"</b><br><br>آیا می‌خواهید تعداد جدید به موجودی همین کالا اضافه شود؟";
+    confirmModal(confirmTitle,confirmBody,"تأیید و افزایش موجودی",async function(){
       try{
-        var seed=Object.assign({},existing);delete seed.deletedAt;delete seed.zeroStockArchived;seed.updatedAt=now();
+        var seed=Object.assign({},existing);seed.updatedAt=now();
         await commitMovement("incoming",seed,quantity,notes,f,{});
-        toast(wasArchived?"کالای ناموجود دوباره به موجودی اضافه شد.":"ورود کالا با تأیید سرور ثبت شد.","ok"); f.reset(); document.getElementById("incomingStockInfo").textContent=""; await refreshIncomingChoices();renderInventory();renderRecent("incoming"); if(currentView==="dashboard") renderDashboard();
+        toast("ورود کالا با تأیید سرور ثبت شد.","ok"); f.reset(); document.getElementById("incomingStockInfo").textContent=""; await refreshIncomingChoices();renderInventory();renderRecent("incoming"); if(currentView==="dashboard") renderDashboard();
       }catch(err){console.error("Incoming movement:",err);toast("ثبت ورود ناموفق بود: "+(err.message||"خطای سرور"),"err");}
     },{gold:true});
   } else {
@@ -2659,6 +2651,11 @@ async function showFirstVisitUpdateNotice(){
       "دسترسی پاک کردن گزارش‌های ورود و خروج و تاریخچه فقط برای حساب hosseinnajafi.138585 فعال شد.",
       "پاک شدن گزارش‌ها از دیتابیس مشترک انجام می‌شود و پس از حذف، برای تمام کاربران ناپدید می‌شوند.",
       "محدودیت حذف در سطح دیتابیس اعمال شد؛ مخفی بودن دکمه به‌تنهایی مبنای امنیت نیست."
+    ],
+    "1.70.08":[
+      "کالاهایی که موجودی آن‌ها به صفر می‌رسد دیگر حذف یا به سطل زباله منتقل نمی‌شوند؛ در فهرست کالاها با وضعیت «ناموجود» باقی می‌مانند.",
+      "۱۸ کالای ناموجود قبلی به فهرست اصلی کالاها برگردانده شدند و موجودی آن‌ها صفر حفظ شد.",
+      "با ثبت ورود جدید، موجودی همان کالای ناموجود افزایش پیدا می‌کند و سابقه و مشخصات آن حفظ می‌شود."
     ]
   };
   var versions=Object.keys(notes).sort(function(a,b){
