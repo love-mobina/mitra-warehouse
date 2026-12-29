@@ -1785,7 +1785,7 @@ async function renderInventory(){
   var brandSelect=document.getElementById("fBrand"),sizeSelect=document.getElementById("fSize");
   var selectedBrand=brandSelect.value||invFilters.brand,selectedSize=sizeSelect.value||invFilters.size;
   setInventoryFilterOptions(brandSelect,brands,"همه برندها",selectedBrand);
-  setInventoryFilterOptions(sizeSelect,uniqueStockValues(inStock,"size",brandSelect.value),"همه سایزها",selectedSize);
+  setInventoryFilterOptions(sizeSelect,uniqueStockValues(products,"size",brandSelect.value),"همه سایزها",selectedSize);
   invFilters.brand=brandSelect.value.toLowerCase();invFilters.size=sizeSelect.value.toLowerCase();
   invFiltered=products.filter(function(p){
     if(invFilters.name&&(p.name||"").toLowerCase().indexOf(invFilters.name)<0) return false;
