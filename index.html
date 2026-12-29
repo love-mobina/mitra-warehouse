@@ -1865,8 +1865,8 @@ async function updateIncomingAvailability(form){
   var name=form.elements.name.value.trim(),brand=form.elements.brand.value,size=form.elements.size.value;
   if(!name||!brand||!size){el.textContent="";return;}
   var active=await findProduct(name,brand,size);
-  if(active){el.textContent="موجودی فعلی: "+toFa(active.quantity||0);return;}
-  el.textContent=Number(active.quantity||0)<=0?"ناموجود — با ثبت ورود، موجودی همین کالا افزایش پیدا می‌کند.":"موجودی فعلی: "+toFa(active.quantity||0);
+  if(active){el.textContent=Number(active.quantity||0)<=0?"ناموجود — با ثبت ورود، موجودی همین کالا افزایش پیدا می‌کند.":"موجودی فعلی: "+toFa(active.quantity||0);return;}
+  el.textContent="";
 }
 async function openProductModal(product){
   var p=product||{name:"",brand:"",size:"",quantity:"",minimumStock:"",notes:""};
@@ -2249,7 +2249,7 @@ async function renderSettings(){
   document.getElementById("swStatus").textContent=("serviceWorker" in navigator)?"فعال":"پشتیبانی نمی‌شود";
   var perf=await getSetting("perf",false),toggle=document.getElementById("perfToggle");if(toggle)toggle.checked=!!perf;
   var products=await dbGetAll("products"),tx=await dbGetAll("transactions"),archived=await dbGetAll("recycleBin");
-  var zero=archived.filter(function(p){return !!p.zeroStockArchived;}).length;
+  var zero=products.filter(function(p){return Number(p.quantity||0)<=0;}).length;
   var total=products.reduce(function(n,p){return n+Number(p.quantity||0);},0);
   var info=document.getElementById("settingsDataInfo");
   if(info)info.innerHTML='<div class="item"><div class="k">کالاهای فعال</div><div class="v">'+toFa(products.length)+'</div></div><div class="item"><div class="k">مجموع تعداد موجودی</div><div class="v">'+toFa(total)+'</div></div><div class="item"><div class="k">تراکنش‌های ثبت‌شده</div><div class="v">'+toFa(tx.length)+'</div></div><div class="item"><div class="k">کالاهای ناموجود</div><div class="v">'+toFa(zero)+'</div></div>';
