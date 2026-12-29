@@ -1037,7 +1037,6 @@ body::before,#christmasDecor,.mitra-widget::before,.mitra-widget::after,
           <div><h1 class="page-title">گزارش‌ها</h1><div class="page-sub">تحلیل عملیات انبار</div></div>
           <div class="actions no-print">
             <button class="btn btn-ghost" id="printReportBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>چاپ</button>
-            <button class="btn btn-danger" id="clearReportsBtn" style="display:none">پاک کردن گزارش‌ها</button>
             <button class="btn btn-primary" id="csvBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>خروجی CSV</button>
           </div>
         </div>
@@ -1065,7 +1064,7 @@ body::before,#christmasDecor,.mitra-widget::before,.mitra-widget::after,
         </div>
         <div class="stats-grid" id="reportStats" style="grid-template-columns:repeat(4,1fr);margin-top:14px"></div>
         <div class="card glass" style="margin-top:14px">
-          <div class="table-wrap"><table class="tbl"><thead><tr><th>تاریخ</th><th>زمان</th><th>نوع</th><th>کالا</th><th>برند</th><th>سایز</th><th>تعداد</th><th>مشتری</th><th>فاکتور</th></tr></thead><tbody id="reportTbody"></tbody></table></div>
+          <div class="table-wrap"><table class="tbl"><thead><tr><th>تاریخ</th><th>زمان</th><th>نوع</th><th>کالا</th><th>برند</th><th>سایز</th><th>تعداد</th><th>مشتری</th><th>فاکتور</th><th class="no-print">مدیریت</th></tr></thead><tbody id="reportTbody"></tbody></table></div>
           <div class="cards-list" id="reportCards"></div>
           <div id="reportEmpty" class="empty" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18"></path><path d="M7 14l4-4 4 4 5-5"></path></svg><div class="t">داده‌ای برای نمایش وجود ندارد.</div></div>
           <div class="pager" id="reportPager"></div>
@@ -1076,10 +1075,9 @@ body::before,#christmasDecor,.mitra-widget::before,.mitra-widget::after,
       <section class="view" id="view-history">
         <div class="page-head">
           <div><h1 class="page-title">تاریخچه عملیات</h1><div class="page-sub">ثبت تمامی تغییرات</div></div>
-          <div class="actions"><button class="btn btn-ghost" id="clearHistBtn" title="حذف تاریخچه غیرفعال است"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>پاک کردن تاریخچه</button></div>
         </div>
         <div class="card glass">
-          <div class="table-wrap"><table class="tbl"><thead><tr><th>عملیات</th><th>کالا</th><th>تعداد</th><th>مشتری</th><th>فاکتور</th><th>زمان</th><th>جزئیات</th></tr></thead><tbody id="histTbody"></tbody></table></div>
+          <div class="table-wrap"><table class="tbl"><thead><tr><th>عملیات</th><th>کالا</th><th>تعداد</th><th>مشتری</th><th>فاکتور</th><th>زمان</th><th>جزئیات</th><th class="no-print">مدیریت</th></tr></thead><tbody id="histTbody"></tbody></table></div>
           <div id="histEmpty" class="empty" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><div class="t">هنوز عملیاتی ثبت نشده است.</div></div>
           <div class="pager" id="histPager"></div>
         </div>
@@ -1280,7 +1278,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.70.08";
+var APP_VERSION = "1.70.09";
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -1453,8 +1451,6 @@ async function openDB(){
   currentProfile=profileResult.data||{display_name:(currentUser.email||"کاربر").split("@")[0]};
   var userLabel=document.getElementById("currentUserLabel");
   if(userLabel) userLabel.textContent=currentProfile.display_name;
-  var reportDeleteBtn=document.getElementById("clearReportsBtn");if(reportDeleteBtn)reportDeleteBtn.style.display=isReportsAdmin()?"inline-flex":"none";
-  var historyDeleteBtn=document.getElementById("clearHistBtn");if(historyDeleteBtn)historyDeleteBtn.style.display=isReportsAdmin()?"inline-flex":"none";
   document.getElementById("logoutBtn").onclick=async function(){
     if(confirm("از حساب کاربری خارج می‌شوی. ادامه می‌دهی؟")) await sb.auth.signOut();
   };
@@ -2094,21 +2090,24 @@ async function renderReports(){
   empty.style.display="none";
   var totalPages=Math.ceil(reportFiltered.length/PAGE_SIZE); if(reportPage>totalPages) reportPage=totalPages;
   var start=(reportPage-1)*PAGE_SIZE,items=reportFiltered.slice(start,start+PAGE_SIZE);
-  tbody.innerHTML=items.map(function(t){ return '<tr><td>'+formatJalali(t.timestamp)+'</td><td>'+formatTimeShort(t.timestamp)+'</td><td>'+(t.type==="incoming"?'<span class="tag in">ورود</span>':'<span class="tag out">خروج</span>')+'</td><td>'+escapeHtml(t.productName)+'</td><td>'+escapeHtml(t.brand)+'</td><td>'+escapeHtml(t.size)+'</td><td style="font-weight:700">'+toFa(t.quantity)+'</td><td>'+(t.customerName?escapeHtml(t.customerName):'<span class="muted2">—</span>')+'</td><td>'+(t.invoiceNumber?escapeHtml(t.invoiceNumber):'<span class="muted2">—</span>')+'</td></tr>'; }).join("");
-  cards.innerHTML=items.map(function(t){ return '<div class="product-card glass"><div class="pc-head"><div><div class="pc-title">'+escapeHtml(t.productName)+'</div><div class="pc-meta">'+escapeHtml(t.brand)+' • '+escapeHtml(t.size)+'</div></div>'+(t.type==="incoming"?'<span class="tag in">ورود</span>':'<span class="tag out">خروج</span>')+'</div><div class="pc-grid"><div class="pc-cell"><div class="k">تعداد</div><div class="v">'+toFa(t.quantity)+'</div></div><div class="pc-cell"><div class="k">تاریخ</div><div class="v" style="font-size:var(--fs-xs)">'+formatJalali(t.timestamp)+'</div></div><div class="pc-cell"><div class="k">مشتری</div><div class="v">'+(t.customerName?escapeHtml(t.customerName):"—")+'</div></div><div class="pc-cell"><div class="k">فاکتور</div><div class="v">'+(t.invoiceNumber?escapeHtml(t.invoiceNumber):"—")+'</div></div></div></div>'; }).join("");
+  tbody.innerHTML=items.map(function(t){ return '<tr><td>'+formatJalali(t.timestamp)+'</td><td>'+formatTimeShort(t.timestamp)+'</td><td>'+(t.type==="incoming"?'<span class="tag in">ورود</span>':'<span class="tag out">خروج</span>')+'</td><td>'+escapeHtml(t.productName)+'</td><td>'+escapeHtml(t.brand)+'</td><td>'+escapeHtml(t.size)+'</td><td style="font-weight:700">'+toFa(t.quantity)+'</td><td>'+(t.customerName?escapeHtml(t.customerName):'<span class="muted2">—</span>')+'</td><td>'+(t.invoiceNumber?escapeHtml(t.invoiceNumber):'<span class="muted2">—</span>')+'</td><td class="no-print">'+(isReportsAdmin()?'<button class="btn btn-danger btn-sm" onclick="app.deleteSingleReport(\\\''+escapeHtml(t.id)+'\\\')">حذف همین گزارش</button>':'—')+'</td></tr>'; }).join("");
+  cards.innerHTML=items.map(function(t){ return '<div class="product-card glass"><div class="pc-head"><div><div class="pc-title">'+escapeHtml(t.productName)+'</div><div class="pc-meta">'+escapeHtml(t.brand)+' • '+escapeHtml(t.size)+'</div></div>'+(t.type==="incoming"?'<span class="tag in">ورود</span>':'<span class="tag out">خروج</span>')+'</div><div class="pc-grid"><div class="pc-cell"><div class="k">تعداد</div><div class="v">'+toFa(t.quantity)+'</div></div><div class="pc-cell"><div class="k">تاریخ</div><div class="v" style="font-size:var(--fs-xs)">'+formatJalali(t.timestamp)+'</div></div><div class="pc-cell"><div class="k">مشتری</div><div class="v">'+(t.customerName?escapeHtml(t.customerName):"—")+'</div></div><div class="pc-cell"><div class="k">فاکتور</div><div class="v">'+(t.invoiceNumber?escapeHtml(t.invoiceNumber):"—")+'</div></div></div>'+(isReportsAdmin()?'<div class="pc-actions no-print"><button class="btn btn-danger btn-sm" onclick="app.deleteSingleReport(\\\''+escapeHtml(t.id)+'\\\')">حذف همین گزارش</button></div>':'')+'</div>'; }).join("");
   renderPager("reportPager",reportPage,totalPages,function(p){reportPage=p;renderReports();});
 }
-on("clearReportsBtn","click",function(){
-  if(!isReportsAdmin()){toast("فقط مدیر مجاز به پاک کردن گزارش‌هاست.","err");return;}
-  confirmModal("پاک کردن تمام گزارش‌های ورود و خروج","تمام گزارش‌های ثبت‌شده ورود و خروج برای همه کاربران حذف می‌شوند. موجودی فعلی کالاها تغییر نمی‌کند و این عمل قابل بازگشت نیست.","حذف همه گزارش‌ها",async function(){
+async function deleteSingleReport(id){
+  if(!isReportsAdmin()){toast("فقط مدیر اجازه حذف گزارش را دارد.","err");return;}
+  if(!id)return;
+  confirmModal("حذف همین گزارش","فقط همین گزارش انتخاب‌شده از فهرست گزارش‌ها و تاریخچه حذف می‌شود. سایر گزارش‌ها و موجودی کالاها بدون تغییر باقی می‌مانند. این عمل قابل بازگشت نیست.","حذف همین مورد",async function(){
     try{
-      await dbClear("transactions");
-      toast("تمام گزارش‌های ورود و خروج برای همه کاربران پاک شد.","ok");
-      reportPage=1;reportFiltered=[];await renderReports();
+      var result=await sb.rpc("warehouse_delete_single_report",{p_operation_id:String(id)});
+      if(result.error)throw result.error;
+      toast("فقط همین گزارش حذف شد؛ سایر گزارش‌ها دست‌نخورده باقی ماندند.","ok");
+      await renderReports();
+      if(currentView==="history")await renderHistory();
       if(currentView==="dashboard")renderDashboard();
-    }catch(error){console.error("Clear reports:",error);toast("پاک کردن گزارش‌ها انجام نشد.","err");}
+    }catch(error){console.error("Delete single report:",error);toast("حذف این گزارش انجام نشد: "+(error.message||"خطای نامشخص"),"err");}
   },{danger:true});
-});
+}
 on("csvBtn","click",async function(){
   var txns=reportFiltered;
   if(txns.length===0){ toast("داده‌ای برای خروجی وجود ندارد.","warn"); return; }
@@ -2139,14 +2138,10 @@ async function renderHistory(){
     if(d.brand) parts.push("برند: "+escapeHtml(d.brand));
     if(d.customerName) parts.push("مشتری: "+escapeHtml(d.customerName));
     if(d.invoiceNumber) parts.push("فاکتور: "+escapeHtml(d.invoiceNumber));
-    return '<tr><td><span class="tag'+(h.action==="outgoing"?" out":"")+'">'+(labels[h.action]||h.action)+'</span></td><td>'+escapeHtml(d.productName||"")+'</td><td>'+(d.quantity!=null?toFa(d.quantity):"—")+'</td><td>'+escapeHtml(d.customerName||"—")+'</td><td>'+escapeHtml(d.invoiceNumber||"—")+'</td><td class="muted">'+formatJalali(h.timestamp,true)+'</td><td class="muted" style="font-size:var(--fs-xs)">'+parts.join(" • ")+'</td></tr>';
+    return '<tr><td><span class="tag'+(h.action==="outgoing"?" out":"")+'">'+(labels[h.action]||h.action)+'</span></td><td>'+escapeHtml(d.productName||"") +'</td><td>'+(d.quantity!=null?toFa(d.quantity):"—")+'</td><td>'+escapeHtml(d.customerName||"—")+'</td><td>'+escapeHtml(d.invoiceNumber||"—")+'</td><td class="muted">'+formatJalali(h.timestamp,true)+'</td><td class="muted" style="font-size:var(--fs-xs)">'+parts.join(" • ")+'</td><td class="no-print">'+(isReportsAdmin()?'<button class="btn btn-danger btn-sm" onclick="app.deleteSingleReport(\\\''+escapeHtml(h.id)+'\\\')">حذف همین مورد</button>':'—')+'</td></tr>';
   }).join("");
   renderPager("histPager",histPage,totalPages,function(p){histPage=p;renderHistory();});
 }
-on("clearHistBtn","click",function(){
-  if(!isReportsAdmin()){toast("اجازه پاک کردن تاریخچه را ندارید.","err");return;}
-  confirmModal("پاک کردن تاریخچه","تمام رکوردهای تاریخچه حذف می‌شوند. این عمل قابل بازگشت نیست.","پاک کردن",async function(){ await dbClear("history"); toast("تاریخچه پاک شد.","ok"); renderHistory(); },{danger:true});
-});
 
 /* INBOX — only inventory incoming/outgoing notifications */
 var inboxFilter="all";
@@ -2439,7 +2434,7 @@ function showSwUpdateToast(reg){
 }
 
 /* PUBLIC API */
-window.app={editProduct:editProduct,deleteProduct:deleteProduct,restoreProduct:restoreProduct,purgeProduct:purgeProduct,markInboxRead:markInboxRead,hideRecent:hideRecent,closeModal:closeModal};
+window.app={editProduct:editProduct,deleteProduct:deleteProduct,restoreProduct:restoreProduct,purgeProduct:purgeProduct,markInboxRead:markInboxRead,hideRecent:hideRecent,deleteSingleReport:deleteSingleReport,closeModal:closeModal};
 
 
 
@@ -2656,6 +2651,11 @@ async function showFirstVisitUpdateNotice(){
       "کالاهایی که موجودی آن‌ها به صفر می‌رسد دیگر حذف یا به سطل زباله منتقل نمی‌شوند؛ در فهرست کالاها با وضعیت «ناموجود» باقی می‌مانند.",
       "۱۸ کالای ناموجود قبلی به فهرست اصلی کالاها برگردانده شدند و موجودی آن‌ها صفر حفظ شد.",
       "با ثبت ورود جدید، موجودی همان کالای ناموجود افزایش پیدا می‌کند و سابقه و مشخصات آن حفظ می‌شود."
+    ],
+    "1.70.09":[
+      "حذف گروهی گزارش‌ها و تاریخچه برداشته شد تا گزارش‌ها ناخواسته یک‌جا پاک نشوند.",
+      "مدیر می‌تواند فقط همان گزارش ورود یا خروج انتخاب‌شده را از بخش گزارش‌ها حذف کند.",
+      "حذف یک گزارش، فقط همان رکورد و مورد متناظر آن در تاریخچه را حذف می‌کند؛ موجودی کالا و سایر گزارش‌ها تغییر نمی‌کنند."
     ]
   };
   var versions=Object.keys(notes).sort(function(a,b){
