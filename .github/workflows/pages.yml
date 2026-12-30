@@ -34,12 +34,14 @@ jobs:
           import json
           source = Path("index.html").read_text(encoding="utf-8")
           app_version = re.search(r'var APP_VERSION = "([^"]+)";', source)
+          app_build = re.search(r'var APP_BUILD = "([^"]+)";', source)
           published_version = json.loads(Path("version.json").read_text(encoding="utf-8")).get("version")
           worker = Path("service-worker.js").read_text(encoding="utf-8")
+          cache_name = re.search(r'const CACHE_NAME = "(mitra-warehouse-v\\d+)";', worker)
           if not app_version or app_version.group(1) != published_version:
               raise SystemExit("APP_VERSION and version.json do not match")
-          if "v" + published_version not in worker or "mitra-warehouse-v44" not in worker:
-              raise SystemExit("Service worker cache/version mismatch")
+          if not app_build or "v" + app_build.group(1) not in worker or not cache_name:
+              raise SystemExit("Service worker build/cache marker mismatch")
           required_ids = ["profileNickname", "incomingStepNext", "incomingStepBack", "incomingSubmitBtn", "view-more", "view-health", "view-notfound", "excelBtn", "fSort", "reportMonthlySummary"]
           missing = [item for item in required_ids if f'id="{item}"' not in source]
           if missing:
