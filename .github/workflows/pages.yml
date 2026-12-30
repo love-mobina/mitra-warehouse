@@ -1,3 +1,4 @@
+# Deployment workflow for the MITRA warehouse PWA.
 name: Deploy MITRA to GitHub Pages
 
 on:
