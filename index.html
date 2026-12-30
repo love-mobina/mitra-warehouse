@@ -860,20 +860,23 @@ body[data-theme="coral"]{--bg:#211116;--bg2:#351c23;--bg3:#4b2930;--pri:#dc6e69;
   .content{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important;}
 }
 
-/* ================= VERSION 1.70.13 — SQUARE DASHBOARD METRICS ================= */
-.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.stat-card{aspect-ratio:1/1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(13px,3vw,22px);border-radius:22px;isolation:isolate;background:linear-gradient(145deg,rgba(43,55,88,.98),rgba(17,25,46,.98));border:1px solid rgba(205,214,255,.2);border-bottom:3px solid rgba(0,0,0,.34);box-shadow:0 12px 0 rgba(0,0,0,.16),0 18px 30px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -7px 14px rgba(0,0,0,.12);position:relative;overflow:hidden}
+/* ================= VERSION 1.70.15 — RESPONSIVE DASHBOARD + HOLD DELETE ================= */
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,16px)}
+.stat-card{aspect-ratio:1/1;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(12px,2.2vw,22px);border-radius:22px;isolation:isolate;background:linear-gradient(145deg,rgba(43,55,88,.98),rgba(17,25,46,.98));border:1px solid rgba(205,214,255,.2);border-bottom:3px solid rgba(0,0,0,.34);box-shadow:0 12px 0 rgba(0,0,0,.16),0 18px 30px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -7px 14px rgba(0,0,0,.12);position:relative;overflow:hidden}
 .stat-card:before{content:"";position:absolute;inset:0 0 auto;height:42%;background:linear-gradient(180deg,rgba(255,255,255,.10),transparent);pointer-events:none;z-index:-1}
-.stat-card .lbl,.stat-card .val,.stat-card .sub{position:relative;z-index:1}
-.stat-card .lbl{font-size:clamp(11px,2.8vw,13px);line-height:1.6}
-.stat-card .val{font-size:clamp(25px,6vw,34px);line-height:1.25;margin-top:10px;text-shadow:0 2px 10px rgba(0,0,0,.22)}
+.stat-card .lbl,.stat-card .val,.stat-card .sub{position:relative;z-index:1;width:100%;text-align:center}
+.stat-card .lbl{font-size:clamp(11px,1.4vw,14px);line-height:1.6;overflow-wrap:anywhere}
+.stat-card .val{font-size:clamp(24px,3.2vw,36px);line-height:1.25;margin-top:9px;text-shadow:0 2px 10px rgba(0,0,0,.22);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .stat-card .ic-bg{width:82px;height:82px;left:-18px;bottom:-20px;opacity:.16;z-index:-1}
 .stat-card.accent{border-color:rgba(184,173,255,.45)}
+@media(max-width:1100px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:640px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat-card{padding:clamp(10px,3vw,15px);border-radius:18px}.stat-card .lbl{font-size:clamp(10px,2.8vw,12px)}.stat-card .val{font-size:clamp(22px,6vw,29px);margin-top:7px}}
+@media(max-width:360px){.stats-grid{gap:8px}.stat-card{padding:8px;border-radius:15px}.stat-card .val{font-size:21px}}
 .app-footer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px 8px calc(10px + env(safe-area-inset-bottom));text-align:center}
 .app-footer .footer-version-label{margin:0;opacity:.78;direction:rtl}
 .app-footer .footer-version-label b{font-weight:800;font-variant-numeric:tabular-nums}
 .app-footer .footer-credit{font-size:10px;letter-spacing:.5px;opacity:.55;direction:ltr}
-@media(max-width:400px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat-card{padding:12px;border-radius:17px}.stat-card .val{font-size:23px}}
+@media(max-width:400px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat-card{padding:9px;border-radius:15px}.stat-card .val{font-size:21px}}
 
 
 /* ================= VERSION 1.70.14 — MOTION SYSTEM ================= */
@@ -903,12 +906,11 @@ body[data-theme="coral"]{--bg:#211116;--bg2:#351c23;--bg3:#4b2930;--pri:#dc6e69;
 .stat-card{transform-style:preserve-3d;transform:perspective(900px) rotateX(1deg) rotateY(-1deg);transition:transform .42s var(--motion-smooth),box-shadow .42s ease,border-color .3s ease}
 .stat-card>*{transform:translateZ(12px)}
 .stat-card.tilt-active{transition:box-shadow .15s ease}
-.hold-delete{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.hold-delete:after{content:"";position:absolute;inset:auto 0 0;height:4px;width:0;background:rgba(255,255,255,.82);border-radius:0 0 inherit inherit;pointer-events:none}
-.hold-delete.holding-delete:after{width:100%;transition:width .82s linear}
+.hold-delete{position:relative;isolation:isolate;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.hold-delete:before{content:"";position:absolute;z-index:0;inset:0;background:rgba(255,255,255,.24);transform:scaleX(0);transform-origin:right;pointer-events:none;border-radius:inherit}
+.hold-delete.holding-delete:before{animation:holdDeleteFill .82s linear forwards}
+.hold-delete>*{position:relative;z-index:1}
 .hold-delete.holding-delete{filter:brightness(1.12);transform:scale(.985)}
-.hold-delete[data-hold-label]:before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.12);transform:scaleX(0);transform-origin:right;pointer-events:none}
-.hold-delete.holding-delete[data-hold-label]:before{animation:holdDeleteFill .82s linear forwards}
 @keyframes holdDeleteFill{to{transform:scaleX(1)}}
 .update-heart-btn{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto 18px;padding:9px 15px;border:1px solid rgba(244,114,182,.3);border-radius:999px;background:linear-gradient(135deg,rgba(244,114,182,.13),rgba(167,139,250,.12));color:#f9a8d4;font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:transform .35s var(--motion-spring),background .3s ease,box-shadow .3s ease}
 .update-heart-btn svg{width:20px;height:20px;fill:transparent;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;transition:fill .25s ease,transform .4s var(--motion-spring)}
@@ -964,15 +966,15 @@ body.perf .bottom-nav-inner:before,body.perf .bn-item,body.perf .update-heart-bt
         <div class="nav-label">عملیات</div>
         <button class="nav-item" data-view="reports"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 14l4-4 4 4 5-5"></path></svg>گزارش‌ها</button>
         <button class="nav-item" data-view="history"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>تاریخچه عملیات</button>
-        <button class="nav-item" data-view="inbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path><path d="M19 4l1.5-1.5"></path></svg>اینباکس <span id="inboxBadge" class="inbox-badge" style="display:none">۰</span></button>
-        <button class="nav-item" data-view="recycle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="m6 7 1 13h10l1-13"></path><path d="M10 11v5M14 11v5"></path><path d="M3 4h18"></path></svg>سطل زباله</button>
+        <button class="nav-item" data-view="inbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 17V7A1.5 1.5 0 0 1 4 5.5Z"/><path d="m3.5 7 8.5 6 8.5-6"/><path d="M18.5 3.5v4M16.5 5.5h4"/></svg>اینباکس <span id="inboxBadge" class="inbox-badge" style="display:none">۰</span></button>
+        <button class="nav-item" data-view="recycle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 4.2 10 2.8l1.2 2.1-1.7 1"/><path d="m14.1 4.3 2.2-.1.8 2.2-1.8.7"/><path d="m5.1 9.1-1.3 2.2 1.9 1.1 1.2-2"/><path d="M8.2 6.2 6.4 9.4M15.9 6.3l1.8 3.1M7.4 15.8l-1.2 2.1h11.6l-1.2-2.1"/><path d="M5.2 8.8 3.8 11l2.2 1.2M18.8 8.8l1.4 2.2-2.2 1.2M7.5 18.5h9"/><path d="M6 8.8h12l-1 12H7z"/></svg>سطل زباله</button>
       </div>
       <div class="nav-group">
         <div class="nav-label">سیستم</div>
         <button class="nav-item" data-view="backup"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14a9 3 0 0 0 18 0V5"></path><path d="M3 12a9 3 0 0 0 18 0"></path></svg>بکاپ و ریکاوری</button>
         <button class="nav-item" data-view="photos"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="8.5" cy="9" r="1.5"></circle><path d="m21 15-5-5L5 20"></path></svg>تصاویر انبار</button>
         <button class="nav-item" data-view="support"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5Z"></path><path d="M8 12h8M8 8.5h5"></path></svg>پشتیبانی</button>
-        <button class="nav-item" data-view="settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" r="2" fill="var(--bg2)"></circle><circle cx="15" cy="12" r="2" fill="var(--bg2)"></circle><circle cx="11" cy="18" r="2" fill="var(--bg2)"></circle></svg>تنظیمات</button>
+        <button class="nav-item" data-view="settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 14 4l2.3-.2 1.1 2 2.1 1-.2 2.3 1.2 1.9-1.2 1.9.2 2.3-2.1 1-1.1 2-2.3-.2-2 1.2-2-1.2-2.3.2-1.1-2-2.1-1 .2-2.3L3.5 11l1.2-1.9-.2-2.3 2.1-1 1.1-2L10 4z"/><circle cx="12" cy="11.5" r="3.1"/></svg>تنظیمات</button>
       </div>
     </nav>
   </aside>
@@ -1380,7 +1382,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.70.14";
+var APP_VERSION = "1.70.15";
 var footerVersionNode = document.getElementById("footerVersion");
 if(footerVersionNode) footerVersionNode.textContent = APP_VERSION;
 var PAGE_SIZE = 20;
@@ -2564,8 +2566,9 @@ function showSwUpdateToast(reg){
 /* MITRA MOTION & ACCESSIBLE HOLD-TO-DELETE */
 (function(){
   var holdTimers=new WeakMap(),holdArmed=new WeakSet(),ignoreNativeClick=new WeakSet();
+  var activeHoldButton=null,activeHoldPointer=null;
   function isDeleteButton(node){
-    return !!(node && node.matches && (node.matches("[data-hold-delete]") || node.matches(".btn-danger") || /deleteProduct|purgeProduct|deleteSingleReport/.test(node.getAttribute("onclick")||"")));
+    return !!(node && node.matches && (node.matches("[data-hold-delete]") || node.matches(".btn-danger") || node.matches(".delete-btn") || /deleteProduct|purgeProduct|deleteSingleReport|deleteHistory|removeProduct/.test(node.getAttribute("onclick")||"")));
   }
   function markDeleteButtons(root){
     (root||document).querySelectorAll("button").forEach(function(btn){
@@ -2576,20 +2579,29 @@ function showSwUpdateToast(reg){
   new MutationObserver(function(records){records.forEach(function(rec){rec.addedNodes.forEach(function(node){if(node.nodeType===1){if(node.matches&&node.matches("button")&&isDeleteButton(node))node.classList.add("hold-delete");markDeleteButtons(node);}});});}).observe(document.body,{childList:true,subtree:true});
   document.addEventListener("pointerdown",function(e){
     var btn=e.target.closest&&e.target.closest("button.hold-delete");if(!btn||btn.disabled)return;
+    if(activeHoldButton){var previous=holdTimers.get(activeHoldButton);if(previous)clearTimeout(previous);activeHoldButton.classList.remove("holding-delete");}
+    activeHoldButton=btn;activeHoldPointer=e.pointerId;
     clearTimeout(holdTimers.get(btn));btn.classList.add("holding-delete");
-    var timer=setTimeout(function(){holdTimers.delete(btn);btn.classList.remove("holding-delete");holdArmed.add(btn);ignoreNativeClick.add(btn);btn.click();},820);
+    var timer=setTimeout(function(){
+      holdTimers.delete(btn);btn.classList.remove("holding-delete");
+      activeHoldButton=null;activeHoldPointer=null;
+      holdArmed.add(btn);ignoreNativeClick.add(btn);btn.click();
+    },820);
     holdTimers.set(btn,timer);
   },true);
   function cancelHold(e){
-    var btn=e.target.closest&&e.target.closest("button.hold-delete");if(!btn)return;
-    var timer=holdTimers.get(btn);if(timer){clearTimeout(timer);holdTimers.delete(btn);}
+    if(!activeHoldButton)return;
+    if(e.pointerId!==undefined&&activeHoldPointer!==null&&e.pointerId!==activeHoldPointer)return;
+    var btn=activeHoldButton,timer=holdTimers.get(btn);
+    if(timer){clearTimeout(timer);holdTimers.delete(btn);}
     btn.classList.remove("holding-delete");
+    activeHoldButton=null;activeHoldPointer=null;
   }
   document.addEventListener("pointerup",cancelHold,true);
   document.addEventListener("pointercancel",cancelHold,true);
   document.addEventListener("click",function(e){
     var btn=e.target.closest&&e.target.closest("button.hold-delete");if(!btn)return;
-    if(holdArmed.has(btn)){holdArmed.delete(btn);return;}
+    if(holdArmed.has(btn)){holdArmed.delete(btn);ignoreNativeClick.delete(btn);return;}
     if(ignoreNativeClick.has(btn)){ignoreNativeClick.delete(btn);e.preventDefault();e.stopImmediatePropagation();return;}
     if(e.detail!==0){e.preventDefault();e.stopImmediatePropagation();return;}
   },true);
@@ -2870,6 +2882,11 @@ async function showFirstVisitUpdateNotice(){
       "شش کارت آمار داشبورد به کارت‌های مربعی سه‌بعدی تبدیل شدند و در هر ردیف دو کارت کنار هم نمایش داده می‌شوند.",
       "اعتبار طراح در پایین شماره نسخه سایت قرار گرفت.",
       "آیکون‌های اعلان‌ها، سطل زباله و تنظیمات با نمادهای SVG مرتبط جایگزین شدند."
+    ],
+    "1.70.15":[
+      "نوار پرشونده داخل دکمه حذف اضافه شد؛ حذف فقط پس از نگه‌داشتن کامل دکمه انجام می‌شود و با رهاکردن زودتر لغو خواهد شد.",
+      "چیدمان شش کارت داشبورد برای نمایشگرهای بزرگ، تبلت و موبایل بازتنظیم شد و عنوان‌ها و اعداد کاملاً وسط‌چین شدند.",
+      "آیکون‌های اینباکس، سطل زباله و تنظیمات با طرح‌های SVG تازه و خواناتر جایگزین شدند."
     ]
   };
   var versions=Object.keys(notes).sort(function(a,b){
