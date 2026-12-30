@@ -1406,7 +1406,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.71.05";
+var APP_VERSION = "1.71.06";
 var footerVersionNode = document.getElementById("footerVersion");
 if(footerVersionNode) footerVersionNode.textContent = APP_VERSION;
 var PAGE_SIZE = 20;
@@ -2813,6 +2813,9 @@ async function showFirstVisitUpdateNotice(){
 
   /* Keep every release note here; users receive all releases after their last acknowledged version. */
   var notes={
+    "1.71.06":[
+      "هماهنگ‌سازی نسخه نهایی و کنترل خودکار تطابق کش سرویس‌ورکر با نسخه برنامه."
+    ],
     "1.71.05":[
       "اصلاح افکت Ripple برای دکمه‌ها و تب‌های پایین؛ رعایت حالت عملکرد سریع و کاهش حرکت.",
       "جایگزینی دانه‌های برف تزئینی با SVG اختصاصی و حفظ تم فصلی بدون ایموجی."

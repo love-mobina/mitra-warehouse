@@ -38,7 +38,7 @@ jobs:
           worker = Path("service-worker.js").read_text(encoding="utf-8")
           if not app_version or app_version.group(1) != published_version:
               raise SystemExit("APP_VERSION and version.json do not match")
-          if "v" + published_version not in worker or "mitra-warehouse-v40" not in worker:
+          if "v" + published_version not in worker or "mitra-warehouse-v42" not in worker:
               raise SystemExit("Service worker cache/version mismatch")
           required_ids = ["profileNickname", "incomingStepNext", "incomingStepBack", "incomingSubmitBtn", "view-more", "view-health", "view-notfound", "excelBtn", "fSort", "reportMonthlySummary"]
           missing = [item for item in required_ids if f'id="{item}"' not in source]
