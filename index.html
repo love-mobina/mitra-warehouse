@@ -315,7 +315,7 @@ table.tbl td{ font-size:var(--fs-sm); }
 /* ============================== MOBILE NAV ============================== */
 .scrim{ position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:35; display:none; }
 .scrim.show{ display:block; animation:fadeIn .2s; }
-.bottom-nav{ display:none; position:fixed; bottom:0; right:0; left:0; z-index:38; background:rgba(13,8,24,.96); border-top:1px solid var(--glass-brd); backdrop-filter:blur(var(--blur)); padding-bottom:env(safe-area-inset-bottom); }
+.bottom-nav{display:none;position:fixed!important;bottom:0!important;right:0;left:0;z-index:999;background:var(--bg2);border-top:1px solid var(--glass-brd);padding-bottom:env(safe-area-inset-bottom);transform:translateZ(0)}
 .bottom-nav-inner{ display:grid; grid-template-columns:repeat(5,1fr); height:var(--bottomnav-h); }
 .bn-item{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; background:none; border:none; color:var(--muted2); cursor:pointer; font-size:10px; font-weight:600; }
 .bn-item .ic{ width:20px; height:20px; }
@@ -381,7 +381,7 @@ table.tbl td{ font-size:var(--fs-sm); }
   .sidebar.open{ transform:none; }
   .topbar .menu-btn{ display:grid; }
   .brand-mini{ display:flex; }
-  .content{ padding:14px 14px 90px; }
+  .content{ padding:14px 14px calc(var(--bottomnav-h) + 28px + env(safe-area-inset-bottom)); }
   .bottom-nav{ display:block; }
   .stats-grid{ grid-template-columns:repeat(2,1fr); }
   .grid3{ grid-template-columns:1fr; }
@@ -407,7 +407,7 @@ table.tbl td{ font-size:var(--fs-sm); }
   .stats-grid{ grid-template-columns:1fr; }
   .quick-actions{ grid-template-columns:repeat(2,1fr); }
   .filter-bar{ grid-template-columns:1fr; }
-  .content{ padding:10px 10px 90px; }
+  .content{ padding:14px 14px calc(var(--bottomnav-h) + 28px + env(safe-area-inset-bottom)); }
   .topbar{ padding:8px 10px; gap:8px; }
 }
 
@@ -821,6 +821,21 @@ body::before,#christmasDecor,.mitra-widget::before,.mitra-widget::after,
 .tilt-card,.tilt-card:hover,.card.glass:hover,.photo-card:hover,.stat-card:hover,
 .btn:active,.nav-item:active,.bn-item:active,.icon-btn:active,.quick-btn:active{transform:none!important}
 .view,.view.active{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}
+
+/* MITRA 1.70.10 — cohesive themes and fixed mobile navigation */
+body[data-theme]{background:radial-gradient(1000px 520px at 90% -12%,color-mix(in srgb,var(--pri) 20%,transparent),transparent 60%),linear-gradient(160deg,var(--bg2),var(--bg));color:var(--white)}
+body[data-theme] .sidebar,body[data-theme] .topbar,body[data-theme] .bottom-nav,body[data-theme] .card.glass,body[data-theme] .stat-card.glass,body[data-theme] .modal,body[data-theme] .dropdown-menu,body[data-theme] .panel{border-color:var(--glass-brd)}
+body[data-theme] .btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#21180b;border-color:color-mix(in srgb,var(--gold) 50%,transparent)}
+body[data-theme] .field label,body[data-theme] .page-sub,body[data-theme] .stat-card .lbl,body[data-theme] .hint,body[data-theme] .nav-label{color:var(--muted)}
+body[data-theme] .select option{background:var(--bg2);color:var(--white)}
+body[data-theme] .bottom-nav{position:fixed!important;bottom:0!important;left:0;right:0;z-index:999;background:color-mix(in srgb,var(--bg2) 96%,transparent);padding-bottom:env(safe-area-inset-bottom)}
+body[data-theme] .bn-item.active{color:var(--pri2)}
+body[data-theme] .brand-logo,body[data-theme] .bn-plus{background:linear-gradient(135deg,var(--pri2),var(--pri-deep))}
+body[data-theme="cobalt"]{--bg:#09172a;--bg2:#102846;--bg3:#193b60;--pri:#2776d2;--pri2:#8fc4ff;--pri-deep:#174b91;--gold:#d5b978;--gold2:#f2dfa7;--muted:#d3e4f7;--muted2:#91aaca;--glass:rgba(143,196,255,.07);--glass2:rgba(143,196,255,.12);--glass-brd:rgba(143,196,255,.22);--glow:0 0 25px rgba(39,118,210,.27)}
+body[data-theme="sage"]{--bg:#101b17;--bg2:#1a2d25;--bg3:#294337;--pri:#6c9b7a;--pri2:#b2d7bd;--pri-deep:#3d6c50;--gold:#d3bb83;--gold2:#f1e1b3;--muted:#d9e8de;--muted2:#9db6a6;--glass:rgba(178,215,189,.06);--glass2:rgba(178,215,189,.10);--glass-brd:rgba(178,215,189,.20);--glow:0 0 24px rgba(108,155,122,.24)}
+body[data-theme="sand"]{--bg:#211b13;--bg2:#342a1d;--bg3:#493b29;--pri:#b28b54;--pri2:#e6c89a;--pri-deep:#76542d;--gold:#dfc18a;--gold2:#f6e4bf;--muted:#e9dfce;--muted2:#b9aa91;--glass:rgba(246,228,191,.055);--glass2:rgba(246,228,191,.09);--glass-brd:rgba(230,200,154,.20);--glow:0 0 24px rgba(178,139,84,.23)}
+body[data-theme="graphite"]{--bg:#111318;--bg2:#1c2028;--bg3:#292f39;--pri:#818b9b;--pri2:#c1cad6;--pri-deep:#4a5361;--gold:#c9b77f;--gold2:#ebdca9;--muted:#d7dbe2;--muted2:#a1a8b3;--glass:rgba(215,219,226,.055);--glass2:rgba(215,219,226,.09);--glass-brd:rgba(193,202,214,.18);--glow:0 0 24px rgba(129,139,155,.20)}
+body[data-theme="coral"]{--bg:#211116;--bg2:#351c23;--bg3:#4b2930;--pri:#dc6e69;--pri2:#ffaaa0;--pri-deep:#91434a;--gold:#dfbd83;--gold2:#f3dfb5;--muted:#f0dadd;--muted2:#c3a2a8;--glass:rgba(255,170,160,.055);--glass2:rgba(255,170,160,.09);--glass-brd:rgba(255,170,160,.20);--glow:0 0 24px rgba(220,110,105,.24)}
 </style>
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -987,7 +1002,7 @@ body::before,#christmasDecor,.mitra-widget::before,.mitra-widget::after,
             <div class="grid3">
               <div class="field"><label>نام کالا <span class="req">*</span></label><input class="input" name="name" required=""><div class="err-msg"></div></div>
               <div class="field"><label>برند <span class="req">*</span></label><select class="select" name="brand" required><option value="">در حال دریافت برندهای موجود...</option></select><div class="err-msg"></div></div>
-              <div class="field"><label>سایز <span class="req">*</span></label><select class="select" name="size" required><option value="">ابتدا برند را انتخاب کنید...</option></select><div class="err-msg"></div></div><div class="hint" id="incomingStockInfo" style="grid-column:1/-1;margin-top:-8px"></div>
+              <div class="field"><label>سایز <span class="req">*</span></label><select class="select" name="size" required><option value="">انتخاب سایز...</option></select><div class="err-msg"></div></div><div class="grid2" id="incomingCustomSize" hidden><div class="field"><label>عرض تشک (سانتی‌متر) <span class="req">*</span></label><input class="input" name="customWidth" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" placeholder="مثلاً ۱۲۰"></div><div class="field"><label>طول تشک (سانتی‌متر) <span class="req">*</span></label><input class="input" name="customLength" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" placeholder="مثلاً ۱۹۰"></div></div><div class="hint" id="incomingStockInfo" style="grid-column:1/-1;margin-top:-8px"></div>
             </div>
             <div class="grid3">
               <div class="field"><label>تعداد <span class="req">*</span></label><input class="input" name="quantity" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" min="1" step="1" value="1" required=""><div class="err-msg"></div></div>
@@ -1178,7 +1193,7 @@ body::before,#christmasDecor,.mitra-widget::before,.mitra-widget::after,
           <div class="kv" id="settingsDataInfo"><div class="item"><div class="k">وضعیت</div><div class="v">در حال بررسی…</div></div></div>
         </div>
         <div class="card glass" style="margin-top:14px">
-          <h2 style="font-size:var(--fs-lg);margin:0 0 12px">رنگ‌بندی محیط</h2><p class="hint" style="margin:0 0 12px">رنگ انتخابی فقط برای همین دستگاه و حساب کاربری ذخیره می‌شود.</p><div class="field"><label for="themeSelect">انتخاب تم</label><select class="select" id="themeSelect"><option value="default">بنفش کلاسیک</option><option value="emerald">زمردی</option><option value="ocean">اقیانوسی</option><option value="ruby">یاقوتی</option><option value="amber">کهربایی</option><option value="rose">رزگلد</option><option value="teal">فیروزه‌ای</option><option value="slate">خاکستری آبی</option><option value="plum">آلویی</option><option value="forest">جنگلی</option><option value="light">روشن</option><option value="sapphire">یاقوت کبود</option><option value="lavender">اسطوخودوسی</option><option value="copper">مسی</option><option value="ice">یخی</option><option value="midnight">نیمه‌شب</option></select></div><div class="divider"></div><h2 style="font-size:var(--fs-lg);margin:0 0 14px">نمایش و کارایی</h2>
+          <h2 style="font-size:var(--fs-lg);margin:0 0 12px">رنگ‌بندی محیط</h2><p class="hint" style="margin:0 0 12px">رنگ انتخابی فقط برای همین دستگاه و حساب کاربری ذخیره می‌شود.</p><div class="field"><label for="themeSelect">انتخاب تم</label><select class="select" id="themeSelect"><option value="default">بنفش کلاسیک</option><option value="emerald">زمردی</option><option value="ocean">اقیانوسی</option><option value="ruby">یاقوتی</option><option value="amber">کهربایی</option><option value="rose">رزگلد</option><option value="teal">فیروزه‌ای</option><option value="slate">خاکستری آبی</option><option value="plum">آلویی</option><option value="forest">جنگلی</option><option value="light">روشن</option><option value="sapphire">یاقوت کبود</option><option value="lavender">اسطوخودوسی</option><option value="copper">مسی</option><option value="ice">یخی</option><option value="midnight">نیمه‌شب</option><option value="cobalt">آبی کبالت</option><option value="sage">سبز مریم‌گلی</option><option value="sand">شن و طلایی</option><option value="graphite">گرافیتی</option><option value="coral">مرجانی</option></select></div><div class="divider"></div><h2 style="font-size:var(--fs-lg);margin:0 0 14px">نمایش و کارایی</h2>
           <div class="field" style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px">
             <div><div style="font-weight:700">انیمیشن‌ها و افکت‌های حرکتی</div><div class="hint">خاموش‌کردن حرکت‌ها و ترنزیشن‌ها برای تجربه ساده‌تر یا دستگاه‌های ضعیف</div></div>
             <label class="switch"><input type="checkbox" id="perfToggle"><span class="slider"></span></label>
@@ -1278,7 +1293,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.70.09";
+var APP_VERSION = "1.70.10";
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -1628,7 +1643,7 @@ window.addEventListener("online",updateNet); window.addEventListener("offline",u
 /* Performance mode */
 var perfToggle=document.getElementById("perfToggle");
 var perfBtn=document.getElementById("perfBtn");
-var MITRA_THEMES=["default","emerald","ocean","ruby","amber","rose","teal","slate","plum","forest","light","sapphire","lavender","copper","ice","midnight"];
+var MITRA_THEMES=["default","emerald","ocean","ruby","amber","rose","teal","slate","plum","forest","light","sapphire","lavender","copper","ice","midnight","cobalt","sage","sand","graphite","coral"];
 function applyTheme(theme){
   theme=MITRA_THEMES.indexOf(theme)>=0?theme:"default";
   document.body.setAttribute("data-theme",theme);
@@ -1838,49 +1853,48 @@ function fillSelect(select,label,values,selected){
     list.map(function(v){return '<option value="'+escapeHtml(v)+'">'+escapeHtml(v)+'</option>';}).join('');
   select.value=selected&&list.indexOf(selected)>=0?selected:"";
 }
-async function loadInventoryChoices(){
-  var products=await dbGetAll("products");
-  return {products:products,brands:uniqueStockValues(products,"brand"),sizes:uniqueStockValues(products,"size")};
-}
+var MITRA_BRANDS=["آراما","بهخواب","خوشخواب","دکتربیست","ماکسیمم","میترا","متفرقه"];
+var MITRA_STANDARD_SIZES=["۸۰×۱۸۰","۹۰×۲۰۰","۱۰۰×۲۰۰","۱۲۰×۲۰۰","۱۴۰×۲۰۰","۱۶۰×۲۰۰","۱۸۰×۲۰۰","۲۰۰×۲۰۰"];
+function customSizeParts(value){var m=String(value||"").match(/(?:سفارشی\s*\()?\s*([0-9۰-۹٠-٩]+)\s*[×xX*]\s*([0-9۰-۹٠-٩]+)/);return m?{width:toEn(m[1]),length:toEn(m[2])}:null;}
+function customSizeValue(width,length){var w=clamp(width),l=clamp(length);return w>0&&l>0?"سفارشی ("+toFa(w)+"×"+toFa(l)+")":"";}
+function resolveFormSize(form){var value=form.elements.size.value;if(value!=="__custom__")return value;return customSizeValue(form.elements.customWidth&&form.elements.customWidth.value,form.elements.customLength&&form.elements.customLength.value);}
+function toggleCustomSize(form,containerId){var box=document.getElementById(containerId);if(!box||!form.elements.size)return;var custom=form.elements.size.value==="__custom__";box.hidden=!custom;box.style.display=custom?"grid":"none";if(!custom){if(form.elements.customWidth)form.elements.customWidth.value="";if(form.elements.customLength)form.elements.customLength.value="";}}
+function sizeSelectHtml(name,value){var parts=customSizeParts(value),isStandard=MITRA_STANDARD_SIZES.indexOf(value)>=0,selected=isStandard?value:(parts?"__custom__":"");var options=MITRA_STANDARD_SIZES.map(function(v){return '<option value="'+v+'" '+(v===selected?"selected":"")+'>'+v+'</option>';}).join("");if(value&&!isStandard&&!parts)options='<option value="'+escapeHtml(value)+'" selected>سایز ثبت‌شده قبلی: '+escapeHtml(value)+'</option>'+options;options+='<option value="__custom__" '+(selected==="__custom__"?"selected":"")+'>سفارشی</option>';return '<div class="field"><label>سایز <span class="req">*</span></label><select class="select" name="'+name+'" required><option value="">انتخاب سایز...</option>'+options+'</select></div>';}
+function brandSelectHtml(name,value){var options=MITRA_BRANDS.slice();if(value&&options.indexOf(value)<0)options.unshift(value);return optionSelectHtml(name,"برند",options,value);}
+async function loadInventoryChoices(){var products=await dbGetAll("products");return {products:products,brands:MITRA_BRANDS.slice(),sizes:MITRA_STANDARD_SIZES.slice()};}
 async function refreshIncomingChoices(){
-  var form=document.getElementById("incomingForm");if(!form)return;
-  var data=await loadInventoryChoices(),choices=data.products,brand=form.elements.brand,size=form.elements.size,selectedBrand=brand.value,selectedSize=size.value;
-  form._mitraChoiceProducts=choices;
-  fillSelect(brand,"برند",uniqueChoiceValues(choices,"brand"),selectedBrand);
-  fillSelect(size,"سایز",uniqueChoiceValues(choices,"size",brand.value),selectedSize);
-  if(!brand.dataset.choiceBound){
-    brand.addEventListener("change",function(){fillSelect(size,"سایز",uniqueChoiceValues(form._mitraChoiceProducts||[],"size",brand.value),"");updateIncomingAvailability(form);});
-    form.elements.name.addEventListener("input",function(){updateIncomingAvailability(form);});
-    size.addEventListener("change",function(){updateIncomingAvailability(form);});
-    brand.dataset.choiceBound="1";
-  }
-  updateIncomingAvailability(form);
+ var form=document.getElementById("incomingForm");if(!form)return;
+ var brand=form.elements.brand,size=form.elements.size,selectedBrand=brand.value,selectedSize=size.value;
+ fillSelect(brand,"برند",MITRA_BRANDS,selectedBrand);
+ var sizeOptions=MITRA_STANDARD_SIZES.concat(["سفارشی"]);fillSelect(size,"سایز",sizeOptions,selectedSize);
+ var custom=Array.from(size.options).find(function(o){return o.textContent==="سفارشی";});if(custom)custom.value="__custom__";
+ if(!brand.dataset.choiceBound){
+  brand.addEventListener("change",function(){updateIncomingAvailability(form);});
+  form.elements.name.addEventListener("input",function(){updateIncomingAvailability(form);});
+  size.addEventListener("change",function(){toggleCustomSize(form,"incomingCustomSize");updateIncomingAvailability(form);});
+  ["customWidth","customLength"].forEach(function(k){form.elements[k].addEventListener("input",function(){updateIncomingAvailability(form);});});
+  form.addEventListener("reset",function(){setTimeout(function(){toggleCustomSize(form,"incomingCustomSize");updateIncomingAvailability(form);},0);});
+  brand.dataset.choiceBound="1";
+ }
+ toggleCustomSize(form,"incomingCustomSize");updateIncomingAvailability(form);
 }
-async function updateIncomingAvailability(form){
-  var el=document.getElementById("incomingStockInfo");if(!el||!form)return;
-  var name=form.elements.name.value.trim(),brand=form.elements.brand.value,size=form.elements.size.value;
-  if(!name||!brand||!size){el.textContent="";return;}
-  var active=await findProduct(name,brand,size);
-  if(active){el.textContent=Number(active.quantity||0)<=0?"ناموجود — با ثبت ورود، موجودی همین کالا افزایش پیدا می‌کند.":"موجودی فعلی: "+toFa(active.quantity||0);return;}
-  el.textContent="";
-}
+async function updateIncomingAvailability(form){var el=document.getElementById("incomingStockInfo");if(!el||!form)return;var name=form.elements.name.value.trim(),brand=form.elements.brand.value,size=resolveFormSize(form);if(!name||!brand||!size){el.textContent="";return;}var active=await findProduct(name,brand,size);el.textContent=active?(Number(active.quantity||0)<=0?"ناموجود — با ثبت ورود، موجودی همین کالا افزایش پیدا می‌کند.":"موجودی فعلی: "+toFa(active.quantity||0)):"";}
+
 async function openProductModal(product){
-  var p=product||{name:"",brand:"",size:"",quantity:"",minimumStock:"",notes:""};
-  var data=await loadInventoryChoices();
-  var brandHtml=optionSelectHtml("brand","برند",data.brands,p.brand);
-  var sizeHtml=optionSelectHtml("size","سایز",uniqueStockValues(data.products,"size",p.brand),p.size);
-  showModal('<div class="modal-head"><h2 class="modal-title">'+(product?"ویرایش کالا":"کالای جدید")+'</h2><button class="icon-btn" onclick="app.closeModal()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><form id="productForm"><div class="grid3"><div class="field"><label>نام کالا <span class="req">*</span></label><input class="input" name="name" value="'+escapeHtml(p.name)+'" required autofocus></div>'+brandHtml+' '+sizeHtml+'</div><div class="grid3"><div class="field"><label>موجودی <span class="req">*</span></label><input class="input" name="quantity" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" min="0" value="'+(p.quantity!=null?p.quantity:"")+'" required></div><div class="field"><label>حداقل موجودی</label><input class="input" name="minimumStock" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" min="0" value="'+(p.minimumStock||"")+'"></div></div><div class="field"><label>یادداشت</label><textarea class="textarea" name="notes">'+escapeHtml(p.notes||"")+'</textarea></div><div class="modal-foot"><button type="submit" class="btn btn-primary">ذخیره</button><button type="button" class="btn btn-ghost" onclick="app.closeModal()">لغو</button></div></form>');
-  var form=document.getElementById("productForm");
-  form.elements.brand.addEventListener("change",function(){
-    fillSelect(form.elements.size,"سایز",uniqueStockValues(data.products,"size",this.value),"");
-  });
-  on("productForm","submit",function(e){
-    e.preventDefault(); var f=e.target;
-    var name=f.name.value.trim(),brand=f.brand.value.trim(),size=f.size.value.trim();
-    var quantity=clamp(toEn(f.quantity.value)),minimumStock=clamp(toEn(f.minimumStock.value));
-    if(!name||!brand||!size){ toast("نام، برند و سایز الزامی هستند.","err"); return; }
-    saveProduct(product,{name:name,brand:brand,size:size,quantity:quantity,minimumStock:minimumStock,notes:f.notes.value.trim()});
-  });
+ var p=product||{name:"",brand:"",size:"",quantity:"",minimumStock:"",notes:""};
+ var brandHtml=brandSelectHtml("brand",p.brand),sizeHtml=sizeSelectHtml("size",p.size),parts=customSizeParts(p.size);
+ showModal('<div class="modal-head"><h2 class="modal-title">'+(product?"ویرایش کالا":"کالای جدید")+'</h2><button class="icon-btn" onclick="app.closeModal()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><form id="productForm"><div class="grid3"><div class="field"><label>نام کالا <span class="req">*</span></label><input class="input" name="name" value="'+escapeHtml(p.name)+'" required autofocus></div>'+brandHtml+' '+sizeHtml+'</div><div class="grid2" id="productCustomSize" hidden><div class="field"><label>عرض تشک (سانتی‌متر) <span class="req">*</span></label><input class="input" name="customWidth" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" value="'+(parts?escapeHtml(parts.width):"")+'"></div><div class="field"><label>طول تشک (سانتی‌متر) <span class="req">*</span></label><input class="input" name="customLength" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" value="'+(parts?escapeHtml(parts.length):"")+'"></div></div><div class="grid3"><div class="field"><label>موجودی <span class="req">*</span></label><input class="input" name="quantity" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" min="0" value="'+(p.quantity!=null?p.quantity:"")+'" required></div><div class="field"><label>حداقل موجودی</label><input class="input" name="minimumStock" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" min="0" value="'+(p.minimumStock||"")+'"></div></div><div class="field"><label>یادداشت</label><textarea class="textarea" name="notes">'+escapeHtml(p.notes||"")+'</textarea></div><div class="modal-foot"><button type="submit" class="btn btn-primary">ذخیره</button><button type="button" class="btn btn-ghost" onclick="app.closeModal()">لغو</button></div></form>');
+ var form=document.getElementById("productForm");
+ form.elements.size.addEventListener("change",function(){toggleCustomSize(form,"productCustomSize");});
+ toggleCustomSize(form,"productCustomSize");
+ on("productForm","submit",function(e){
+  e.preventDefault();var f=e.target,name=f.name.value.trim(),brand=f.brand.value.trim(),size=resolveFormSize(f);
+  var quantity=clamp(toEn(f.quantity.value)),minimumStock=clamp(toEn(f.minimumStock.value));
+  if(!name||!brand||!size){toast("نام، برند و سایز الزامی هستند.","err");return;}
+  if(f.elements.size.value==="__custom__"&&(!clamp(f.elements.customWidth.value)||!clamp(f.elements.customLength.value))){toast("عرض و طول سایز سفارشی را به سانتی‌متر وارد کنید.","err");return;}
+  if(MITRA_BRANDS.indexOf(brand)<0&&(!product||product.brand!==brand)){toast("فقط برندهای مجاز را انتخاب کنید.","err");return;}
+  saveProduct(product,{name:name,brand:brand,size:size,quantity:quantity,minimumStock:minimumStock,notes:f.notes.value.trim()});
+ });
 }
 async function saveProduct(existing,data){
   var ex=data.notes?null:await findProduct(data.name,data.brand,data.size);
@@ -1930,12 +1944,12 @@ async function commitMovement(type,product,quantity,notes,form,extra){
 /* INCOMING */
 on("incomingForm","submit",async function(e){
   e.preventDefault(); var f=e.target;
-  var name=f.name.value.trim(),brand=f.brand.value.trim(),size=f.size.value.trim();
+  var name=f.name.value.trim(),brand=f.brand.value.trim(),size=resolveFormSize(f);
   var quantity=clamp(toEn(f.quantity.value)),notes=f.notes.value.trim();
   clearFormErrors(f);
   if(!name){showFieldError(f.name,"نام کالا الزامی است.");return;}
-  if(!brand){showFieldError(f.brand,"برند الزامی است.");return;}
-  if(!size){showFieldError(f.size,"سایز الزامی است.");return;}
+  if(!brand||MITRA_BRANDS.indexOf(brand)<0){showFieldError(f.brand,"فقط برندهای مجاز را انتخاب کنید.");return;}
+  if(!size){showFieldError(f.size,f.elements.size.value==="__custom__"?"عرض و طول سایز سفارشی را وارد کنید.":"سایز الزامی است.");return;}
   if(quantity<=0){showFieldError(f.quantity,"تعداد باید بزرگتر از صفر باشد.");return;}
   var existing=notes?null:await findProduct(name,brand,size);
   if(existing){
@@ -2656,6 +2670,12 @@ async function showFirstVisitUpdateNotice(){
       "حذف گروهی گزارش‌ها و تاریخچه برداشته شد تا گزارش‌ها ناخواسته یک‌جا پاک نشوند.",
       "مدیر می‌تواند فقط همان گزارش ورود یا خروج انتخاب‌شده را از بخش گزارش‌ها حذف کند.",
       "حذف یک گزارش، فقط همان رکورد و مورد متناظر آن در تاریخچه را حذف می‌کند؛ موجودی کالا و سایر گزارش‌ها تغییر نمی‌کنند."
+    ],
+    "1.70.10":[
+      "فهرست سایزهای ورود کالا استاندارد شد و گزینه سفارشی با ورود جداگانه عرض و طول اضافه شد.",
+      "برندهای فرم ورود و ثبت کالا به فهرست برندهای مجاز محدود شدند؛ اطلاعات کالاهای قبلی حذف یا پاک‌سازی نشد.",
+      "نوار ناوبری موبایل به پایین نمایشگر متصل شد و فاصله امن برای محتوای صفحه تنظیم شد.",
+      "۵ تم رنگی جدید اضافه و هماهنگی رنگ اجزای اصلی رابط با تم انتخابی تقویت شد."
     ]
   };
   var versions=Object.keys(notes).sort(function(a,b){
