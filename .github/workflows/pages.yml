@@ -24,6 +24,35 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Validate inline JavaScript and static HTML IDs
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from collections import Counter
+          from pathlib import Path
+          import re
+          source = Path("index.html").read_text(encoding="utf-8")
+          class IdParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = []
+              def handle_starttag(self, tag, attrs):
+                  value = dict(attrs).get("id")
+                  if value:
+                      self.ids.append(value)
+          parser = IdParser()
+          parser.feed(source)
+          duplicates = sorted(k for k, v in Counter(parser.ids).items() if v > 1)
+          if duplicates:
+              raise SystemExit("Duplicate HTML ids: " + ", ".join(duplicates))
+          scripts = re.findall(r"<script\b[^>]*>([\s\S]*?)</script\s*>", source, re.I)
+          inline = [s for s in scripts if s.strip()]
+          if not inline:
+              raise SystemExit("No inline JavaScript found")
+          for i, script in enumerate(inline):
+              Path(f"/tmp/mitra-inline-{i}.js").write_text(script, encoding="utf-8")
+          PY
+          for script in /tmp/mitra-inline-*.js; do node --check "$script"; done
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload site
