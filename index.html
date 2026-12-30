@@ -1406,7 +1406,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.71.02";
+var APP_VERSION = "1.71.03";
 var footerVersionNode = document.getElementById("footerVersion");
 if(footerVersionNode) footerVersionNode.textContent = APP_VERSION;
 var PAGE_SIZE = 20;
@@ -2733,10 +2733,7 @@ function mitraUpdateWidgets(products,txns){
  });
 }
 function mitraAnimateCounters(){var root=document.getElementById("statsGrid");if(!root||document.body.classList.contains("perf")||(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches))return;root.querySelectorAll(".val").forEach(function(el){if(el.dataset.counterDone==="1")return;var target=Number(toEn(el.textContent).replace(/[^0-9.-]/g,""));if(!Number.isFinite(target))return;el.dataset.counterDone="1";var start=performance.now();function frame(ts){var k=Math.min(1,(ts-start)/420),v=Math.round(target*(1-Math.pow(1-k,3)));el.textContent=toFa(v);if(k<1)requestAnimationFrame(frame);}requestAnimationFrame(frame);});}
- var root=document.getElementById("statsGrid");if(!root||root.dataset.counterObserver)return;root.dataset.counterObserver="1";
- var observer=new MutationObserver(function(){root.querySelectorAll(".val").forEach(function(el){if(el.dataset.mitraAnimated===el.textContent)return;var raw=normalizeDigits(el.textContent).replace(/[^\d.-]/g,""),target=Number(raw);if(!Number.isFinite(target))return;el.dataset.mitraAnimated=el.textContent;var start=performance.now(),duration=650;el.classList.add("mitra-counting");function frame(t){var k=Math.min(1,(t-start)/duration);el.textContent=toFa(Math.round(target*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(frame);else el.classList.remove("mitra-counting");}requestAnimationFrame(frame);});});
- observer.observe(root,{childList:true,subtree:true,characterData:true});
-}
+
 /* Scroll depth/parallax removed: keep scrolling free of background-position work. */
 function mitraInitMagneticAndRipple(){ return; /* ripple and magnetic effects intentionally disabled */
  if(window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){
@@ -2818,6 +2815,9 @@ async function showFirstVisitUpdateNotice(){
 
   /* Keep every release note here; users receive all releases after their last acknowledged version. */
   var notes={
+    "1.71.03":[
+      "رفع خطای نحو JavaScript که در تست انتشار شناسایی شد؛ بخش شمارنده داشبورد ساده و ایمن شد."
+    ],
     "1.71.02":[
       "اصلاح مدیریت رویدادهای تنظیمات و جلوگیری از ثبت چندباره شنونده‌ها.",
       "بازبینی دوباره مسیرهای جست‌وجو، مرتب‌سازی و نمایش نام مستعار."
