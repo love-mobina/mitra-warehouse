@@ -1,5 +1,5 @@
-/* MITRA WAREHOUSE PWA — v1.70.10 */
-const CACHE_NAME = "mitra-warehouse-v29";
+/* MITRA WAREHOUSE PWA — v1.70.11 */
+const CACHE_NAME = "mitra-warehouse-v30";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -14,6 +14,7 @@ self.addEventListener("install", (event) => {
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(APP_SHELL))
       .catch((error) => console.warn("App shell cache incomplete:", error))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -24,6 +25,13 @@ self.addEventListener("activate", (event) => {
         .filter((key) => key.startsWith("mitra-warehouse-") && key !== CACHE_NAME)
         .map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
+      .then(() => self.clients.matchAll({ type: "window", includeUncontrolled: true }))
+      .then((windows) => Promise.all(windows.map((client) => {
+        if (client.url.startsWith(self.location.origin + "/mitra-warehouse/")) {
+          return client.navigate(client.url).catch((error) => console.warn("Client refresh skipped:", error));
+        }
+        return Promise.resolve();
+      })))
   );
 });
 
@@ -43,7 +51,7 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
+      fetch(new Request(request, { cache: "no-store" }))
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
