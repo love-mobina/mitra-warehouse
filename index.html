@@ -1293,7 +1293,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.70.10";
+var APP_VERSION = "1.70.11";
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -2428,6 +2428,21 @@ on("manualRefreshBtn","click",async function(){
 });
 window.addEventListener("online",checkRemoteVersion);
 window.addEventListener("load",function(){checkRemoteVersion();setInterval(checkRemoteVersion,60000);});
+on("mandatoryUpdateConfirm","click",async function(){
+  var button=document.getElementById("mandatoryUpdateConfirm");
+  if(button){button.disabled=true;button.textContent="در حال بروزرسانی…";}
+  try{
+    if("serviceWorker" in navigator){
+      var registration=await navigator.serviceWorker.getRegistration();
+      if(registration){
+        await registration.update();
+        if(registration.waiting)registration.waiting.postMessage("SKIP_WAITING");
+      }
+    }
+  }catch(error){console.warn("Update confirmation:",error);}
+  localStorage.setItem("mitra_warehouse_ack_version",mandatoryVersionToApply||APP_VERSION);
+  location.reload();
+});
 
 /* SERVICE WORKER */
 if("serviceWorker" in navigator){
@@ -2676,6 +2691,10 @@ async function showFirstVisitUpdateNotice(){
       "برندهای فرم ورود و ثبت کالا به فهرست برندهای مجاز محدود شدند؛ اطلاعات کالاهای قبلی حذف یا پاک‌سازی نشد.",
       "نوار ناوبری موبایل به پایین نمایشگر متصل شد و فاصله امن برای محتوای صفحه تنظیم شد.",
       "۵ تم رنگی جدید اضافه و هماهنگی رنگ اجزای اصلی رابط با تم انتخابی تقویت شد."
+    ],
+    "1.70.11":[
+      "سازوکار دریافت نسخه جدید و تازه‌سازی خودکار برنامه اصلاح شد تا نسخه قدیمی در حافظه مرورگر باقی نماند.",
+      "نمایش پنجره تغییرات نسخه جدید پس از ورود، در صورت اختلال موقت دریافت تنظیمات نیز قابل بازیابی است."
     ]
   };
   var versions=Object.keys(notes).sort(function(a,b){
@@ -2683,7 +2702,9 @@ async function showFirstVisitUpdateNotice(){
     for(var i=0;i<Math.max(aa.length,bb.length);i++){var d=(aa[i]||0)-(bb[i]||0);if(d)return d;}
     return 0;
   });
-  var lastSeen=await getSetting(progressKey,null);
+  var lastSeen=null;
+  try{lastSeen=await getSetting(progressKey,null);}
+  catch(error){console.warn("Update notice progress read:",error);lastSeen=localStorage.getItem(progressKey)||null;}
   if(!lastSeen){
     /* Migrate the old per-version acknowledgement keys without losing users' history. */
     for(var i=versions.length-1;i>=0;i--){
@@ -2708,11 +2729,14 @@ async function showFirstVisitUpdateNotice(){
   close.onclick=async function(){
     close.disabled=true;
     try{
-      await setSetting(progressKey,APP_VERSION);
+      try{await setSetting(progressKey,APP_VERSION);}
+      catch(error){console.warn("Update notice progress save:",error);localStorage.setItem(progressKey,APP_VERSION);}
       modal.style.display="none";
     }catch(error){
+      localStorage.setItem(progressKey,APP_VERSION);
+      modal.style.display="none";
       close.disabled=false;
-      toast("ثبت تأیید پیام انجام نشد؛ لطفاً دوباره تلاش کنید.","err");
+      console.warn("Update notice acknowledgement fallback:",error);
     }
   };
 }
