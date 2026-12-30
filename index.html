@@ -1406,7 +1406,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.71.01";
+var APP_VERSION = "1.71.02";
 var footerVersionNode = document.getElementById("footerVersion");
 if(footerVersionNode) footerVersionNode.textContent = APP_VERSION;
 var PAGE_SIZE = 20;
@@ -1911,7 +1911,6 @@ on("fName","input",function(){
     invFilters.status=document.getElementById("fStatus").value;invPage=1;renderInventory();
   });
 });
-on("fSort","change",function(){invSort=this.value||"recent";invPage=1;renderInventory();});
 function setInventoryFilterOptions(select,values,placeholder,selected){
   var html='<option value="">'+placeholder+'</option>'+values.map(function(v){return '<option value="'+escapeHtml(v)+'">'+escapeHtml(v)+'</option>';}).join("");
   select.innerHTML=html;select.value=selected&&values.indexOf(selected)>=0?selected:"";
@@ -2260,7 +2259,6 @@ on("csvBtn","click",async function(){
   downloadBlob(blob,"warehouse-report-"+j[0]+"-"+pad2(j[1])+"-"+pad2(j[2])+".csv");
   toast("گزارش CSV دانلود شد.","ok");
 });
-on("excelBtn","click",function(){exportReportExcel();});
 on("printReportBtn","click",function(){ window.print(); });
 function downloadBlob(blob,fname){ var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=fname; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);if(a.parentNode)a.parentNode.removeChild(a);},100); }
 
@@ -2379,14 +2377,14 @@ async function renderDbInfo(){
 }
 
 /* SETTINGS */
-async on("saveProfileNickname","click",async function(){var input=document.getElementById("profileNickname"),name=String(input&&input.value||"").trim();if(!name){toast("نام نمایشی را وارد کنید.","warn");return;}if(name.length>40){toast("نام نمایشی حداکثر ۴۰ نویسه باشد.","warn");return;}var b=this;b.disabled=true;try{var r=await sb.from("profiles").update({display_name:name,updated_at:new Date().toISOString()}).eq("id",currentUser.id).select("id,display_name").maybeSingle();if(r.error)throw r.error;if(!r.data)throw new Error("پروفایل برای بروزرسانی پیدا نشد.");currentProfile=Object.assign({},currentProfile,r.data);var label=document.getElementById("currentUserLabel");if(label)label.textContent=mitraDisplayName();var greet=document.getElementById("mitraGreeting");if(greet)greet.textContent=greet.textContent.replace(/،.*$/,"، "+mitraDisplayName());toast("نام نمایشی ذخیره شد.","ok");}catch(e){console.error("Nickname:",e);toast("ذخیره نام نمایشی ناموفق بود: "+(e.message||"خطا"),"err");}finally{b.disabled=false;}});
-on("navCompactToggle","change",async function(){applyNavDensity(this.checked);try{await setSetting("nav_compact",this.checked);}catch(e){toast("ذخیره تنظیم نوار پایین ناموفق بود.","err");}});
-function renderSettings(){
+async function renderSettings(){
   document.getElementById("appVersion").textContent=toFa(APP_VERSION);
   document.getElementById("dbVersionInfo").textContent=toFa(DB_VERSION);
   document.getElementById("displayMode").textContent=(window.matchMedia("(display-mode: standalone)").matches)?"نصب‌شده (Standalone)":"مرورگر";
   document.getElementById("swStatus").textContent=("serviceWorker" in navigator)?"فعال":"پشتیبانی نمی‌شود";
-  var perf=await getSetting("perf",false),toggle=document.getElementById("perfToggle");if(toggle)toggle.checked=!!perf;var compact=await getSetting("nav_compact",false),nt=document.getElementById("navCompactToggle");if(nt)nt.checked=!!compact;applyNavDensity(!!compact);var nick=document.getElementById("profileNickname");if(nick)nick.value=mitraDisplayName()==="کاربر"?"":mitraDisplayName();var compact=await getSetting("nav_compact",false),navToggle=document.getElementById("navCompactToggle");if(navToggle)navToggle.checked=!!compact;applyNavDensity(!!compact);var nickname=document.getElementById("profileNickname");if(nickname)nickname.value=mitraDisplayName()==="کاربر"?"":mitraDisplayName();
+  var perf=await getSetting("perf",false),toggle=document.getElementById("perfToggle");if(toggle)toggle.checked=!!perf;
+  var compact=await getSetting("nav_compact",false),navToggle=document.getElementById("navCompactToggle");if(navToggle)navToggle.checked=!!compact;applyNavDensity(!!compact);
+  var nickname=document.getElementById("profileNickname");if(nickname)nickname.value=mitraDisplayName()==="کاربر"?"":mitraDisplayName();
   var products=await dbGetAll("products"),tx=await dbGetAll("transactions"),archived=await dbGetAll("recycleBin");
   var zero=products.filter(function(p){return Number(p.quantity||0)<=0;}).length;
   var total=products.reduce(function(n,p){return n+Number(p.quantity||0);},0);
@@ -2820,6 +2818,10 @@ async function showFirstVisitUpdateNotice(){
 
   /* Keep every release note here; users receive all releases after their last acknowledged version. */
   var notes={
+    "1.71.02":[
+      "اصلاح مدیریت رویدادهای تنظیمات و جلوگیری از ثبت چندباره شنونده‌ها.",
+      "بازبینی دوباره مسیرهای جست‌وجو، مرتب‌سازی و نمایش نام مستعار."
+    ],
     "1.71.01":[
       "استانداردسازی نهایی آیکون‌های SVG و اصلاح ساختار بخش پشتیبانی و عنوان صفحات.",
       "افزودن بررسی خودکار نحو JavaScript و شناسه‌های تکراری به فرایند انتشار."
@@ -2984,7 +2986,7 @@ function exportReportExcel(){var rows=[["تاریخ","زمان","نوع عملی
 async function renderHealthCheck(){var root=document.getElementById("healthResults");if(!root)return;root.innerHTML='<div class="skeleton-line"></div><div class="skeleton-line"></div>';var list=[{n:"اتصال اینترنت",ok:navigator.onLine,d:navigator.onLine?"مرورگر آنلاین است":"اینترنت در دسترس نیست"},{n:"نشست کاربری",ok:!!(sb&&currentUser),d:sb&&currentUser?"وارد حساب شده‌اید":"نشست کاربری موجود نیست"}];try{var q=await sb.from("profiles").select("id").eq("id",currentUser.id).maybeSingle();list.push({n:"پایگاه داده",ok:!q.error&&!!q.data,d:q.error?(q.error.message||"خطا"):"خواندن پروفایل موفق بود"});}catch(e){list.push({n:"پایگاه داده",ok:false,d:e.message||"خطا"});}try{var reg=await navigator.serviceWorker.getRegistration();list.push({n:"سرویس‌ورکر",ok:!!reg,d:reg?"ثبت شده":"ثبت نشده"});}catch(e){list.push({n:"سرویس‌ورکر",ok:false,d:"بررسی ناموفق"});}try{var r=await fetch("./version.json?health="+Date.now(),{cache:"no-store"}),v=await r.json();list.push({n:"نسخه منتشرشده",ok:r.ok&&String(v.version)===APP_VERSION,d:"برنامه "+APP_VERSION+" · سرور "+String(v.version||"نامشخص")});}catch(e){list.push({n:"نسخه منتشرشده",ok:false,d:"دریافت نسخه ناموفق بود"});}root.innerHTML=list.map(function(x){return '<div class="health-row"><span class="health-indicator '+(x.ok?"ok":"bad")+'"></span><div><strong>'+escapeHtml(x.n)+'</strong><small>'+escapeHtml(x.d)+'</small></div><b>'+(x.ok?"سالم":"نیازمند بررسی")+'</b></div>';}).join("");}
 function viewProductDetails(id){return dbGet("products",id).then(async function(p){if(!p)return;var all=await dbGetAll("products"),sizes=all.filter(function(x){return x.name===p.name&&x.brand===p.brand;}),tx=await dbGetAll("transactions"),recent=tx.filter(function(t){return t.productId===p.id;}).sort(function(a,b){return b.timestamp-a.timestamp;}).slice(0,5),rows=sizes.map(function(x){return "<tr><td>"+escapeHtml(x.size)+"</td><td>"+toFa(x.quantity||0)+"</td><td>"+statusBadge(statusOf(x))+"</td></tr>";}).join(""),hist=recent.map(function(t){return "<div class='detail-activity-row'><span>"+(t.type==="incoming"?"ورود":"خروج")+"</span><strong>"+toFa(t.quantity)+"</strong><small>"+formatJalali(t.timestamp,true)+"</small></div>";}).join("")||"<div class='hint'>سابقه‌ای ثبت نشده است.</div>";showModal("<div class='modal-head'><h2 class='modal-title'>جزئیات کالا</h2><button class='icon-btn' data-detail-close data-icon='x'></button></div><div class='kv'><div class='item'><div class='k'>نام کالا</div><div class='v'>"+escapeHtml(p.name)+"</div></div><div class='item'><div class='k'>برند</div><div class='v'>"+escapeHtml(p.brand)+"</div></div><div class='item'><div class='k'>سایز</div><div class='v'>"+escapeHtml(p.size)+"</div></div><div class='item'><div class='k'>موجودی</div><div class='v'>"+toFa(p.quantity||0)+"</div></div><div class='item'><div class='k'>حداقل موجودی</div><div class='v'>"+toFa(p.minimumStock||0)+"</div></div><div class='item'><div class='k'>آخرین بروزرسانی</div><div class='v'>"+formatJalali(p.updatedAt||p.createdAt,true)+"</div></div></div><h3 class='section-title'>سایزهای همین مدل</h3><div class='table-wrap'><table class='tbl'><thead><tr><th>سایز</th><th>موجودی</th><th>وضعیت</th></tr></thead><tbody>"+rows+"</tbody></table></div><h3 class='section-title'>آخرین عملیات</h3>"+hist+"<div class='modal-foot'><button class='btn btn-primary' data-detail-edit='"+escapeHtml(p.id)+"'>ویرایش کالا</button><button class='btn btn-ghost' data-detail-close>بستن</button></div>");});}
 document.addEventListener("click",function(e){var d=e.target.closest("[data-product-details]");if(d)viewProductDetails(d.dataset.productDetails);var ed=e.target.closest("[data-detail-edit]");if(ed)editProduct(ed.dataset.detailEdit);if(e.target.closest("[data-detail-close]"))closeModal();});
-on("healthRunBtn","click",renderHealthCheck);on("excelBtn","click",exportReportExcel);
+on("healthRunBtn","click",renderHealthCheck);on("fSort","change",function(){invSort=this.value||"recent";invPage=1;renderInventory();});on("excelBtn","click",exportReportExcel);
 on("saveProfileNickname","click",async function(){var input=document.getElementById("profileNickname"),name=String(input&&input.value||"").trim();if(!name){toast("نام نمایشی را وارد کنید.","warn");return;}if(name.length>40){toast("نام نمایشی حداکثر ۴۰ نویسه باشد.","warn");return;}var b=this;b.disabled=true;try{var r=await sb.from("profiles").update({display_name:name,updated_at:new Date().toISOString()}).eq("id",currentUser.id).select("id,display_name").maybeSingle();if(r.error)throw r.error;if(!r.data)throw new Error("پروفایل برای بروزرسانی پیدا نشد.");currentProfile=Object.assign({},currentProfile,r.data);var label=document.getElementById("currentUserLabel");if(label)label.textContent=mitraDisplayName();var greet=document.getElementById("mitraGreeting");if(greet)greet.textContent=greet.textContent.replace(/،.*$/,"، "+mitraDisplayName());toast("نام نمایشی ذخیره شد.","ok");}catch(e){console.error("Nickname:",e);toast("ذخیره نام نمایشی ناموفق بود: "+(e.message||"خطا"),"err");}finally{b.disabled=false;}});
 on("navCompactToggle","change",async function(){applyNavDensity(this.checked);try{await setSetting("nav_compact",this.checked);}catch(e){toast("ذخیره تنظیم نوار پایین ناموفق بود.","err");}});
 
