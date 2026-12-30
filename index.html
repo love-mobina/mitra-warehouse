@@ -836,6 +836,29 @@ body[data-theme="sage"]{--bg:#101b17;--bg2:#1a2d25;--bg3:#294337;--pri:#6c9b7a;-
 body[data-theme="sand"]{--bg:#211b13;--bg2:#342a1d;--bg3:#493b29;--pri:#b28b54;--pri2:#e6c89a;--pri-deep:#76542d;--gold:#dfc18a;--gold2:#f6e4bf;--muted:#e9dfce;--muted2:#b9aa91;--glass:rgba(246,228,191,.055);--glass2:rgba(246,228,191,.09);--glass-brd:rgba(230,200,154,.20);--glow:0 0 24px rgba(178,139,84,.23)}
 body[data-theme="graphite"]{--bg:#111318;--bg2:#1c2028;--bg3:#292f39;--pri:#818b9b;--pri2:#c1cad6;--pri-deep:#4a5361;--gold:#c9b77f;--gold2:#ebdca9;--muted:#d7dbe2;--muted2:#a1a8b3;--glass:rgba(215,219,226,.055);--glass2:rgba(215,219,226,.09);--glass-brd:rgba(193,202,214,.18);--glow:0 0 24px rgba(129,139,155,.20)}
 body[data-theme="coral"]{--bg:#211116;--bg2:#351c23;--bg3:#4b2930;--pri:#dc6e69;--pri2:#ffaaa0;--pri-deep:#91434a;--gold:#dfbd83;--gold2:#f3dfb5;--muted:#f0dadd;--muted2:#c3a2a8;--glass:rgba(255,170,160,.055);--glass2:rgba(255,170,160,.09);--glass-brd:rgba(255,170,160,.20);--glow:0 0 24px rgba(220,110,105,.24)}
+
+/* 1.70.12 — stable iPhone bottom navigation sizing */
+@media (max-width:860px){
+  .bottom-nav{
+    position:fixed!important;
+    top:auto!important;
+    right:12px!important;
+    left:12px!important;
+    bottom:calc(8px + env(safe-area-inset-bottom))!important;
+    width:auto!important;
+    height:78px!important;
+    min-height:78px!important;
+    max-height:78px!important;
+    padding:7px!important;
+    margin:0!important;
+    transform:none!important;
+    overflow:hidden!important;
+    box-sizing:border-box!important;
+  }
+  .bottom-nav-inner{height:62px!important;min-height:62px!important;max-height:62px!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;}
+  .bottom-nav .bn-item{height:62px!important;min-height:0!important;max-height:62px!important;min-width:0!important;}
+  .content{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important;}
+}
 </style>
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -1217,7 +1240,7 @@ body[data-theme="coral"]{--bg:#211116;--bg2:#351c23;--bg3:#4b2930;--pri:#dc6e69;
           </div>
         </div>
       </section>
-      <footer class="app-footer">Designed by Hossein · MITRA WAREHOUSE <span id="footerVersion">1.69.98</span></footer>
+      <footer class="app-footer">Designed by Hossein · MITRA WAREHOUSE <span id="footerVersion">1.70.12</span></footer>
     </main>
     <button type="button" class="floating-support" id="floatingSupportBtn" aria-label="رفتن به پشتیبانی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5Z"></path><path d="M8 12h8M8 8.5h5"></path></svg><span>پشتیبانی</span></button>
   </div>
@@ -1293,7 +1316,9 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.70.11";
+var APP_VERSION = "1.70.12";
+var footerVersionNode = document.getElementById("footerVersion");
+if(footerVersionNode) footerVersionNode.textContent = APP_VERSION;
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -2695,6 +2720,10 @@ async function showFirstVisitUpdateNotice(){
     "1.70.11":[
       "سازوکار دریافت نسخه جدید و تازه‌سازی خودکار برنامه اصلاح شد تا نسخه قدیمی در حافظه مرورگر باقی نماند.",
       "نمایش پنجره تغییرات نسخه جدید پس از ورود، در صورت اختلال موقت دریافت تنظیمات نیز قابل بازیابی است."
+    ],
+    "1.70.12":[
+      "نوار ناوبری موبایل در آیفون با ارتفاع ثابت و فاصله امن از لبه پایین نمایشگر اصلاح شد تا هیچ بخشی از آن بریده نشود.",
+      "شماره نسخه پایین صفحه مستقیماً از شماره نسخه واقعی برنامه خوانده می‌شود و با نسخه نصب‌شده هماهنگ است."
     ]
   };
   var versions=Object.keys(notes).sort(function(a,b){
