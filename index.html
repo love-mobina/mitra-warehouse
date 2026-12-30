@@ -1328,7 +1328,7 @@ body.perf .skeleton-line,body.perf .skeleton-value{animation:none}body.perf .vie
         </div>
       </section>
       <section class="view" id="view-more"><div class="page-head"><div><h1 class="page-title">بیشتر</h1><div class="page-sub">دسترسی سریع به ابزارها و بخش‌های مدیریتی میترا</div></div></div><div class="more-grid"><button class="more-action" data-view="reports" data-icon="chart">گزارش‌ها</button><button class="more-action" data-view="inbox" data-icon="bell">اعلان‌ها</button><button class="more-action" data-view="photos" data-icon="image">تصاویر انبار</button><button class="more-action" data-view="backup" data-icon="database">بکاپ و بازیابی</button><button class="more-action" data-view="recycle" data-icon="trash">سطل زباله</button><button class="more-action" data-view="settings" data-icon="settings">تنظیمات و شخصی‌سازی</button><button class="more-action" data-view="support" data-icon="message">پشتیبانی</button><button class="more-action" data-view="health" data-icon="shield">سلامت سیستم</button></div></section><section class="view" id="view-health"><div class="page-head"><div><h1 class="page-title">سلامت سیستم</h1><div class="page-sub">بررسی اتصال و عملکرد بدون تغییر اطلاعات انبار</div></div><button class="btn btn-primary" id="healthRunBtn" type="button" data-icon="refresh">بررسی دوباره</button></div><div class="card glass"><div id="healthResults" class="health-results"></div></div></section><section class="view" id="view-notfound"><div class="card glass notfound-card"><div class="notfound-mark" data-icon="search"></div><h1 class="page-title">این صفحه پیدا نشد</h1><p class="muted">آدرسی که باز کرده‌ای معتبر نیست یا این بخش در دسترس نیست.</p><button class="btn btn-primary" type="button" data-view="dashboard" data-icon="home">بازگشت به خانه</button></div></section>
-      <footer class="app-footer"><span class="footer-version-label">v3</span><span class="footer-credit">Designed by hoseinnj</span></footer>
+      <footer class="app-footer"><span class="footer-version-label" id="footerDisplayVersion">v3</span><span class="footer-credit">Designed by hoseinnj</span></footer>
     </main>
     <button type="button" class="floating-support" id="floatingSupportBtn" aria-label="رفتن به پشتیبانی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5Z"></path><path d="M8 12h8M8 8.5h5"></path></svg><span>پشتیبانی</span></button>
   </div>
@@ -1348,7 +1348,7 @@ body.perf .skeleton-line,body.perf .skeleton-value{animation:none}body.perf .vie
 <div class="toast-stack" id="toastStack"></div>
 <div id="swUpdateToast" style="position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:210;display:none;background:rgba(23,16,36,.97);border:1px solid var(--glass-brd);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);max-width:90vw">
   <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-    <span style="font-size:var(--fs-sm);font-weight:700">نسخه جدید برنامه آماده است.</span>
+    <span style="font-size:var(--fs-sm);font-weight:700">به‌روزرسانی جدید برنامه آماده است.</span>
     <button class="btn btn-primary btn-sm" id="swUpdateBtn">به‌روزرسانی</button>
   </div>
 </div>
@@ -1363,7 +1363,7 @@ body.perf .skeleton-line,body.perf .skeleton-value{animation:none}body.perf .vie
   <div class="mandatory-update-card glass">
     <div class="mandatory-update-icon" data-icon="refresh"></div>
     <h2 id="mandatoryUpdateTitle">بروزرسانی ضروری برنامه</h2>
-    <p id="mandatoryUpdateText">نسخه جدید آماده است. برای ادامه استفاده، برنامه را بروزرسانی کنید.</p>
+    <p id="mandatoryUpdateText">به‌روزرسانی جدید آماده است. برای ادامه استفاده، برنامه را بروزرسانی کنید.</p>
     <button type="button" class="update-heart-btn" id="updateLikeBtn" aria-pressed="false" aria-label="پسندیدن بروزرسانی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.4 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span>از این آپدیت خوشت اومد؟</span></button>
     <button type="button" class="btn btn-primary btn-block" id="mandatoryUpdateConfirm">تأیید و بروزرسانی</button>
   </div>
@@ -1395,7 +1395,7 @@ async function checkRemoteVersion(){
       mandatoryVersionToApply=remote;
       var modal=document.getElementById("mandatoryUpdateModal");
       var label=document.getElementById("mandatoryUpdateText");
-      if(label) label.textContent="نسخه "+remote+" آماده است. برای ادامه استفاده، بروزرسانی را تأیید کنید.";
+      if(label) label.textContent="به‌روزرسانی جدید آماده است. برای ادامه استفاده، بروزرسانی را تأیید کنید.";
       if(modal) modal.style.display="flex";
     }
   }catch(err){console.warn("Version check:",err.message||err);}
@@ -1405,7 +1405,10 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.71.07";
+var APP_VERSION = "1.71.08";
+var DISPLAY_VERSION = "v3";
+var footerDisplayVersion = document.getElementById("footerDisplayVersion");
+if(footerDisplayVersion) footerDisplayVersion.textContent = DISPLAY_VERSION;
 var PAGE_SIZE = 20;
 var JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 var JALALI_MONTH_CHART = ["فرو","ارد","خرداد","تیر","مرداد","شهر","مهر","آبان","آذر","دی","بهمن","اسفند"];
@@ -2808,6 +2811,9 @@ async function showFirstVisitUpdateNotice(){
 
   /* Keep every release note here; users receive all releases after their last acknowledged version. */
   var notes={
+    "1.71.08":[
+      "شناسه نمایشی برنامه به v3 تغییر کرد و شماره‌های ساخت داخلی از تمام بخش‌های قابل‌مشاهده پنهان شدند."
+    ],
     "1.71.07":[
       "پایدارسازی انتشار نهایی؛ تست‌های خودکار پیش از انتشار اجرا می‌شوند."
     ],
@@ -2908,16 +2914,16 @@ async function showFirstVisitUpdateNotice(){
       "۵ تم رنگی جدید اضافه و هماهنگی رنگ اجزای اصلی رابط با تم انتخابی تقویت شد."
     ],
     "1.70.11":[
-      "سازوکار دریافت نسخه جدید و تازه‌سازی خودکار برنامه اصلاح شد تا نسخه قدیمی در حافظه مرورگر باقی نماند.",
-      "نمایش پنجره تغییرات نسخه جدید پس از ورود، در صورت اختلال موقت دریافت تنظیمات نیز قابل بازیابی است."
+      "سازوکار دریافت به‌روزرسانی و تازه‌سازی خودکار برنامه اصلاح شد تا نسخه قدیمی در حافظه مرورگر باقی نماند.",
+      "نمایش پنجره تغییرات به‌روزرسانی پس از ورود، در صورت اختلال موقت دریافت تنظیمات نیز قابل بازیابی است."
     ],
     "1.70.12":[
       "نوار ناوبری موبایل در آیفون با ارتفاع ثابت و فاصله امن از لبه پایین نمایشگر اصلاح شد تا هیچ بخشی از آن بریده نشود.",
-      "شماره نسخه پایین صفحه مستقیماً از شماره نسخه واقعی برنامه خوانده می‌شود و با نسخه نصب‌شده هماهنگ است."
+
     ],
     "1.70.13":[
       "شش کارت آمار داشبورد به کارت‌های مربعی سه‌بعدی تبدیل شدند و در هر ردیف دو کارت کنار هم نمایش داده می‌شوند.",
-      "اعتبار طراح در پایین شماره نسخه سایت قرار گرفت.",
+      "اعتبار طراح در کنار شناسه نمایشی پایین صفحه قرار گرفت.",
       "آیکون‌های اعلان‌ها، سطل زباله و تنظیمات با نمادهای SVG مرتبط جایگزین شدند."
     ],
     "1.70.15":[
@@ -2953,12 +2959,12 @@ async function showFirstVisitUpdateNotice(){
   if(!pending.length)return;
 
   list.innerHTML=pending.map(function(version){
-    return "<li style='list-style:none;margin:0 0 14px;padding:0'><div style='font-weight:800;color:#E8D39B;margin:0 0 5px'>نسخه "+escapeHtml(version)+"</div><ul style='margin:0;padding:0 18px 0 0'>"+
+    return "<li style='list-style:none;margin:0 0 14px;padding:0'><div style='font-weight:800;color:#E8D39B;margin:0 0 5px'>به‌روزرسانی</div><ul style='margin:0;padding:0 18px 0 0'>"+
       notes[version].map(function(item){return "<li style='margin:3px 0'>"+escapeHtml(item)+"</li>";}).join("")+
       "</ul></li>";
   }).join("");
   var heading=document.getElementById("updateWelcomeChangesHeading");
-  if(heading)heading.textContent=pending.length===1?"تغییرات نسخه جدید":"تغییرات "+toFa(pending.length)+" نسخه‌ای که ندیده‌اید";
+  if(heading)heading.textContent=pending.length===1?"تغییرات به‌روزرسانی جدید":"تغییرات به‌روزرسانی‌های جدید";
   modal.style.display="flex";
   close.onclick=async function(){
     close.disabled=true;
