@@ -875,6 +875,53 @@ body[data-theme="coral"]{--bg:#211116;--bg2:#351c23;--bg3:#4b2930;--pri:#dc6e69;
 .app-footer .footer-credit{font-size:10px;letter-spacing:.5px;opacity:.55;direction:ltr}
 @media(max-width:400px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat-card{padding:12px;border-radius:17px}.stat-card .val{font-size:23px}}
 
+
+/* ================= VERSION 1.70.14 — MOTION SYSTEM ================= */
+:root{--motion-spring:cubic-bezier(.22,1.35,.36,1);--motion-smooth:cubic-bezier(.22,.72,.18,1)}
+.btn,.bn-item,.icon-btn{transform-origin:center;will-change:transform}
+.btn.spring-pop,.bn-item.spring-pop,.icon-btn.spring-pop{animation:mitraSpring .46s var(--motion-spring)}
+@keyframes mitraSpring{0%{transform:scale(1)}38%{transform:scale(1.075)}68%{transform:scale(.965)}100%{transform:scale(1)}}
+.view.active{animation:none}
+.view.active>*{animation:mitraStagger .48s var(--motion-smooth) both}
+.view.active>*:nth-child(1){animation-delay:0ms}
+.view.active>*:nth-child(2){animation-delay:45ms}
+.view.active>*:nth-child(3){animation-delay:85ms}
+.view.active>*:nth-child(4){animation-delay:125ms}
+.view.active>*:nth-child(5){animation-delay:165ms}
+.view.active>*:nth-child(n+6){animation-delay:190ms}
+@keyframes mitraStagger{from{opacity:0;transform:translate3d(0,12px,0) scale(.99)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+::view-transition-old(page-content){animation:mitraMorphOut .18s ease both}
+::view-transition-new(page-content){animation:mitraMorphIn .34s var(--motion-smooth) both}
+@keyframes mitraMorphOut{to{opacity:0;filter:blur(3px);transform:scale(.99)}}
+@keyframes mitraMorphIn{from{opacity:0;filter:blur(4px);transform:translateY(7px) scale(.985)}to{opacity:1;filter:blur(0);transform:none}}
+.content{view-transition-name:page-content}
+.bottom-nav-inner{position:relative;isolation:isolate}
+.bottom-nav-inner:before{content:"";position:absolute;z-index:0;top:3px;right:calc(var(--active-index,0)*20% + 1%);width:18%;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--pri2),var(--gold2));box-shadow:0 0 12px var(--pri2);transition:right .48s var(--motion-spring),background .3s ease}
+.bn-item{position:relative;z-index:1;transition:color .28s ease,transform .28s var(--motion-spring)}
+.bn-item.active{transform:translateY(-2px)}
+.bn-item-primary.active{filter:drop-shadow(0 5px 12px rgba(124,58,237,.25))}
+.stat-card{transform-style:preserve-3d;transform:perspective(900px) rotateX(1deg) rotateY(-1deg);transition:transform .42s var(--motion-smooth),box-shadow .42s ease,border-color .3s ease}
+.stat-card>*{transform:translateZ(12px)}
+.stat-card.tilt-active{transition:box-shadow .15s ease}
+.hold-delete{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.hold-delete:after{content:"";position:absolute;inset:auto 0 0;height:4px;width:0;background:rgba(255,255,255,.82);border-radius:0 0 inherit inherit;pointer-events:none}
+.hold-delete.holding-delete:after{width:100%;transition:width .82s linear}
+.hold-delete.holding-delete{filter:brightness(1.12);transform:scale(.985)}
+.hold-delete[data-hold-label]:before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.12);transform:scaleX(0);transform-origin:right;pointer-events:none}
+.hold-delete.holding-delete[data-hold-label]:before{animation:holdDeleteFill .82s linear forwards}
+@keyframes holdDeleteFill{to{transform:scaleX(1)}}
+.update-heart-btn{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto 18px;padding:9px 15px;border:1px solid rgba(244,114,182,.3);border-radius:999px;background:linear-gradient(135deg,rgba(244,114,182,.13),rgba(167,139,250,.12));color:#f9a8d4;font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:transform .35s var(--motion-spring),background .3s ease,box-shadow .3s ease}
+.update-heart-btn svg{width:20px;height:20px;fill:transparent;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;transition:fill .25s ease,transform .4s var(--motion-spring)}
+.update-heart-btn.liked{background:linear-gradient(135deg,rgba(244,114,182,.28),rgba(167,139,250,.2));box-shadow:0 0 22px rgba(244,114,182,.18)}
+.update-heart-btn.liked svg{fill:#fb7185;stroke:#fb7185;animation:liquidHeart .65s var(--motion-spring)}
+@keyframes liquidHeart{0%{transform:scale(.7)}45%{transform:scale(1.35,1.15)}72%{transform:scale(.92)}100%{transform:scale(1)}}
+body.perf .view.active>*{animation:none}
+body.perf .btn.spring-pop,body.perf .bn-item.spring-pop,body.perf .icon-btn.spring-pop{animation:none}
+body.perf .stat-card{transform:none}
+body.perf .bottom-nav-inner:before,body.perf .bn-item,body.perf .update-heart-btn{transition:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;view-transition-name:none!important}}
+@media(max-width:860px){.stat-card{transform:perspective(900px) rotateX(.6deg) rotateY(-.6deg)}}
+
 </style>
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -1292,6 +1339,7 @@ body[data-theme="coral"]{--bg:#211116;--bg2:#351c23;--bg3:#4b2930;--pri:#dc6e69;
     <div class="mandatory-update-icon">↻</div>
     <h2 id="mandatoryUpdateTitle">بروزرسانی ضروری برنامه</h2>
     <p id="mandatoryUpdateText">نسخه جدید آماده است. برای ادامه استفاده، برنامه را بروزرسانی کنید.</p>
+    <button type="button" class="update-heart-btn" id="updateLikeBtn" aria-pressed="false" aria-label="پسندیدن بروزرسانی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.4 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span>از این آپدیت خوشت اومد؟</span></button>
     <button type="button" class="btn btn-primary btn-block" id="mandatoryUpdateConfirm">تأیید و بروزرسانی</button>
   </div>
 </div>
@@ -1332,7 +1380,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.70.13";
+var APP_VERSION = "1.70.14";
 var footerVersionNode = document.getElementById("footerVersion");
 if(footerVersionNode) footerVersionNode.textContent = APP_VERSION;
 var PAGE_SIZE = 20;
@@ -1623,16 +1671,25 @@ function confirmModal(title,body,confirmText,onConfirm,opts){
 var currentView="dashboard";
 function showView(name){
   if(name==="more") name="operations";
-  currentView=name;
-  if(name==="incoming") refreshIncomingChoices().catch(function(err){console.error("Inventory choices:",err);toast("دریافت فهرست برند و سایز ناموفق بود.","err");});
-  document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
-  var el=document.getElementById("view-"+name); if(el) el.classList.add("active");
-  document.querySelectorAll(".nav-item").forEach(function(n){ n.classList.toggle("active",n.dataset.view===name); });
   var mobileTab=(name==="incoming"||name==="outgoing"||name==="photos"||name==="inbox"||name==="backup"||name==="settings"||name==="support"||name==="recycle")?"operations":name;
-  document.querySelectorAll(".bn-item").forEach(function(n){ n.classList.toggle("active",n.dataset.view===mobileTab); });
-  closeSidebar();
-  try{window.scrollTo({top:0,left:0,behavior:"instant"});}catch(_){window.scrollTo(0,0);}
-  renderView(name);
+  function applyView(){
+    currentView=name;
+    if(name==="incoming") refreshIncomingChoices().catch(function(err){console.error("Inventory choices:",err);toast("دریافت فهرست برند و سایز ناموفق بود.","err");});
+    document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
+    var el=document.getElementById("view-"+name); if(el) el.classList.add("active");
+    document.querySelectorAll(".nav-item").forEach(function(n){ n.classList.toggle("active",n.dataset.view===name); });
+    var tabs=Array.prototype.slice.call(document.querySelectorAll(".bn-item"));
+    tabs.forEach(function(n){ n.classList.toggle("active",n.dataset.view===mobileTab); });
+    var activeIndex=tabs.findIndex(function(n){return n.dataset.view===mobileTab;});
+    var nav=document.querySelector(".bottom-nav-inner");
+    if(nav) nav.style.setProperty("--active-index",String(Math.max(0,activeIndex)));
+    closeSidebar();
+    try{window.scrollTo({top:0,left:0,behavior:"instant"});}catch(_){window.scrollTo(0,0);}
+    renderView(name);
+  }
+  if(document.startViewTransition && !document.body.classList.contains("perf")){
+    try{document.startViewTransition(applyView);}catch(_){applyView();}
+  }else applyView();
 }
 function renderView(name){
   if(name==="operations") return;
@@ -2502,6 +2559,74 @@ function showSwUpdateToast(reg){
     t.style.display="none";
   };
 }
+
+
+/* MITRA MOTION & ACCESSIBLE HOLD-TO-DELETE */
+(function(){
+  var holdTimers=new WeakMap(),holdArmed=new WeakSet(),ignoreNativeClick=new WeakSet();
+  function isDeleteButton(node){
+    return !!(node && node.matches && (node.matches("[data-hold-delete]") || node.matches(".btn-danger") || /deleteProduct|purgeProduct|deleteSingleReport/.test(node.getAttribute("onclick")||"")));
+  }
+  function markDeleteButtons(root){
+    (root||document).querySelectorAll("button").forEach(function(btn){
+      if(isDeleteButton(btn))btn.classList.add("hold-delete");
+    });
+  }
+  markDeleteButtons(document);
+  new MutationObserver(function(records){records.forEach(function(rec){rec.addedNodes.forEach(function(node){if(node.nodeType===1){if(node.matches&&node.matches("button")&&isDeleteButton(node))node.classList.add("hold-delete");markDeleteButtons(node);}});});}).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener("pointerdown",function(e){
+    var btn=e.target.closest&&e.target.closest("button.hold-delete");if(!btn||btn.disabled)return;
+    clearTimeout(holdTimers.get(btn));btn.classList.add("holding-delete");
+    var timer=setTimeout(function(){holdTimers.delete(btn);btn.classList.remove("holding-delete");holdArmed.add(btn);ignoreNativeClick.add(btn);btn.click();},820);
+    holdTimers.set(btn,timer);
+  },true);
+  function cancelHold(e){
+    var btn=e.target.closest&&e.target.closest("button.hold-delete");if(!btn)return;
+    var timer=holdTimers.get(btn);if(timer){clearTimeout(timer);holdTimers.delete(btn);}
+    btn.classList.remove("holding-delete");
+  }
+  document.addEventListener("pointerup",cancelHold,true);
+  document.addEventListener("pointercancel",cancelHold,true);
+  document.addEventListener("click",function(e){
+    var btn=e.target.closest&&e.target.closest("button.hold-delete");if(!btn)return;
+    if(holdArmed.has(btn)){holdArmed.delete(btn);return;}
+    if(ignoreNativeClick.has(btn)){ignoreNativeClick.delete(btn);e.preventDefault();e.stopImmediatePropagation();return;}
+    if(e.detail!==0){e.preventDefault();e.stopImmediatePropagation();return;}
+  },true);
+  document.addEventListener("click",function(e){
+    var btn=e.target.closest&&e.target.closest(".btn,.bn-item,.icon-btn");if(!btn)return;
+    btn.classList.remove("spring-pop");void btn.offsetWidth;btn.classList.add("spring-pop");
+    setTimeout(function(){btn.classList.remove("spring-pop");},520);
+  },true);
+  function updateTiltCards(){
+    document.querySelectorAll("#view-dashboard .stat-card").forEach(function(card){card.dataset.mitraTilt="1";});
+  }
+  updateTiltCards();
+  document.addEventListener("pointermove",function(e){
+    if(e.pointerType!=="mouse")return;
+    var card=e.target.closest&&e.target.closest("#view-dashboard .stat-card");if(!card)return;
+    var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    var rx=(.5-y)*10,ry=(x-.5)*12;
+    card.classList.add("tilt-active");card.style.transform="perspective(900px) rotateX("+rx+"deg) rotateY("+ry+"deg) translateZ(3px)";
+  },{passive:true});
+  document.addEventListener("pointerout",function(e){
+    var card=e.target.closest&&e.target.closest("#view-dashboard .stat-card");if(!card||card.contains(e.relatedTarget))return;
+    card.classList.remove("tilt-active");card.style.transform="";
+  },true);
+  var like=document.getElementById("updateLikeBtn");
+  if(like){
+    like.addEventListener("click",function(){
+      var liked=like.getAttribute("aria-pressed")!=="true";
+      like.setAttribute("aria-pressed",String(liked));like.classList.toggle("liked",liked);
+      var label=like.querySelector("span");if(label)label.textContent=liked?"ممنون از محبتت!":"از این آپدیت خوشت اومد؟";
+    });
+  }
+  var nav=document.querySelector(".bottom-nav-inner");
+  if(nav){
+    var active=nav.querySelector(".bn-item.active"),tabs=Array.prototype.slice.call(nav.querySelectorAll(".bn-item"));
+    nav.style.setProperty("--active-index",String(Math.max(0,tabs.indexOf(active))));
+  }
+})();
 
 /* PUBLIC API */
 window.app={editProduct:editProduct,deleteProduct:deleteProduct,restoreProduct:restoreProduct,purgeProduct:purgeProduct,markInboxRead:markInboxRead,hideRecent:hideRecent,deleteSingleReport:deleteSingleReport,closeModal:closeModal};
