@@ -1,5 +1,5 @@
-/* MITRA WAREHOUSE PWA — v1.70.16 */
-const CACHE_NAME = "mitra-warehouse-v35";
+/* MITRA WAREHOUSE PWA — v1.71.00 */
+const CACHE_NAME = "mitra-warehouse-v36";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -25,13 +25,6 @@ self.addEventListener("activate", (event) => {
         .filter((key) => key.startsWith("mitra-warehouse-") && key !== CACHE_NAME)
         .map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
-      .then(() => self.clients.matchAll({ type: "window", includeUncontrolled: true }))
-      .then((windows) => Promise.all(windows.map((client) => {
-        if (client.url.startsWith(self.location.origin + "/mitra-warehouse/")) {
-          return client.navigate(client.url).catch((error) => console.warn("Client refresh skipped:", error));
-        }
-        return Promise.resolve();
-      })))
   );
 });
 

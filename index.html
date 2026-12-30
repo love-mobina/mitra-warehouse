@@ -925,6 +925,28 @@ body.perf .bottom-nav-inner:before,body.perf .bn-item,body.perf .update-heart-bt
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;view-transition-name:none!important}}
 @media(max-width:860px){.stat-card{transform:perspective(900px) rotateX(.6deg) rotateY(-.6deg)}}
 
+
+/* MITRA 1.71.00 */
+.glass,.card.glass,.stat-card.glass{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+body{background:radial-gradient(850px 460px at 90% -12%,rgba(139,124,255,.15),transparent 62%),radial-gradient(700px 420px at 0 100%,rgba(228,189,114,.07),transparent 60%),var(--bg)}
+.stat-card{border-radius:20px;transform:perspective(900px) rotateX(.6deg) rotateY(-.6deg);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,border-color .2s ease}.stat-card:active{transform:perspective(900px) scale(.985)}
+.view.active .page-head,.view.active>.card,.view.active>.stats-grid,.view.active>.charts-grid{animation:mitraFadeUp .22s ease both}@keyframes mitraFadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.btn,.icon-btn,.quick-btn,.bn-item{transition:transform .2s cubic-bezier(.2,.8,.2,1),background-color .18s ease,border-color .18s ease}.btn:active,.icon-btn:active,.quick-btn:active{transform:scale(.975)}
+.more-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.more-action{min-height:94px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;border:1px solid var(--glass-brd);border-radius:17px;background:var(--glass);color:var(--white);font:700 var(--fs-sm) var(--font);cursor:pointer}.more-action .ic{width:24px;height:24px;color:var(--pri2)}
+.health-results{display:grid;gap:10px}.health-row{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--glass-brd);border-radius:13px;background:var(--glass)}.health-row>div{flex:1;min-width:0}.health-row small{display:block;color:var(--muted2);font-size:12px;margin-top:3px;overflow-wrap:anywhere}.health-row>b{font-size:12px;color:var(--muted)}.health-indicator{width:10px;height:10px;border-radius:50%;background:var(--err);flex:0 0 auto}.health-indicator.ok{background:var(--ok)}.health-indicator.bad{background:var(--err)}
+.notfound-card{text-align:center;padding:44px 20px;max-width:560px;margin:6vh auto}
+.quantity-stepper{display:flex;align-items:stretch;gap:7px}.quantity-stepper .input{flex:1;min-width:0;text-align:center;font-weight:800}.quantity-step-btn{width:44px;min-width:44px;border:1px solid var(--glass-brd);border-radius:12px;background:var(--glass2);color:var(--pri2);display:grid;place-items:center;cursor:pointer}
+.size-choice-list{display:flex;flex-wrap:wrap;gap:7px;margin:7px 0 10px}.size-choice{border:1px solid var(--glass-brd);border-radius:10px;padding:7px 10px;background:var(--glass);color:var(--muted);font:700 12px var(--font);cursor:pointer}.size-choice.active{background:rgba(139,124,255,.2);border-color:var(--pri2);color:#fff}.size-select-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.step-progress{display:flex;align-items:center;gap:9px;margin:2px 0 16px;color:var(--muted2);font-size:12px}.step-dot{width:25px;height:25px;border:1px solid var(--glass-brd);border-radius:50%;display:grid;place-items:center;font-weight:800}.step-dot.active{background:var(--pri);border-color:var(--pri);color:#fff}.step-line{width:38px;height:1px;background:var(--glass-brd)}.step-progress strong{color:var(--muted);margin-right:auto}
+.skeleton-card{min-height:118px}.skeleton-line,.skeleton-value{display:block;border-radius:8px;background:linear-gradient(90deg,rgba(255,255,255,.045),rgba(255,255,255,.12),rgba(255,255,255,.045));background-size:200% 100%;animation:skeletonSweep 1.2s ease-in-out infinite}.skeleton-line{height:12px;width:62%;margin:7px 0 16px}.skeleton-value{height:28px;width:42%}@keyframes skeletonSweep{to{background-position:-200% 0}}
+.monthly-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.monthly-head .section-title{margin:0}.monthly-metrics{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.monthly-metrics>div{padding:12px;border-radius:13px;background:var(--glass);border:1px solid var(--glass-brd)}.monthly-metrics small{display:block;color:var(--muted2);font-size:11px}.monthly-metrics strong{display:block;font-size:23px;margin-top:4px}
+.detail-activity-row{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--glass-brd)}.detail-activity-row small{color:var(--muted2);margin-right:auto}
+.mitra-widget.collapsed>*:not(.mitra-widget-head){display:none!important}.mitra-widget-collapse{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--glass-brd);border-radius:9px;background:var(--glass);color:var(--muted);cursor:pointer}
+.bottom-nav{backdrop-filter:blur(12px) saturate(140%)!important;-webkit-backdrop-filter:blur(12px) saturate(140%)!important}.bottom-nav.nav-hidden{transform:translate(-50%,calc(100% + 26px))!important}
+.nav-compact .bottom-nav-inner{height:52px!important}.nav-compact .bn-item{min-height:46px!important;font-size:9px!important}.nav-compact .bn-item .ic{width:18px;height:18px}
+.nav-ready .bottom-nav{animation:navEnter .28s ease both}@keyframes navEnter{from{opacity:0;transform:translate(-50%,18px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:860px){.more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom-nav.nav-hidden{transform:translate(-50%,calc(100% + 26px))!important}}@media(max-width:400px){.more-grid{gap:8px}.more-action{min-height:84px;padding:10px 6px}.monthly-metrics strong{font-size:19px}}
+body.perf .skeleton-line,body.perf .skeleton-value{animation:none}body.perf .view.active .page-head,body.perf .view.active>.card,body.perf .view.active>.stats-grid,body.perf .view.active>.charts-grid{animation:none}body.perf .bottom-nav.nav-hidden{transition:none}
 </style>
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -1031,7 +1053,7 @@ body.perf .bottom-nav-inner:before,body.perf .bn-item,body.perf .update-heart-bt
 
         <section class="mitra-experience" id="mitraExperience" aria-label="مرکز فرماندهی میترا">
           <article class="mitra-widget wide" data-dashboard-widget="welcome" draggable="true">
-            <div class="mitra-widget-head"><div><div class="mitra-widget-sub">مرکز فرماندهی میترا</div><h2 class="mitra-widget-title">امروز در انبار شما</h2></div><span class="mitra-drag-handle" title="برای تغییر چیدمان بکشید" aria-label="جابجایی کارت">⠿</span></div>
+            <div class="mitra-widget-head"><div><div class="mitra-widget-sub">مرکز فرماندهی میترا</div><h2 class="mitra-widget-title">امروز در انبار شما</h2></div><span class="mitra-drag-handle" title="برای تغییر چیدمان بکشید" aria-label="جابجایی کارت" data-icon="grip"></span></div>
             <div class="mitra-greeting" id="mitraGreeting">روز بخیر، همکار عزیز</div>
             <div class="mitra-clock" id="mitraClock">--:--:--</div><div class="mitra-date" id="mitraDate">در حال دریافت تاریخ شمسی…</div>
             <div class="mitra-widget-actions"><span class="mitra-widget-sub" id="mitraSeasonLabel">زمان رسمی ایران · Asia/Tehran</span><button class="mitra-mini-btn" id="mitraResetLayout" type="button">بازنشانی چیدمان</button></div>
@@ -1051,7 +1073,7 @@ body.perf .bottom-nav-inner:before,body.perf .bn-item,body.perf .update-heart-bt
           </article>
           <article class="mitra-widget wide" data-dashboard-widget="calendar" draggable="true">
             <div class="mitra-widget-head"><div><h2 class="mitra-widget-title">تقویم و حال‌وهوای ایرانی</h2><div class="mitra-widget-sub">مناسبت‌های شمسی و جشن‌های ایرانی</div></div><span class="mitra-drag-handle" title="جابجایی کارت">⠿</span></div>
-            <div class="mitra-event"><div class="mitra-event-icon" id="mitraEventIcon">✦</div><div><div class="mitra-event-name" id="mitraEventName">در حال بررسی مناسبت‌ها…</div><div class="mitra-event-detail" id="mitraEventDetail">تقویم بر اساس زمان رسمی ایران</div></div></div>
+            <div class="mitra-event"><div class="mitra-event-icon" id="mitraEventIcon" data-icon="calendar"></div><div><div class="mitra-event-name" id="mitraEventName">در حال بررسی مناسبت‌ها…</div><div class="mitra-event-detail" id="mitraEventDetail">تقویم بر اساس زمان رسمی ایران</div></div></div>
             <div class="mitra-widget-actions"><span class="mitra-widget-sub" id="mitraEventCountdown"></span><label class="mitra-sound-toggle"><input type="checkbox" id="mitraSoundToggle"> صدای ظریف رابط</label></div>
           </article>
         </section>
@@ -1068,7 +1090,7 @@ body.perf .bottom-nav-inner:before,body.perf .bn-item,body.perf .update-heart-bt
             <div class="field"><label>نام کالا</label><input class="input" id="fName" placeholder="جستجو..."></div>
             <div class="field"><label>برند</label><select class="select" id="fBrand"><option value="">همه برندها</option></select></div>
             <div class="field"><label>سایز</label><select class="select" id="fSize"><option value="">همه سایزها</option></select></div>
-            <div class="field"><label>وضعیت</label><select class="select" id="fStatus"><option value="">همه</option><option value="ok">موجود</option><option value="warn">کم‌موجود</option><option value="err">ناموجود</option></select></div>
+            <div class="field"><label>وضعیت</label><select class="select" id="fStatus"><option value="">همه</option><option value="ok">موجود</option><option value="warn">کم‌موجود</option><option value="err">ناموجود</option></select></div><div class="field"><label>مرتب‌سازی</label><select class="select" id="fSort"><option value="recent">آخرین تغییر</option><option value="name">نام کالا</option><option value="brand">برند</option><option value="quantity-desc">بیشترین موجودی</option><option value="quantity-asc">کمترین موجودی</option></select></div>
           </div>
           <div class="table-wrap">
             <table class="tbl"><thead><tr><th>نام کالا</th><th>برند</th><th>سایز</th><th>موجودی</th><th>حداقل</th><th>وضعیت</th><th>بروزرسانی</th><th>عملیات</th></tr></thead><tbody id="invTbody"></tbody></table>
@@ -1088,7 +1110,7 @@ body.perf .bottom-nav-inner:before,body.perf .bn-item,body.perf .update-heart-bt
         <div class="page-head"><div><h1 class="page-title">ورود کالا</h1><div class="page-sub">ثبت ورود کالا به انبار</div></div></div>
         <div class="card glass" style="max-width:680px">
           <form id="incomingForm" autocomplete="off">
-            <div class="grid3">
+            <div class="step-progress" id="incomingStepIndicator"><span class="step-dot active">۱</span><span class="step-line"></span><span class="step-dot">۲</span><strong>مشخصات کالا</strong></div><div class="grid3" data-step-panel="1">
               <div class="field"><label>نام کالا <span class="req">*</span></label><input class="input" name="name" required=""><div class="err-msg"></div></div>
               <div class="field"><label>برند <span class="req">*</span></label><select class="select" name="brand" required><option value="">در حال دریافت برندهای موجود...</option></select><div class="err-msg"></div></div>
               <div class="field"><label>سایز <span class="req">*</span></label><select class="select" name="size" required><option value="">انتخاب سایز...</option></select><div class="err-msg"></div></div><div class="grid2" id="incomingCustomSize" hidden><div class="field"><label>عرض تشک (سانتی‌متر) <span class="req">*</span></label><input class="input" name="customWidth" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" placeholder="مثلاً ۱۲۰"></div><div class="field"><label>طول تشک (سانتی‌متر) <span class="req">*</span></label><input class="input" name="customLength" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" placeholder="مثلاً ۱۹۰"></div></div><div class="hint" id="incomingStockInfo" style="grid-column:1/-1;margin-top:-8px"></div>
@@ -1098,8 +1120,7 @@ body.perf .bottom-nav-inner:before,body.perf .bn-item,body.perf .update-heart-bt
               
               <div class="field"><label>یادداشت</label><input class="input" name="notes"></div>
             </div>
-            <div class="form-row-end">
-              <button type="submit" class="btn btn-primary"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"></path></svg>ثبت ورود</button>
+            <div class="form-row-end"><button type="button" class="btn btn-ghost" id="incomingStepBack" hidden>بازگشت</button><button type="button" class="btn btn-primary" id="incomingStepNext">ادامه</button><button type="submit" class="btn btn-primary" id="incomingSubmitBtn" hidden data-icon="check">ثبت ورود</button>
               <button type="reset" class="btn btn-ghost">پاک کردن</button>
             </div>
           </form>
@@ -1141,7 +1162,7 @@ body.perf .bottom-nav-inner:before,body.perf .bn-item,body.perf .update-heart-bt
           <div><h1 class="page-title">گزارش‌ها</h1><div class="page-sub">تحلیل عملیات انبار</div></div>
           <div class="actions no-print">
             <button class="btn btn-ghost" id="printReportBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>چاپ</button>
-            <button class="btn btn-primary" id="csvBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>خروجی CSV</button>
+            <button class="btn btn-ghost" id="csvBtn" data-icon="download" type="button">خروجی CSV</button><button class="btn btn-primary" id="excelBtn" data-icon="file" type="button">خروجی Excel</button>
           </div>
         </div>
         <div class="card glass">
@@ -1166,7 +1187,7 @@ body.perf .bottom-nav-inner:before,body.perf .bn-item,body.perf .update-heart-bt
             <div class="field"><label>شماره فاکتور</label><input class="input" id="rptInvoice" placeholder="شماره فاکتور..."></div>
           </div>
         </div>
-        <div class="stats-grid" id="reportStats" style="grid-template-columns:repeat(4,1fr);margin-top:14px"></div>
+        <div class="stats-grid" id="reportStats" style="grid-template-columns:repeat(4,1fr);margin-top:14px"></div><div class="card glass report-monthly-card" id="reportMonthlySummary" style="margin-top:14px"></div>
         <div class="card glass" style="margin-top:14px">
           <div class="table-wrap"><table class="tbl"><thead><tr><th>تاریخ</th><th>زمان</th><th>نوع</th><th>کالا</th><th>برند</th><th>سایز</th><th>تعداد</th><th>مشتری</th><th>فاکتور</th><th class="no-print">مدیریت</th></tr></thead><tbody id="reportTbody"></tbody></table></div>
           <div class="cards-list" id="reportCards"></div>
@@ -1220,14 +1241,14 @@ body.perf .bottom-nav-inner:before,body.perf .bn-item,body.perf .update-heart-bt
       <section class="view" id="view-operations">
         <div class="page-head"><div><h1 class="page-title">ثبت و مدیریت عملیات</h1><div class="page-sub">انتخاب سریع نوع عملیات یا بخش موردنظر</div></div></div>
         <div class="quick-actions operations-actions">
-          <button class="quick-btn" data-go="incoming"><span class="operation-symbol">＋</span><span class="l">ثبت ورود کالا</span></button>
-          <button class="quick-btn" data-go="outgoing"><span class="operation-symbol">−</span><span class="l">ثبت خروج کالا</span></button>
-          <button class="quick-btn" data-go="photos"><span class="operation-symbol">▧</span><span class="l">تصاویر انبار</span></button>
-          <button class="quick-btn" data-go="inbox"><span class="operation-symbol">♧</span><span class="l">اعلان‌ها</span></button>
-          <button class="quick-btn" data-go="recycle"><span class="operation-symbol">↶</span><span class="l">سطل زباله</span></button>
-          <button class="quick-btn" data-go="backup"><span class="operation-symbol">⇩</span><span class="l">بکاپ و بازیابی</span></button>
-          <button class="quick-btn" data-go="settings"><span class="operation-symbol">⚙</span><span class="l">تنظیمات</span></button>
-          <button class="quick-btn" data-go="support"><span class="operation-symbol">?</span><span class="l">پشتیبانی</span></button>
+          <button class="quick-btn" data-go="incoming"><span class="operation-symbol" data-icon="plus"></span><span class="l">ثبت ورود کالا</span></button>
+          <button class="quick-btn" data-go="outgoing"><span class="operation-symbol" data-icon="minus"></span><span class="l">ثبت خروج کالا</span></button>
+          <button class="quick-btn" data-go="photos"><span class="operation-symbol" data-icon="image"></span><span class="l">تصاویر انبار</span></button>
+          <button class="quick-btn" data-go="inbox"><span class="operation-symbol" data-icon="bell"></span><span class="l">اعلان‌ها</span></button>
+          <button class="quick-btn" data-go="recycle"><span class="operation-symbol" data-icon="restore"></span><span class="l">سطل زباله</span></button>
+          <button class="quick-btn" data-go="backup"><span class="operation-symbol" data-icon="download"></span><span class="l">بکاپ و بازیابی</span></button>
+          <button class="quick-btn" data-go="settings"><span class="operation-symbol" data-icon="settings"></span><span class="l">تنظیمات</span></button>
+          <button class="quick-btn" data-go="support"><span class="operation-symbol" data-icon="help"></span><span class="l">پشتیبانی</span></button>
         </div>
         <div class="card glass"><h2 class="section-title">یادآوری ثبت عملیات</h2><p class="muted">قبل از ثبت خروج، نام کالا و موجودی فعلی را بررسی کن. عملیات پس از تأیید سرور در سوابق ثبت می‌شود.</p></div>
       </section>
@@ -1237,7 +1258,7 @@ body.perf .bottom-nav-inner:before,body.perf .bn-item,body.perf .update-heart-bt
         <div class="page-head"><div><h1 class="page-title">مرکز پشتیبانی</h1><div class="page-sub">ارتباط مستقیم برای راهنمایی و پیگیری مشکلات سامانه</div></div></div>
         <div class="support-layout">
           <div class="card glass support-card">
-            <div class="support-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5Z"></path><path d="M8 12h8M8 8.5h5"></path></svg></div>
+            <div class="support-icon" data-icon="message"></div>
             <div class="section-kicker">MITRA WAREHOUSE</div><h2 class="section-title">همیشه در دسترس شما</h2>
             <p class="muted">برای راهنمایی، گزارش خطا یا پیگیری مسائل مربوط به مدیریت انبار با مسئول پشتیبانی تماس بگیرید.</p>
             <div class="support-info"><span>مسئول پشتیبانی</span><strong>مهندس حسین نجفی</strong></div>
@@ -1281,12 +1302,13 @@ body.perf .bottom-nav-inner:before,body.perf .bn-item,body.perf .update-heart-bt
           <h2 style="font-size:var(--fs-lg);margin:0 0 10px">وضعیت اطلاعات انبار</h2>
           <div class="kv" id="settingsDataInfo"><div class="item"><div class="k">وضعیت</div><div class="v">در حال بررسی…</div></div></div>
         </div>
-        <div class="card glass" style="margin-top:14px">
+        <div class="card glass profile-card" style="margin-top:14px"><h2 style="font-size:var(--fs-lg);margin:0 0 8px">پروفایل کاربری</h2><p class="hint" style="margin:0 0 12px">نام مستعار در خوشامدگویی، اعلان‌ها و سوابق عملیات نمایش داده می‌شود؛ ایمیل حساب در رابط کاربری نشان داده نمی‌شود.</p><div class="field"><label for="profileNickname">نام نمایشی / نام مستعار</label><input class="input" id="profileNickname" maxlength="40" autocomplete="nickname" placeholder="نام دلخواه شما"><div class="hint">این نام در بخش‌های مختلف سایت نمایش داده می‌شود.</div></div><button class="btn btn-primary" id="saveProfileNickname" type="button" data-icon="check">ذخیره نام نمایشی</button></div><div class="card glass" style="margin-top:14px">
           <h2 style="font-size:var(--fs-lg);margin:0 0 12px">رنگ‌بندی محیط</h2><p class="hint" style="margin:0 0 12px">رنگ انتخابی فقط برای همین دستگاه و حساب کاربری ذخیره می‌شود.</p><div class="field"><label for="themeSelect">انتخاب تم</label><select class="select" id="themeSelect"><option value="default">بنفش کلاسیک</option><option value="emerald">زمردی</option><option value="ocean">اقیانوسی</option><option value="ruby">یاقوتی</option><option value="amber">کهربایی</option><option value="rose">رزگلد</option><option value="teal">فیروزه‌ای</option><option value="slate">خاکستری آبی</option><option value="plum">آلویی</option><option value="forest">جنگلی</option><option value="light">روشن</option><option value="sapphire">یاقوت کبود</option><option value="lavender">اسطوخودوسی</option><option value="copper">مسی</option><option value="ice">یخی</option><option value="midnight">نیمه‌شب</option><option value="cobalt">آبی کبالت</option><option value="sage">سبز مریم‌گلی</option><option value="sand">شن و طلایی</option><option value="graphite">گرافیتی</option><option value="coral">مرجانی</option></select></div><div class="divider"></div><h2 style="font-size:var(--fs-lg);margin:0 0 14px">نمایش و کارایی</h2>
           <div class="field" style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px">
             <div><div style="font-weight:700">انیمیشن‌ها و افکت‌های حرکتی</div><div class="hint">خاموش‌کردن حرکت‌ها و ترنزیشن‌ها برای تجربه ساده‌تر یا دستگاه‌های ضعیف</div></div>
             <label class="switch"><input type="checkbox" id="perfToggle"><span class="slider"></span></label>
           </div>
+          <div class="divider"></div><div class="field" style="display:flex;align-items:center;justify-content:space-between;gap:14px"><div><div style="font-weight:700">نوار پایین فشرده</div><div class="hint">برای نمایش فضای بیشتر در گوشی، نوار را جمع‌وجور کن.</div></div><label class="switch"><input type="checkbox" id="navCompactToggle"><span class="slider"></span></label></div>
           <div class="divider"></div>
           <h2 style="font-size:var(--fs-lg);margin:0 0 14px">نصب برنامه</h2>
           <div id="installArea"></div>
@@ -1306,6 +1328,7 @@ body.perf .bottom-nav-inner:before,body.perf .bn-item,body.perf .update-heart-bt
           </div>
         </div>
       </section>
+      <section class="view" id="view-more"><div class="page-head"><div><h1 class="page-title">بیشتر</h1><div class="page-sub">دسترسی سریع به ابزارها و بخش‌های مدیریتی میترا</div></div></div><div class="more-grid"><button class="more-action" data-view="reports" data-icon="chart">گزارش‌ها</button><button class="more-action" data-view="inbox" data-icon="bell">اعلان‌ها</button><button class="more-action" data-view="photos" data-icon="image">تصاویر انبار</button><button class="more-action" data-view="backup" data-icon="database">بکاپ و بازیابی</button><button class="more-action" data-view="recycle" data-icon="trash">سطل زباله</button><button class="more-action" data-view="settings" data-icon="settings">تنظیمات و شخصی‌سازی</button><button class="more-action" data-view="support" data-icon="message">پشتیبانی</button><button class="more-action" data-view="health" data-icon="shield">سلامت سیستم</button></div></section><section class="view" id="view-health"><div class="page-head"><div><h1 class="page-title">سلامت سیستم</h1><div class="page-sub">بررسی اتصال و نسخه بدون تغییر اطلاعات انبار</div></div><button class="btn btn-primary" id="healthRunBtn" type="button" data-icon="refresh">بررسی دوباره</button></div><div class="card glass"><div id="healthResults" class="health-results"></div></div></section><section class="view" id="view-notfound"><div class="card glass notfound-card"><div class="notfound-mark" data-icon="search"></div><h1 class="page-title">این صفحه پیدا نشد</h1><p class="muted">آدرسی که باز کرده‌ای معتبر نیست یا این بخش در دسترس نیست.</p><button class="btn btn-primary" type="button" data-view="dashboard" data-icon="home">بازگشت به خانه</button></div></section>
       <footer class="app-footer"><span class="footer-version-label">نسخه <b id="footerVersion">1.70.13</b></span><span class="footer-credit">Designed by hoseinnj</span></footer>
     </main>
     <button type="button" class="floating-support" id="floatingSupportBtn" aria-label="رفتن به پشتیبانی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5Z"></path><path d="M8 12h8M8 8.5h5"></path></svg><span>پشتیبانی</span></button>
@@ -1318,7 +1341,7 @@ body.perf .bottom-nav-inner:before,body.perf .bn-item,body.perf .update-heart-bt
     <button class="bn-item" data-view="inventory" aria-label="کالاها"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span>کالاها</span></button>
     <button class="bn-item bn-item-primary" data-view="operations" aria-label="ثبت عملیات"><span class="bn-plus">＋</span><span>عملیات</span></button>
     <button class="bn-item" data-view="history" aria-label="تاریخچه"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>تاریخچه</span></button>
-    <button class="bn-item" data-view="reports" aria-label="گزارش‌ها"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h17"/><path d="m7 14 4-4 3 3 6-7"/></svg><span>گزارش‌ها</span></button>
+    <button class="bn-item" data-view="more" aria-label="بیشتر" data-icon="menu"><span>بیشتر</span></button>
   </div>
 </nav>
 
@@ -1339,7 +1362,7 @@ body.perf .bottom-nav-inner:before,body.perf .bn-item,body.perf .update-heart-bt
 </div>
 <div id="mandatoryUpdateModal" class="mandatory-update-overlay" role="dialog" aria-modal="true" aria-labelledby="mandatoryUpdateTitle" style="display:none">
   <div class="mandatory-update-card glass">
-    <div class="mandatory-update-icon">↻</div>
+    <div class="mandatory-update-icon" data-icon="refresh"></div>
     <h2 id="mandatoryUpdateTitle">بروزرسانی ضروری برنامه</h2>
     <p id="mandatoryUpdateText">نسخه جدید آماده است. برای ادامه استفاده، برنامه را بروزرسانی کنید.</p>
     <button type="button" class="update-heart-btn" id="updateLikeBtn" aria-pressed="false" aria-label="پسندیدن بروزرسانی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.4 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span>از این آپدیت خوشت اومد؟</span></button>
@@ -1383,7 +1406,7 @@ async function checkRemoteVersion(){
 var DB_NAME = "warehouseDB";
 var DB_VERSION = 1;
 var STORES = ["products","transactions","history","recycleBin","settings"];
-var APP_VERSION = "1.70.16";
+var APP_VERSION = "1.71.00";
 var footerVersionNode = document.getElementById("footerVersion");
 if(footerVersionNode) footerVersionNode.textContent = APP_VERSION;
 var PAGE_SIZE = 20;
@@ -1555,9 +1578,9 @@ async function openDB(){
   }
   currentUser=session.user;
   var profileResult=await sb.from("profiles").select("display_name").eq("id",currentUser.id).maybeSingle();
-  currentProfile=profileResult.data||{display_name:(currentUser.email||"کاربر").split("@")[0]};
+  currentProfile=profileResult.data||{display_name:"کاربر"};currentProfile.display_name=String(currentProfile.display_name||"کاربر").trim()||"کاربر";
   var userLabel=document.getElementById("currentUserLabel");
-  if(userLabel) userLabel.textContent=currentProfile.display_name;
+  if(userLabel) userLabel.textContent=mitraDisplayName();
   document.getElementById("logoutBtn").onclick=async function(){
     if(confirm("از حساب کاربری خارج می‌شوی. ادامه می‌دهی؟")) await sb.auth.signOut();
   };
@@ -1638,7 +1661,7 @@ async function findProduct(name,brand,size){
 }
 function statusOf(p){ if(!p||p.quantity<=0) return "err"; if(p.minimumStock&&p.quantity<=p.minimumStock) return "warn"; return "ok"; }
 function statusLabel(s){ return s==="ok"?"موجود":(s==="warn"?"کم‌موجود":"ناموجود"); }
-function statusBadge(s){ var ic=s==="ok"?"🟢":(s==="warn"?"🟡":"🔴"); return '<span class="badge '+s+'">'+ic+' '+statusLabel(s)+'</span>'; }
+function statusBadge(s){ var icon=s==="ok"?"check":(s==="warn"?"alert":"x"); return '<span class="badge '+s+'">'+mitraSvgIcon(icon,"status-icon")+statusLabel(s)+'</span>'; }
 
 /* Toast */
 var toastStack=document.getElementById("toastStack");
@@ -1673,8 +1696,8 @@ function confirmModal(title,body,confirmText,onConfirm,opts){
 /* Navigation */
 var currentView="dashboard";
 function showView(name){
-  if(name==="more") name="operations";
-  var mobileTab=(name==="incoming"||name==="outgoing"||name==="photos"||name==="inbox"||name==="backup"||name==="settings"||name==="support"||name==="recycle")?"operations":name;
+  if(!document.getElementById("view-"+name)) name="notfound";
+  var mobileTab=(name==="incoming"||name==="outgoing"||name==="operations")?"operations":(["reports","photos","inbox","backup","settings","support","recycle","health","more","notfound"].indexOf(name)>=0?"more":name);
   function applyView(){
     currentView=name;
     if(name==="incoming") refreshIncomingChoices().catch(function(err){console.error("Inventory choices:",err);toast("دریافت فهرست برند و سایز ناموفق بود.","err");});
@@ -1707,6 +1730,7 @@ function renderView(name){
   else if(name==="backup") renderDbInfo();
   else if(name==="settings") renderSettings();
   else if(name==="photos") renderPhotos();
+  else if(name==="health") renderHealthCheck();
 }
 document.querySelectorAll("[data-view]").forEach(function(btn){ btn.addEventListener("click",function(){ showView(btn.dataset.view); }); });
 document.querySelectorAll(".quick-btn").forEach(function(btn){ btn.addEventListener("click",function(){ showView(btn.dataset.go); }); });
@@ -1761,7 +1785,7 @@ perfToggle.addEventListener("change",function(){ applyPerf(perfToggle.checked); 
 perfBtn.addEventListener("click",function(){ perfToggle.checked=!perfToggle.checked; perfToggle.dispatchEvent(new Event("change")); });
 
 /* Gentle 3D tilt for important dashboard cards */
-function initCardTilt(){ return; /* visual tilt intentionally disabled */
+function initCardTilt(){
   if(!window.matchMedia||!window.matchMedia("(hover: hover) and (pointer: fine)").matches)return;
   var targets=document.querySelectorAll("#statsGrid .stat-card,.quick-actions .quick-btn,.view.active .card.glass");
   targets.forEach(function(card){
@@ -1779,7 +1803,7 @@ function initCardTilt(){ return; /* visual tilt intentionally disabled */
 /* DASHBOARD */
 var dashboardRange=7;
 async function renderDashboard(){
-  initCardTilt();
+  initCardTilt();showDashboardSkeleton();
   var products=await dbGetAll("products"); var txns=await dbGetAll("transactions");
   mitraUpdateWidgets(products,txns); setTimeout(initCardTilt,80);
   var totalQty=products.reduce(function(a,p){return a+(p.quantity||0);},0);
@@ -1796,7 +1820,7 @@ async function renderDashboard(){
     {lbl:"کم‌موجودی",val:toFa(lowCount),ic:"warn",accent:lowCount>0},
     {lbl:"ناموجود",val:toFa(outCount),ic:"err",accent:outCount>0}
   ];
-  document.getElementById("statsGrid").innerHTML=stats.map(function(s){return '<div class="stat-card glass'+(s.accent?" accent":"")+'"><div class="ic-bg '+s.ic+'"></div><div class="lbl">'+s.lbl+'</div><div class="val">'+s.val+'</div></div>';}).join("");
+  document.getElementById("statsGrid").innerHTML=stats.map(function(s){return '<div class="stat-card glass'+(s.accent?" accent":"")+'"><div class="ic-bg '+s.ic+'"></div><div class="lbl">'+s.lbl+'</div><div class="val">'+s.val+'</div></div>';}).join("");mitraAnimateCounters();
   drawIOChart(txns,dashboardRange); drawBrandChart(products); drawStatusChart(products); initCardTilt();
   var low=products.filter(function(p){return statusOf(p)!=="ok";}).sort(function(a,b){return (a.quantity||0)-(b.quantity||0);});
   var lcCard=document.getElementById("lowStockCard");
@@ -1875,7 +1899,7 @@ function drawStatusChart(products){
 }
 
 /* INVENTORY */
-var invPage=1, invFiltered=[], invFilters={name:"",brand:"",size:"",status:""};
+var invPage=1, invFiltered=[], invSort="recent", invFilters={name:"",brand:"",size:"",status:""};
 on("addProductBtn","click",function(){ openProductModal(null); });
 on("fName","input",function(){
   invFilters.name=document.getElementById("fName").value.trim().toLowerCase();invPage=1;renderInventory();
@@ -1887,12 +1911,13 @@ on("fName","input",function(){
     invFilters.status=document.getElementById("fStatus").value;invPage=1;renderInventory();
   });
 });
+on("fSort","change",function(){invSort=this.value||"recent";invPage=1;renderInventory();});
 function setInventoryFilterOptions(select,values,placeholder,selected){
   var html='<option value="">'+placeholder+'</option>'+values.map(function(v){return '<option value="'+escapeHtml(v)+'">'+escapeHtml(v)+'</option>';}).join("");
   select.innerHTML=html;select.value=selected&&values.indexOf(selected)>=0?selected:"";
 }
 async function renderInventory(){
-  var products=await dbGetAll("products"); products.sort(function(a,b){return (b.updatedAt||0)-(a.updatedAt||0);});
+  var products=await dbGetAll("products"); products.sort(function(a,b){if(invSort==="name")return (a.name||"").localeCompare(b.name||"","fa");if(invSort==="brand")return (a.brand||"").localeCompare(b.brand||"","fa");if(invSort==="quantity-desc")return Number(b.quantity||0)-Number(a.quantity||0);if(invSort==="quantity-asc")return Number(a.quantity||0)-Number(b.quantity||0);return (b.updatedAt||0)-(a.updatedAt||0);});
   var brands=uniqueStockValues(products,"brand"),sizes=uniqueStockValues(products,"size");
   var brandSelect=document.getElementById("fBrand"),sizeSelect=document.getElementById("fSize");
   var selectedBrand=brandSelect.value||invFilters.brand,selectedSize=sizeSelect.value||invFilters.size;
@@ -1913,10 +1938,10 @@ async function renderInventory(){
   var totalPages=Math.ceil(invFiltered.length/PAGE_SIZE); if(invPage>totalPages) invPage=totalPages;
   var start=(invPage-1)*PAGE_SIZE,items=invFiltered.slice(start,start+PAGE_SIZE);
   tbody.innerHTML=items.map(function(p){
-    return '<tr><td>'+escapeHtml(p.name)+'</td><td>'+escapeHtml(p.brand)+'</td><td>'+escapeHtml(p.size)+'</td><td style="font-weight:700">'+toFa(p.quantity||0)+'</td><td>'+toFa(p.minimumStock||0)+'</td><td>'+statusBadge(statusOf(p))+'</td><td class="muted" style="font-size:var(--fs-xs)">'+formatJalali(p.updatedAt||p.createdAt)+'</td><td><div class="row-actions"><button class="icon-btn" title="ویرایش" onclick="app.editProduct(\''+p.id+'\')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="icon-btn" title="حذف" onclick="app.deleteProduct(\''+p.id+'\')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button></div></td></tr>';
+    return '<tr><td>'+escapeHtml(p.name)+'</td><td>'+escapeHtml(p.brand)+'</td><td>'+escapeHtml(p.size)+'</td><td style="font-weight:700">'+toFa(p.quantity||0)+'</td><td>'+toFa(p.minimumStock||0)+'</td><td>'+statusBadge(statusOf(p))+'</td><td class="muted" style="font-size:var(--fs-xs)">'+formatJalali(p.updatedAt||p.createdAt)+'</td><td><div class="row-actions"><button class="icon-btn" title="جزئیات" data-product-details="'+escapeHtml(p.id)+'" data-icon="info"></button><button class="icon-btn" title="ویرایش" onclick="app.editProduct(\''+p.id+'\')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="icon-btn" title="حذف" onclick="app.deleteProduct(\''+p.id+'\')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button></div></td></tr>';
   }).join("");
   cards.innerHTML=items.map(function(p){
-    return '<div class="product-card glass"><div class="pc-head"><div><div class="pc-title">'+escapeHtml(p.name)+'</div><div class="pc-meta">'+escapeHtml(p.brand)+' • سایز '+escapeHtml(p.size)+'</div></div>'+statusBadge(statusOf(p))+'</div><div class="pc-grid"><div class="pc-cell"><div class="k">موجودی</div><div class="v">'+toFa(p.quantity||0)+'</div></div><div class="pc-cell"><div class="k">حداقل</div><div class="v">'+toFa(p.minimumStock||0)+'</div></div><div class="pc-cell"><div class="k">بروزرسانی</div><div class="v" style="font-size:var(--fs-xs)">'+formatJalali(p.updatedAt||p.createdAt)+'</div></div></div><div class="pc-actions"><button class="btn btn-ghost btn-sm" onclick="app.editProduct(\''+p.id+'\')">ویرایش</button><button class="btn btn-danger btn-sm" onclick="app.deleteProduct(\''+p.id+'\')">حذف</button></div></div>';
+    return '<div class="product-card glass"><div class="pc-head"><div><div class="pc-title">'+escapeHtml(p.name)+'</div><div class="pc-meta">'+escapeHtml(p.brand)+' • سایز '+escapeHtml(p.size)+'</div></div>'+statusBadge(statusOf(p))+'</div><div class="pc-grid"><div class="pc-cell"><div class="k">موجودی</div><div class="v">'+toFa(p.quantity||0)+'</div></div><div class="pc-cell"><div class="k">حداقل</div><div class="v">'+toFa(p.minimumStock||0)+'</div></div><div class="pc-cell"><div class="k">بروزرسانی</div><div class="v" style="font-size:var(--fs-xs)">'+formatJalali(p.updatedAt||p.createdAt)+'</div></div></div><div class="pc-actions"><button class="btn btn-ghost btn-sm" data-product-details="'+escapeHtml(p.id)+'" data-icon="info">جزئیات</button><button class="btn btn-ghost btn-sm" onclick="app.editProduct(\''+p.id+'\')">ویرایش</button><button class="btn btn-danger btn-sm" onclick="app.deleteProduct(\''+p.id+'\')">حذف</button></div></div>';
   }).join("");
   renderPager("invPager",invPage,totalPages,function(p){invPage=p;renderInventory();});
 }
@@ -1972,7 +1997,7 @@ async function refreshIncomingChoices(){
  if(!brand.dataset.choiceBound){
   brand.addEventListener("change",function(){updateIncomingAvailability(form);});
   form.elements.name.addEventListener("input",function(){updateIncomingAvailability(form);});
-  size.addEventListener("change",function(){toggleCustomSize(form,"incomingCustomSize");updateIncomingAvailability(form);});
+  size.addEventListener("change",function(){toggleCustomSize(form,"incomingCustomSize");updateIncomingAvailability(form);renderIncomingSizeChips();});
   ["customWidth","customLength"].forEach(function(k){form.elements[k].addEventListener("input",function(){updateIncomingAvailability(form);});});
   form.addEventListener("reset",function(){setTimeout(function(){toggleCustomSize(form,"incomingCustomSize");updateIncomingAvailability(form);},0);});
   brand.dataset.choiceBound="1";
@@ -1984,7 +2009,7 @@ async function updateIncomingAvailability(form){var el=document.getElementById("
 async function openProductModal(product){
  var p=product||{name:"",brand:"",size:"",quantity:"",minimumStock:"",notes:""};
  var brandHtml=brandSelectHtml("brand",p.brand),sizeHtml=sizeSelectHtml("size",p.size),parts=customSizeParts(p.size);
- showModal('<div class="modal-head"><h2 class="modal-title">'+(product?"ویرایش کالا":"کالای جدید")+'</h2><button class="icon-btn" onclick="app.closeModal()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><form id="productForm"><div class="grid3"><div class="field"><label>نام کالا <span class="req">*</span></label><input class="input" name="name" value="'+escapeHtml(p.name)+'" required autofocus></div>'+brandHtml+' '+sizeHtml+'</div><div class="grid2" id="productCustomSize" hidden><div class="field"><label>عرض تشک (سانتی‌متر) <span class="req">*</span></label><input class="input" name="customWidth" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" value="'+(parts?escapeHtml(parts.width):"")+'"></div><div class="field"><label>طول تشک (سانتی‌متر) <span class="req">*</span></label><input class="input" name="customLength" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" value="'+(parts?escapeHtml(parts.length):"")+'"></div></div><div class="grid3"><div class="field"><label>موجودی <span class="req">*</span></label><input class="input" name="quantity" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" min="0" value="'+(p.quantity!=null?p.quantity:"")+'" required></div><div class="field"><label>حداقل موجودی</label><input class="input" name="minimumStock" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" min="0" value="'+(p.minimumStock||"")+'"></div></div><div class="field"><label>یادداشت</label><textarea class="textarea" name="notes">'+escapeHtml(p.notes||"")+'</textarea></div><div class="modal-foot"><button type="submit" class="btn btn-primary">ذخیره</button><button type="button" class="btn btn-ghost" onclick="app.closeModal()">لغو</button></div></form>');
+ showModal('<div class="modal-head"><h2 class="modal-title">'+(product?"ویرایش کالا":"کالای جدید")+'</h2><button class="icon-btn" onclick="app.closeModal()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><form id="productForm"><div class="grid3" data-step-panel="2" hidden><div class="field"><label>نام کالا <span class="req">*</span></label><input class="input" name="name" value="'+escapeHtml(p.name)+'" required autofocus></div>'+brandHtml+' '+sizeHtml+'</div><div class="grid2" id="productCustomSize" hidden><div class="field"><label>عرض تشک (سانتی‌متر) <span class="req">*</span></label><input class="input" name="customWidth" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" value="'+(parts?escapeHtml(parts.width):"")+'"></div><div class="field"><label>طول تشک (سانتی‌متر) <span class="req">*</span></label><input class="input" name="customLength" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" value="'+(parts?escapeHtml(parts.length):"")+'"></div></div><div class="grid3"><div class="field"><label>موجودی <span class="req">*</span></label><input class="input" name="quantity" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" min="0" value="'+(p.quantity!=null?p.quantity:"")+'" required></div><div class="field"><label>حداقل موجودی</label><input class="input" name="minimumStock" type="text" inputmode="numeric" pattern="[0-9۰-۹٠-٩]*" min="0" value="'+(p.minimumStock||"")+'"></div></div><div class="field"><label>یادداشت</label><textarea class="textarea" name="notes">'+escapeHtml(p.notes||"")+'</textarea></div><div class="modal-foot"><button type="submit" class="btn btn-primary">ذخیره</button><button type="button" class="btn btn-ghost" onclick="app.closeModal()">لغو</button></div></form>');
  var form=document.getElementById("productForm");
  form.elements.size.addEventListener("change",function(){toggleCustomSize(form,"productCustomSize");});
  toggleCustomSize(form,"productCustomSize");
@@ -2005,6 +2030,7 @@ async function saveProduct(existing,data){
   else { var prod={id:uid(),name:data.name,brand:data.brand,size:data.size,quantity:data.quantity,minimumStock:data.minimumStock,notes:data.notes,createdAt:ts,updatedAt:ts}; await dbPut("products",prod); await logHistory("product_created",{productName:prod.name,brand:prod.brand,size:prod.size,quantity:prod.quantity}); toast("کالا ثبت شد.","ok"); }
   closeModal(); renderInventory(); if(currentView==="dashboard") renderDashboard();
 }
+async function viewProductDetails(id){var p=await dbGet("products",id);if(!p)return;var all=await dbGetAll("products"),sizes=all.filter(function(x){return x.name===p.name&&x.brand===p.brand;}),tx=await dbGetAll("transactions"),recent=tx.filter(function(t){return t.productId===p.id;}).sort(function(a,b){return b.timestamp-a.timestamp;}).slice(0,5),rows=sizes.map(function(x){return "<tr><td>"+escapeHtml(x.size)+"</td><td>"+toFa(x.quantity||0)+"</td><td>"+statusBadge(statusOf(x))+"</td></tr>";}).join(""),hist=recent.map(function(t){return "<div class='detail-activity-row'><span>"+(t.type==="incoming"?"ورود":"خروج")+"</span><strong>"+toFa(t.quantity)+"</strong><small>"+formatJalali(t.timestamp,true)+"</small></div>";}).join("")||"<div class='hint'>سابقه‌ای ثبت نشده است.</div>";showModal("<div class='modal-head'><h2 class='modal-title'>جزئیات کالا</h2><button class='icon-btn' data-detail-close data-icon='x'></button></div><div class='kv'><div class='item'><div class='k'>نام کالا</div><div class='v'>"+escapeHtml(p.name)+"</div></div><div class='item'><div class='k'>برند</div><div class='v'>"+escapeHtml(p.brand)+"</div></div><div class='item'><div class='k'>سایز</div><div class='v'>"+escapeHtml(p.size)+"</div></div><div class='item'><div class='k'>موجودی</div><div class='v'>"+toFa(p.quantity||0)+"</div></div><div class='item'><div class='k'>حداقل موجودی</div><div class='v'>"+toFa(p.minimumStock||0)+"</div></div><div class='item'><div class='k'>آخرین بروزرسانی</div><div class='v'>"+formatJalali(p.updatedAt||p.createdAt,true)+"</div></div></div><h3 class='section-title'>سایزهای همین مدل</h3><div class='table-wrap'><table class='tbl'><thead><tr><th>سایز</th><th>موجودی</th><th>وضعیت</th></tr></thead><tbody>"+rows+"</tbody></table></div><h3 class='section-title'>آخرین عملیات</h3>"+hist+"<div class='modal-foot'><button class='btn btn-primary' data-detail-edit='"+escapeHtml(p.id)+"'>ویرایش کالا</button><button class='btn btn-ghost' data-detail-close>بستن</button></div>");}
 async function editProduct(id){ var p=await dbGet("products",id); if(p) openProductModal(p); }
 async function deleteProduct(id){
   var p=await dbGet("products",id); if(!p) return;
@@ -2199,7 +2225,7 @@ async function renderReports(){
   reportFiltered.sort(function(a,b){return b.timestamp-a.timestamp;});
   var inQ=0,outQ=0,inC=0,outC=0;
   reportFiltered.forEach(function(t){ if(t.type==="incoming"){inQ+=t.quantity;inC++;} else if(t.type==="outgoing"){outQ+=t.quantity;outC++;} });
-  document.getElementById("reportStats").innerHTML=[{lbl:"مجموع ورود",val:toFa(inQ),cls:"ok"},{lbl:"مجموع خروج",val:toFa(outQ),cls:"warn"},{lbl:"تعداد ورودی",val:toFa(inC),cls:"ok"},{lbl:"تعداد خروجی",val:toFa(outC),cls:"warn"}].map(function(s){return '<div class="stat-card glass"><div class="ic-bg '+s.cls+'"></div><div class="lbl">'+s.lbl+'</div><div class="val">'+s.val+'</div></div>';}).join("");
+  document.getElementById("reportStats").innerHTML=[{lbl:"مجموع ورود",val:toFa(inQ),cls:"ok"},{lbl:"مجموع خروج",val:toFa(outQ),cls:"warn"},{lbl:"تعداد ورودی",val:toFa(inC),cls:"ok"},{lbl:"تعداد خروجی",val:toFa(outC),cls:"warn"}].map(function(s){return '<div class="stat-card glass"><div class="ic-bg '+s.cls+'"></div><div class="lbl">'+s.lbl+'</div><div class="val">'+s.val+'</div></div>';}).join("");renderMonthlySummary(txns);
   var empty=document.getElementById("reportEmpty"),tbody=document.getElementById("reportTbody"),cards=document.getElementById("reportCards");
   if(reportFiltered.length===0){ tbody.innerHTML=""; cards.innerHTML=""; empty.style.display="block"; document.getElementById("reportPager").innerHTML=""; return; }
   empty.style.display="none";
@@ -2234,6 +2260,7 @@ on("csvBtn","click",async function(){
   downloadBlob(blob,"warehouse-report-"+j[0]+"-"+pad2(j[1])+"-"+pad2(j[2])+".csv");
   toast("گزارش CSV دانلود شد.","ok");
 });
+on("excelBtn","click",function(){exportReportExcel();});
 on("printReportBtn","click",function(){ window.print(); });
 function downloadBlob(blob,fname){ var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=fname; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);if(a.parentNode)a.parentNode.removeChild(a);},100); }
 
@@ -2329,7 +2356,7 @@ on("restoreFile","change",async function(e){
     var text=await file.text(); var data=JSON.parse(text);
     if(!data||!data.meta||data.meta.app!=="warehouse-pwa"||!data.products||!data.transactions) throw new Error("invalid");
     var meta=data.meta; var counts={products:(data.products||[]).length,transactions:(data.transactions||[]).length,history:(data.history||[]).length,recycleBin:(data.recycleBin||[]).length};
-    var body='<div class="kv"><div class="item"><div class="k">برنامه</div><div class="v">'+escapeHtml(meta.app)+'</div></div><div class="item"><div class="k">نسخه</div><div class="v">'+toFa(meta.version||"—")+'</div></div><div class="item"><div class="k">تاریخ بکاپ</div><div class="v">'+escapeHtml(meta.createdJalali||"—")+'</div></div><div class="item"><div class="k">کالاها</div><div class="v">'+toFa(counts.products)+'</div></div><div class="item"><div class="k">تراکنش‌ها</div><div class="v">'+toFa(counts.transactions)+'</div></div><div class="item"><div class="k">تاریخچه</div><div class="v">'+toFa(counts.history)+'</div></div><div class="item"><div class="k">سطل زباله</div><div class="v">'+toFa(counts.recycleBin)+'</div></div></div><p style="margin-top:14px;color:var(--warn);font-size:var(--fs-sm)">⚠ هشدار: بازیابی تمام داده‌های فعلی را جایگزین می‌کند. پیش از بازیابی، یک بکاپ اضطراری از داده‌های فعلی تهیه می‌شود.</p>';
+    var body='<div class="kv"><div class="item"><div class="k">برنامه</div><div class="v">'+escapeHtml(meta.app)+'</div></div><div class="item"><div class="k">نسخه</div><div class="v">'+toFa(meta.version||"—")+'</div></div><div class="item"><div class="k">تاریخ بکاپ</div><div class="v">'+escapeHtml(meta.createdJalali||"—")+'</div></div><div class="item"><div class="k">کالاها</div><div class="v">'+toFa(counts.products)+'</div></div><div class="item"><div class="k">تراکنش‌ها</div><div class="v">'+toFa(counts.transactions)+'</div></div><div class="item"><div class="k">تاریخچه</div><div class="v">'+toFa(counts.history)+'</div></div><div class="item"><div class="k">سطل زباله</div><div class="v">'+toFa(counts.recycleBin)+'</div></div></div><p style="margin-top:14px;color:var(--warn);font-size:var(--fs-sm)">هشدار: بازیابی تمام داده‌های فعلی را جایگزین می‌کند. پیش از بازیابی، یک بکاپ اضطراری از داده‌های فعلی تهیه می‌شود.</p>';
     confirmModal("بازیابی بکاپ",body,"بازیابی",async function(){
       var emergency={meta:{app:"warehouse-pwa",version:APP_VERSION,dbVersion:DB_VERSION,created:now(),createdJalali:formatJalali(now(),true),emergency:true},products:await dbGetAll("products"),transactions:await dbGetAll("transactions"),history:await dbGetAll("history"),recycleBin:await dbGetAll("recycleBin"),settings:await dbGetAll("settings")};
       var eblob=new Blob([JSON.stringify(emergency,null,2)],{type:"application/json"});
@@ -2352,12 +2379,14 @@ async function renderDbInfo(){
 }
 
 /* SETTINGS */
-async function renderSettings(){
+async on("saveProfileNickname","click",async function(){var input=document.getElementById("profileNickname"),name=String(input&&input.value||"").trim();if(!name){toast("نام نمایشی را وارد کنید.","warn");return;}if(name.length>40){toast("نام نمایشی حداکثر ۴۰ نویسه باشد.","warn");return;}var b=this;b.disabled=true;try{var r=await sb.from("profiles").update({display_name:name,updated_at:new Date().toISOString()}).eq("id",currentUser.id).select("id,display_name").maybeSingle();if(r.error)throw r.error;if(!r.data)throw new Error("پروفایل برای بروزرسانی پیدا نشد.");currentProfile=Object.assign({},currentProfile,r.data);var label=document.getElementById("currentUserLabel");if(label)label.textContent=mitraDisplayName();var greet=document.getElementById("mitraGreeting");if(greet)greet.textContent=greet.textContent.replace(/،.*$/,"، "+mitraDisplayName());toast("نام نمایشی ذخیره شد.","ok");}catch(e){console.error("Nickname:",e);toast("ذخیره نام نمایشی ناموفق بود: "+(e.message||"خطا"),"err");}finally{b.disabled=false;}});
+on("navCompactToggle","change",async function(){applyNavDensity(this.checked);try{await setSetting("nav_compact",this.checked);}catch(e){toast("ذخیره تنظیم نوار پایین ناموفق بود.","err");}});
+function renderSettings(){
   document.getElementById("appVersion").textContent=toFa(APP_VERSION);
   document.getElementById("dbVersionInfo").textContent=toFa(DB_VERSION);
   document.getElementById("displayMode").textContent=(window.matchMedia("(display-mode: standalone)").matches)?"نصب‌شده (Standalone)":"مرورگر";
   document.getElementById("swStatus").textContent=("serviceWorker" in navigator)?"فعال":"پشتیبانی نمی‌شود";
-  var perf=await getSetting("perf",false),toggle=document.getElementById("perfToggle");if(toggle)toggle.checked=!!perf;
+  var perf=await getSetting("perf",false),toggle=document.getElementById("perfToggle");if(toggle)toggle.checked=!!perf;var compact=await getSetting("nav_compact",false),nt=document.getElementById("navCompactToggle");if(nt)nt.checked=!!compact;applyNavDensity(!!compact);var nick=document.getElementById("profileNickname");if(nick)nick.value=mitraDisplayName()==="کاربر"?"":mitraDisplayName();var compact=await getSetting("nav_compact",false),navToggle=document.getElementById("navCompactToggle");if(navToggle)navToggle.checked=!!compact;applyNavDensity(!!compact);var nickname=document.getElementById("profileNickname");if(nickname)nickname.value=mitraDisplayName()==="کاربر"?"":mitraDisplayName();
   var products=await dbGetAll("products"),tx=await dbGetAll("transactions"),archived=await dbGetAll("recycleBin");
   var zero=products.filter(function(p){return Number(p.quantity||0)<=0;}).length;
   var total=products.reduce(function(n,p){return n+Number(p.quantity||0);},0);
@@ -2509,18 +2538,6 @@ on("globalSearch","input",function(){
   searchTimer=setTimeout(function(){ globalSearchQuery=q; if(q){ if(currentView!=="inventory") showView("inventory"); else renderInventory(); } else { renderInventory(); } },220);
 });
 
-on("mandatoryUpdateConfirm","click",async function(){
-  if(!mandatoryVersionToApply) return;
-  var button=this;button.disabled=true;button.textContent="در حال بروزرسانی…";
-  try{
-    localStorage.setItem("mitra_warehouse_ack_version",mandatoryVersionToApply);
-    if("serviceWorker" in navigator){
-      var reg=await navigator.serviceWorker.getRegistration();
-      if(reg){await reg.update();if(reg.waiting)reg.waiting.postMessage("SKIP_WAITING");}
-    }
-    location.reload();
-  }catch(err){button.disabled=false;button.textContent="تأیید و بروزرسانی";console.error(err);}
-});
 on("manualRefreshBtn","click",async function(){
   this.disabled=true;
   try{if("serviceWorker" in navigator){var reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update();}}
@@ -2642,7 +2659,7 @@ function showSwUpdateToast(reg){
 })();
 
 /* PUBLIC API */
-window.app={editProduct:editProduct,deleteProduct:deleteProduct,restoreProduct:restoreProduct,purgeProduct:purgeProduct,markInboxRead:markInboxRead,hideRecent:hideRecent,deleteSingleReport:deleteSingleReport,closeModal:closeModal};
+window.app={editProduct:editProduct,viewProductDetails:viewProductDetails,deleteProduct:deleteProduct,restoreProduct:restoreProduct,purgeProduct:purgeProduct,markInboxRead:markInboxRead,hideRecent:hideRecent,deleteSingleReport:deleteSingleReport,closeModal:closeModal};
 
 
 
@@ -2650,13 +2667,13 @@ window.app={editProduct:editProduct,deleteProduct:deleteProduct,restoreProduct:r
 /* MITRA EXPERIENCE: Tehran clock, Iranian calendar, interactions and privacy */
 var mitraSoundEnabled=false,mitraAudioContext=null,mitraIdleTimer=null,mitraLastActivity=Date.now(),mitraPrivacyEnabled=true,mitraLastUiToneAt=0;
 var MITRA_IRAN_EVENTS=[
- {m:1,d:1,n:"نوروز؛ آغاز سال نو خورشیدی",i:"🌱"},{m:1,d:2,n:"تعطیلات نوروز",i:"🌿"},{m:1,d:3,n:"تعطیلات نوروز",i:"🌸"},{m:1,d:4,n:"تعطیلات نوروز",i:"🌷"},
- {m:1,d:12,n:"روز جمهوری اسلامی ایران",i:"🇮🇷"},{m:1,d:13,n:"سیزده‌بدر؛ روز طبیعت",i:"🌳"},
- {m:2,d:25,n:"بزرگداشت حکیم عمر خیام",i:"📜"},
- {m:4,d:13,n:"جشن تیرگان",i:"💧"},{m:7,d:16,n:"جشن مهرگان",i:"🍂"},
- {m:8,d:10,n:"جشن آبانگان",i:"💦"},{m:9,d:9,n:"جشن آذرگان",i:"🔥"},{m:9,d:30,n:"شب یلدا؛ بلندترین شب سال",i:"🍉"},
- {m:10,d:10,n:"جشن سده",i:"🔥"},{m:11,d:29,n:"سپندارمذگان؛ روز عشق ایرانی",i:"🌹"},
- {m:12,d:29,n:"روز ملی شدن صنعت نفت ایران",i:"🇮🇷"}
+ {m:1,d:1,n:"نوروز؛ آغاز سال نو خورشیدی",i:"sprout"},{m:1,d:2,n:"تعطیلات نوروز",i:"leaf"},{m:1,d:3,n:"تعطیلات نوروز",i:"flower"},{m:1,d:4,n:"تعطیلات نوروز",i:"flower"},
+ {m:1,d:12,n:"روز جمهوری اسلامی ایران",i:"flag"},{m:1,d:13,n:"سیزده‌بدر؛ روز طبیعت",i:"tree"},
+ {m:2,d:25,n:"بزرگداشت حکیم عمر خیام",i:"scroll"},
+ {m:4,d:13,n:"جشن تیرگان",i:"droplet"},{m:7,d:16,n:"جشن مهرگان",i:"leaf"},
+ {m:8,d:10,n:"جشن آبانگان",i:"droplet"},{m:9,d:9,n:"جشن آذرگان",i:"flame"},{m:9,d:30,n:"شب یلدا؛ بلندترین شب سال",i:"watermelon"},
+ {m:10,d:10,n:"جشن سده",i:"flame"},{m:11,d:29,n:"سپندارمذگان؛ روز عشق ایرانی",i:"rose"},
+ {m:12,d:29,n:"روز ملی شدن صنعت نفت ایران",i:"flag"}
 ];
 function mitraTehranParts(date){
  var parts=new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{timeZone:"Asia/Tehran",year:"numeric",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(date),o={};
@@ -2681,7 +2698,7 @@ function mitraUpdateClock(){
  if(hourKey!==mitraClockLastHour){
   mitraClockLastHour=hourKey;
   var p=mitraTehranParts(now),greeting=document.getElementById("mitraGreeting"),hour=p.hour;
-  if(greeting){var name=(currentProfile&&currentProfile.display_name)||"همکار عزیز",hello=hour>=5&&hour<12?"صبح بخیر":hour>=12&&hour<17?"ظهر بخیر":hour>=17&&hour<21?"عصر بخیر":"شب بخیر";greeting.textContent=hello+"، "+name;}
+  if(greeting){var name=mitraDisplayName(),hello=hour>=5&&hour<12?"صبح بخیر":hour>=12&&hour<17?"ظهر بخیر":hour>=17&&hour<21?"عصر بخیر":"شب بخیر";greeting.textContent=hello+"، "+name;}
  }
 }
 function mitraUpdateIranSeason(now,p){
@@ -2691,7 +2708,7 @@ function mitraUpdateIranSeason(now,p){
  if(label)label.textContent=season==="nowruz"?"حال‌وهوای نوروزی · به وقت ایران":season==="yalda"?"حال‌وهوای یلدایی · به وقت ایران":season==="mehrgan"?"جشن مهرگان · به وقت ایران":season==="sadeh"?"جشن سده · به وقت ایران":"زمان رسمی ایران · Asia/Tehran";
  var ev=mitraFindNextIranEvent(now,p);
  var name=document.getElementById("mitraEventName"),detail=document.getElementById("mitraEventDetail"),icon=document.getElementById("mitraEventIcon"),count=document.getElementById("mitraEventCountdown");
- if(name&&ev){name.textContent=ev.today?"امروز: "+ev.event.n:ev.event.n;detail.textContent=ev.today?"امروز "+mitraPersianDate(now):"مناسبت پیش‌رو در تقویم شمسی";if(icon)icon.textContent=ev.event.i;if(count)count.textContent=ev.today?"امروز روز جشن است ✨":" "+toFa(ev.days)+" روز تا مناسبت بعدی";}
+ if(name&&ev){name.textContent=ev.today?"امروز: "+ev.event.n:ev.event.n;detail.textContent=ev.today?"امروز "+mitraPersianDate(now):"مناسبت پیش‌رو در تقویم شمسی";if(icon)icon.innerHTML=mitraSvgIcon(ev.event.i||"calendar","mitra-event-svg");if(count)count.textContent=ev.today?"امروز روز جشن است":" "+toFa(ev.days)+" روز تا مناسبت بعدی";}
 }
 function mitraFindNextIranEvent(now,parts){
  var gp=tehranGregorianParts(now),base=Date.UTC(gp.year,gp.month-1,gp.day,12);
@@ -2717,7 +2734,7 @@ function mitraUpdateWidgets(products,txns){
   if(value)value.textContent=toFa(x.v)+"٪";
  });
 }
-function mitraAnimateCounters(){ return; /* counter animation intentionally disabled */
+function mitraAnimateCounters(){var root=document.getElementById("statsGrid");if(!root||document.body.classList.contains("perf")||(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches))return;root.querySelectorAll(".val").forEach(function(el){if(el.dataset.counterDone==="1")return;var target=Number(toEn(el.textContent).replace(/[^0-9.-]/g,""));if(!Number.isFinite(target))return;el.dataset.counterDone="1";var start=performance.now();function frame(ts){var k=Math.min(1,(ts-start)/420),v=Math.round(target*(1-Math.pow(1-k,3)));el.textContent=toFa(v);if(k<1)requestAnimationFrame(frame);}requestAnimationFrame(frame);});}
  var root=document.getElementById("statsGrid");if(!root||root.dataset.counterObserver)return;root.dataset.counterObserver="1";
  var observer=new MutationObserver(function(){root.querySelectorAll(".val").forEach(function(el){if(el.dataset.mitraAnimated===el.textContent)return;var raw=normalizeDigits(el.textContent).replace(/[^\d.-]/g,""),target=Number(raw);if(!Number.isFinite(target))return;el.dataset.mitraAnimated=el.textContent;var start=performance.now(),duration=650;el.classList.add("mitra-counting");function frame(t){var k=Math.min(1,(t-start)/duration);el.textContent=toFa(Math.round(target*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(frame);else el.classList.remove("mitra-counting");}requestAnimationFrame(frame);});});
  observer.observe(root,{childList:true,subtree:true,characterData:true});
@@ -2768,7 +2785,7 @@ function isChristmasWindow(date){
 }
 function createChristmasDecor(){
   var root=document.createElement("div");root.id="christmasDecor";root.setAttribute("aria-hidden","true");
-  var symbols=["❄","✦","❅"];
+  var symbols=[];
   for(var i=0;i<20;i++){
     var flake=document.createElement("span");flake.className="christmas-snowflake";flake.textContent=symbols[i%symbols.length];
     flake.style.setProperty("--snow-left",(Math.random()*100).toFixed(2)+"vw");
@@ -2803,6 +2820,12 @@ async function showFirstVisitUpdateNotice(){
 
   /* Keep every release note here; users receive all releases after their last acknowledged version. */
   var notes={
+    "1.71.00":[
+      "بازطراحی سبک رابط کاربری و استانداردسازی آیکون‌های SVG؛ حذف ایموجی‌های رابط کاربری.",
+      "افزودن نام مستعار، جزئیات کالا، مرتب‌سازی، فرم ورود مرحله‌ای و کنترل تعداد یک‌واحدی.",
+      "افزودن گزارش ماهانه، خروجی Excel، صفحه سلامت سیستم، 404 و منوی بیشتر.",
+      "ارتقای نوار پایین با حالت فشرده و پنهان‌شدن هوشمند هنگام اسکرول؛ بدون تغییر در داده‌های انبار."
+    ],
     "1.69.96":[
       "تنظیمات به میانبر دانلود بکاپ کامل و بازیابی بکاپ مجهز شد.",
       "در تنظیمات، تعداد کالاهای فعال، مجموع موجودی، تراکنش‌ها و کالاهای ناموجود نمایش داده می‌شود."
@@ -2939,6 +2962,29 @@ async function showFirstVisitUpdateNotice(){
   };
 }
 
+function mitraDisplayName(){return String(currentProfile&&currentProfile.display_name||"کاربر").trim()||"کاربر";}
+function applyNavDensity(compact){document.body.classList.toggle("nav-compact",!!compact);}
+var MITRA_ICON_PATHS={check:'<path d="m5 12 4 4L19 6"/>',alert:'<path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17h.01"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',home:'<path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/>',chart:'<path d="M4 19V5M4 19h17M7 14l4-4 3 3 6-7"/>',bell:'<path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/>',database:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5"/>',trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M19 13a7 7 0 0 0 0-2l2-1-2-4-2 1a7 7 0 0 0-2-1l-.5-2h-5L9 6a7 7 0 0 0-2 1L5 6 3 10l2 1a7 7 0 0 0 0 2l-2 1 2 4 2-1a7 7 0 0 0 2 1l.5 2h5l.5-2a7 7 0 0 0 2-1l2 1 2-4z"/>',message:'<path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2-5A8.5 8.5 0 1 1 21 11.5Z"/>',shield:'<path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/>',refresh:'<path d="M20 7v5h-5M4 17v-5h5M5 9a7 7 0 0 1 12-2l3 5M4 12l3 5a7 7 0 0 0 12-2"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/>',down:'<path d="M12 4v15M5 12l7 7 7-7"/>',up:'<path d="M12 20V5M5 12l7-7 7 7"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/>',file:'<path d="M6 3h8l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/>',restore:'<path d="M4 8a9 9 0 1 1-1 5M3 3v5h5"/>',grip:'<circle cx="8" cy="6" r="1"/><circle cx="16" cy="6" r="1"/><circle cx="8" cy="12" r="1"/><circle cx="16" cy="12" r="1"/><circle cx="8" cy="18" r="1"/><circle cx="16" cy="18" r="1"/>',sprout:'<path d="M12 21v-9M12 13c-5 0-8-3-8-8 5 0 8 3 8 8ZM12 10c0-5 3-8 8-8 0 5-3 8-8 8Z"/>',leaf:'<path d="M20 4C10 4 4 8 4 15a5 5 0 0 0 5 5c7 0 11-6 11-16Z"/>',flower:'<circle cx="12" cy="12" r="2"/><path d="M12 3c3 0 3 4 0 6-3-2-3-6 0-6ZM21 12c0 3-4 3-6 0 2-3 6-3 6 0ZM12 21c-3 0-3-4 0-6 3 2 3 6 0 6ZM3 12c0-3 4-3 6 0-2 3-6 3-6 0Z"/>',tree:'<path d="M12 22v-6M12 16 6 11h4L7 7h10l-3 4h4z"/>',scroll:'<path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h4"/>',droplet:'<path d="M12 3s7 8 7 12a7 7 0 0 1-14 0c0-4 7-12 7-12Z"/>',flame:'<path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-10-2 3-3 4-3 6-2-1-3-3-3-5-3 3-4 6-4 9a7 7 0 0 0 7 7Z"/>',watermelon:'<path d="M3 17a13 13 0 0 0 18 0L12 5 3 17Z"/>',rose:'<path d="M12 21v-8M12 13c-5 0-7-4-4-7 1 3 3 3 4 1 1 2 3 2 4-1 3 3 1 7-4 7Z"/>',flag:'<path d="M5 21V4m0 1c5-4 9 3 14-1v10c-5 4-9-3-14 1"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',printer:'<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5h20v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/>',edit:'<path d="m4 16-.8 4.8L8 20l12-12a2.8 2.8 0 0 0-4-4L4 16Z"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1.1.9-1.7 1.2-1.7 2.7M12 17h.01"/>'};
+function mitraSvgIcon(name,cls){return '<svg class="'+(cls||"ic")+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(MITRA_ICON_PATHS[name]||MITRA_ICON_PATHS.info)+'</svg>';}
+function mitraIconForLabel(s){s=String(s||"");if(/خانه|داشبورد/.test(s))return "home";if(/موجودی|کالا/.test(s))return "box";if(/ورود/.test(s))return "down";if(/خروج/.test(s))return "up";if(/گزارش|نمودار/.test(s))return "chart";if(/تاریخچه|ساعت/.test(s))return "clock";if(/اعلان|اینباکس/.test(s))return "bell";if(/سطل|حذف|پاک/.test(s))return "trash";if(/بکاپ|پشتیبان|دیتابیس/.test(s))return "database";if(/تصویر|عکس/.test(s))return "image";if(/پشتیبانی/.test(s))return "message";if(/تنظیمات|تم/.test(s))return "settings";if(/جستجو/.test(s))return "search";if(/ویرایش/.test(s))return "edit";if(/بازیابی/.test(s))return "restore";if(/چاپ/.test(s))return "printer";if(/دانلود|نصب|excel|csv/.test(s))return "download";if(/ثبت|افزودن|ادامه/.test(s))return "plus";if(/منو|بیشتر/.test(s))return "menu";if(/بروزرسانی|بررسی دوباره/.test(s))return "refresh";if(/سلامت|امنیت/.test(s))return "shield";return "info";}
+function mitraNormalizeIcons(root){root=root||document;var els=[];if(root.matches&&root.matches("[data-icon]"))els.push(root);if(root.querySelectorAll)els=els.concat(Array.from(root.querySelectorAll("[data-icon]")));els.forEach(function(el){if(el.dataset.iconReady)return;var svg=mitraSvgIcon(el.dataset.icon,"ic");if(el.tagName==="BUTTON"||el.classList.contains("more-action"))el.insertAdjacentHTML("afterbegin",svg);else el.innerHTML=svg;el.dataset.iconReady="1";});var svgs=[];if(root.matches&&root.matches("svg.ic"))svgs.push(root);if(root.querySelectorAll)svgs=svgs.concat(Array.from(root.querySelectorAll("svg.ic")));svgs.forEach(function(svg){if(svg.dataset.iconReady)return;var host=svg.closest("button")||svg.parentElement,label=host&&(host.getAttribute("aria-label")||host.getAttribute("title")||host.textContent)||"",name=mitraIconForLabel(label);svg.innerHTML=MITRA_ICON_PATHS[name]||MITRA_ICON_PATHS.info;svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","1.8");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");svg.setAttribute("aria-hidden","true");svg.dataset.iconReady="1";});}
+function initMitraIconSystem(){mitraNormalizeIcons(document);if(window.mitraIconObserver)return;window.mitraIconObserver=new MutationObserver(function(records){records.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType===1)mitraNormalizeIcons(n);});});});window.mitraIconObserver.observe(document.body,{childList:true,subtree:true});}
+function showDashboardSkeleton(){var grid=document.getElementById("statsGrid");if(!grid||grid.dataset.loaded==="1")return;grid.innerHTML=Array.from({length:6}).map(function(){return '<div class="stat-card glass skeleton-card"><div class="skeleton-line"></div><div class="skeleton-value"></div></div>';}).join("");grid.dataset.loaded="1";}
+function initMitraQuantitySteppers(){["incomingForm","outgoingForm"].forEach(function(id){var f=document.getElementById(id),input=f&&f.querySelector('[name="quantity"]');if(!input||input.dataset.stepperReady)return;var wrap=document.createElement("div"),minus=document.createElement("button"),plus=document.createElement("button");wrap.className="quantity-stepper";minus.type=plus.type="button";minus.className=plus.className="quantity-step-btn";minus.innerHTML=mitraSvgIcon("minus");plus.innerHTML=mitraSvgIcon("plus");minus.setAttribute("aria-label","کاهش تعداد");plus.setAttribute("aria-label","افزایش تعداد");input.parentNode.insertBefore(wrap,input);wrap.appendChild(minus);wrap.appendChild(input);wrap.appendChild(plus);function change(d){input.value=toFa(Math.max(1,(clamp(input.value)||1)+d));input.dispatchEvent(new Event("input",{bubbles:true}));}minus.onclick=function(){change(-1);};plus.onclick=function(){change(1);};input.dataset.stepperReady="1";});}
+function initMitraIncomingSteps(){var f=document.getElementById("incomingForm");if(!f||f.dataset.stepsReady)return;var a=f.querySelector('[data-step-panel="1"]'),b=f.querySelector('[data-step-panel="2"]'),next=document.getElementById("incomingStepNext"),back=document.getElementById("incomingStepBack"),submit=document.getElementById("incomingSubmitBtn"),label=document.querySelector("#incomingStepIndicator strong");if(!a||!b||!next||!back||!submit)return;function set(s){a.hidden=s!==1;b.hidden=s!==2;a.querySelectorAll("input,select,textarea").forEach(function(x){x.disabled=s!==1;});b.querySelectorAll("input,select,textarea").forEach(function(x){x.disabled=s!==2;});next.hidden=s!==1;back.hidden=s!==2;submit.hidden=s!==2;if(label)label.textContent=s===1?"مشخصات کالا":"تعداد و توضیحات";document.querySelectorAll("#incomingStepIndicator .step-dot").forEach(function(x,i){x.classList.toggle("active",i<s);});}next.onclick=function(){var n=f.elements.name,br=f.elements.brand,sz=f.elements.size;if(!n.value.trim()){showFieldError(n,"نام کالا الزامی است.");return;}if(!br.value){showFieldError(br,"برند را انتخاب کنید.");return;}if(!sz.value){showFieldError(sz,"سایز را انتخاب کنید.");return;}if(sz.value==="__custom__"&&(!clamp(f.elements.customWidth.value)||!clamp(f.elements.customLength.value))){toast("عرض و طول سایز سفارشی را وارد کنید.","warn");return;}set(2);f.elements.quantity.focus();};back.onclick=function(){set(1);};f.addEventListener("reset",function(){setTimeout(function(){set(1);},0);});set(1);f.dataset.stepsReady="1";}
+function renderIncomingSizeChips(){var f=document.getElementById("incomingForm"),s=f&&f.elements.size;if(!s)return;var host=document.getElementById("incomingSizeChips");if(!host){host=document.createElement("div");host.id="incomingSizeChips";host.className="size-choice-list";s.parentNode.insertBefore(host,s);}host.innerHTML="";Array.from(s.options).filter(function(o){return o.value;}).forEach(function(o){var b=document.createElement("button");b.type="button";b.className="size-choice"+(o.value===s.value?" active":"");b.textContent=o.textContent;b.onclick=function(){s.value=o.value;s.dispatchEvent(new Event("change",{bubbles:true}));host.querySelectorAll("button").forEach(function(x){x.classList.toggle("active",x===b);});};host.appendChild(b);});s.classList.add("size-select-native");}
+function initMitraNavigation(){var nav=document.querySelector(".bottom-nav");if(!nav||nav.dataset.motionReady)return;nav.dataset.motionReady="1";var last=window.scrollY||0,busy=false;window.addEventListener("scroll",function(){if(busy)return;busy=true;requestAnimationFrame(function(){var y=window.scrollY||0,focus=document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);if(y<60||y<last-4||focus)nav.classList.remove("nav-hidden");else if(y>last+4&&!document.querySelector(".modal-overlay.show"))nav.classList.add("nav-hidden");last=y;busy=false;});},{passive:true});document.addEventListener("click",function(e){var x=e.target.closest(".bn-item,.btn,.quick-btn");if(x&&navigator.vibrate&&!document.body.classList.contains("perf")){try{navigator.vibrate(8);}catch(_){}}},{passive:true});}
+function mitraInitWidgetCollapse(){document.querySelectorAll(".mitra-widget").forEach(function(w){var key=w.dataset.dashboardWidget||"widget";try{if(localStorage.getItem("mitra_widget_collapsed_"+key)==="1")w.classList.add("collapsed");}catch(e){}var head=w.querySelector(".mitra-widget-head");if(!head||head.querySelector(".mitra-widget-collapse"))return;var b=document.createElement("button");b.type="button";b.className="mitra-widget-collapse";b.innerHTML=mitraSvgIcon("minus");head.appendChild(b);b.onclick=function(e){e.stopPropagation();w.classList.toggle("collapsed");try{localStorage.setItem("mitra_widget_collapsed_"+key,w.classList.contains("collapsed")?"1":"0");}catch(e2){}b.innerHTML=mitraSvgIcon(w.classList.contains("collapsed")?"plus":"minus");};});}
+function renderMonthlySummary(all){var el=document.getElementById("reportMonthlySummary");if(!el)return;var p=mitraTehranParts(new Date()),m=p.month===12?1:p.month+1,y=p.month===12?p.year+1:p.year,from=jalaliDateStart(p.year+"/"+p.month+"/1"),to=jalaliDateStart(y+"/"+m+"/1")||Date.now(),rows=(all||[]).filter(function(t){return t.timestamp>=from&&t.timestamp<to;}),inc=0,out=0;rows.forEach(function(t){if(t.type==="incoming")inc+=Number(t.quantity||0);else if(t.type==="outgoing")out+=Number(t.quantity||0);});el.innerHTML='<div class="monthly-head"><div><h2 class="section-title">خلاصه ماه جاری</h2><div class="hint">'+toFa(p.year)+"/"+toFa(p.month)+' · تقویم شمسی</div></div><span class="badge neutral">'+toFa(rows.length)+' عملیات</span></div><div class="monthly-metrics"><div><small>ورود ماه</small><strong>'+toFa(inc)+'</strong></div><div><small>خروج ماه</small><strong>'+toFa(out)+'</strong></div><div><small>خالص تغییر</small><strong>'+toFa(inc-out)+'</strong></div></div>';}
+function exportReportExcel(){var rows=[["تاریخ","زمان","نوع عملیات","نام کالا","برند","سایز","تعداد","مشتری","فاکتور","یادداشت"]];(reportFiltered||[]).forEach(function(t){rows.push([formatJalali(t.timestamp),formatTimeShort(t.timestamp),t.type==="incoming"?"ورود":"خروج",t.productName||"",t.brand||"",t.size||"",Number(t.quantity||0),t.customerName||"",t.invoiceNumber||"",t.notes||""]);});if(rows.length===1){toast("داده‌ای برای خروجی وجود ندارد.","warn");return;}function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}var sheet=rows.map(function(r){return "<Row>"+r.map(function(v){return "<Cell><Data ss:Type='"+(typeof v==="number"?"Number":"String")+"'>"+esc(v)+"</Data></Cell>";}).join("")+"</Row>";}).join("");var xml='<?xml version="1.0" encoding="UTF-8"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="گزارش میترا"><Table>'+sheet+"</Table></Worksheet></Workbook>";var p=mitraTehranParts(new Date());downloadBlob(new Blob([xml],{type:"application/vnd.ms-excel;charset=utf-8"}),"mitra-report-"+p.year+"-"+p.month+".xls");toast("فایل Excel آماده شد.","ok");}
+async function renderHealthCheck(){var root=document.getElementById("healthResults");if(!root)return;root.innerHTML='<div class="skeleton-line"></div><div class="skeleton-line"></div>';var list=[{n:"اتصال اینترنت",ok:navigator.onLine,d:navigator.onLine?"مرورگر آنلاین است":"اینترنت در دسترس نیست"},{n:"نشست کاربری",ok:!!(sb&&currentUser),d:sb&&currentUser?"وارد حساب شده‌اید":"نشست کاربری موجود نیست"}];try{var q=await sb.from("profiles").select("id").eq("id",currentUser.id).maybeSingle();list.push({n:"پایگاه داده",ok:!q.error&&!!q.data,d:q.error?(q.error.message||"خطا"):"خواندن پروفایل موفق بود"});}catch(e){list.push({n:"پایگاه داده",ok:false,d:e.message||"خطا"});}try{var reg=await navigator.serviceWorker.getRegistration();list.push({n:"سرویس‌ورکر",ok:!!reg,d:reg?"ثبت شده":"ثبت نشده"});}catch(e){list.push({n:"سرویس‌ورکر",ok:false,d:"بررسی ناموفق"});}try{var r=await fetch("./version.json?health="+Date.now(),{cache:"no-store"}),v=await r.json();list.push({n:"نسخه منتشرشده",ok:r.ok&&String(v.version)===APP_VERSION,d:"برنامه "+APP_VERSION+" · سرور "+String(v.version||"نامشخص")});}catch(e){list.push({n:"نسخه منتشرشده",ok:false,d:"دریافت نسخه ناموفق بود"});}root.innerHTML=list.map(function(x){return '<div class="health-row"><span class="health-indicator '+(x.ok?"ok":"bad")+'"></span><div><strong>'+escapeHtml(x.n)+'</strong><small>'+escapeHtml(x.d)+'</small></div><b>'+(x.ok?"سالم":"نیازمند بررسی")+'</b></div>';}).join("");}
+function viewProductDetails(id){return dbGet("products",id).then(async function(p){if(!p)return;var all=await dbGetAll("products"),sizes=all.filter(function(x){return x.name===p.name&&x.brand===p.brand;}),tx=await dbGetAll("transactions"),recent=tx.filter(function(t){return t.productId===p.id;}).sort(function(a,b){return b.timestamp-a.timestamp;}).slice(0,5),rows=sizes.map(function(x){return "<tr><td>"+escapeHtml(x.size)+"</td><td>"+toFa(x.quantity||0)+"</td><td>"+statusBadge(statusOf(x))+"</td></tr>";}).join(""),hist=recent.map(function(t){return "<div class='detail-activity-row'><span>"+(t.type==="incoming"?"ورود":"خروج")+"</span><strong>"+toFa(t.quantity)+"</strong><small>"+formatJalali(t.timestamp,true)+"</small></div>";}).join("")||"<div class='hint'>سابقه‌ای ثبت نشده است.</div>";showModal("<div class='modal-head'><h2 class='modal-title'>جزئیات کالا</h2><button class='icon-btn' data-detail-close data-icon='x'></button></div><div class='kv'><div class='item'><div class='k'>نام کالا</div><div class='v'>"+escapeHtml(p.name)+"</div></div><div class='item'><div class='k'>برند</div><div class='v'>"+escapeHtml(p.brand)+"</div></div><div class='item'><div class='k'>سایز</div><div class='v'>"+escapeHtml(p.size)+"</div></div><div class='item'><div class='k'>موجودی</div><div class='v'>"+toFa(p.quantity||0)+"</div></div><div class='item'><div class='k'>حداقل موجودی</div><div class='v'>"+toFa(p.minimumStock||0)+"</div></div><div class='item'><div class='k'>آخرین بروزرسانی</div><div class='v'>"+formatJalali(p.updatedAt||p.createdAt,true)+"</div></div></div><h3 class='section-title'>سایزهای همین مدل</h3><div class='table-wrap'><table class='tbl'><thead><tr><th>سایز</th><th>موجودی</th><th>وضعیت</th></tr></thead><tbody>"+rows+"</tbody></table></div><h3 class='section-title'>آخرین عملیات</h3>"+hist+"<div class='modal-foot'><button class='btn btn-primary' data-detail-edit='"+escapeHtml(p.id)+"'>ویرایش کالا</button><button class='btn btn-ghost' data-detail-close>بستن</button></div>");});}
+document.addEventListener("click",function(e){var d=e.target.closest("[data-product-details]");if(d)viewProductDetails(d.dataset.productDetails);var ed=e.target.closest("[data-detail-edit]");if(ed)editProduct(ed.dataset.detailEdit);if(e.target.closest("[data-detail-close]"))closeModal();});
+on("healthRunBtn","click",renderHealthCheck);on("excelBtn","click",exportReportExcel);
+on("saveProfileNickname","click",async function(){var input=document.getElementById("profileNickname"),name=String(input&&input.value||"").trim();if(!name){toast("نام نمایشی را وارد کنید.","warn");return;}if(name.length>40){toast("نام نمایشی حداکثر ۴۰ نویسه باشد.","warn");return;}var b=this;b.disabled=true;try{var r=await sb.from("profiles").update({display_name:name,updated_at:new Date().toISOString()}).eq("id",currentUser.id).select("id,display_name").maybeSingle();if(r.error)throw r.error;if(!r.data)throw new Error("پروفایل برای بروزرسانی پیدا نشد.");currentProfile=Object.assign({},currentProfile,r.data);var label=document.getElementById("currentUserLabel");if(label)label.textContent=mitraDisplayName();var greet=document.getElementById("mitraGreeting");if(greet)greet.textContent=greet.textContent.replace(/،.*$/,"، "+mitraDisplayName());toast("نام نمایشی ذخیره شد.","ok");}catch(e){console.error("Nickname:",e);toast("ذخیره نام نمایشی ناموفق بود: "+(e.message||"خطا"),"err");}finally{b.disabled=false;}});
+on("navCompactToggle","change",async function(){applyNavDensity(this.checked);try{await setSetting("nav_compact",this.checked);}catch(e){toast("ذخیره تنظیم نوار پایین ناموفق بود.","err");}});
+
+initMitraIconSystem();initMitraQuantitySteppers();initMitraIncomingSteps();initMitraNavigation();mitraInitWidgetCollapse();document.body.classList.add('nav-ready');
 /* INIT */
 openDB().then(async function(){
   await initPerf(); renderView(currentView); initCardTilt(); mitraInitExperience(); renderOutgoingSelect(); await updateInboxBadge();
@@ -2955,7 +3001,7 @@ openDB().then(async function(){
 
 
 <div id="mitraPrivacyCurtain" role="dialog" aria-modal="true" aria-labelledby="mitraPrivacyTitle">
-  <div><div class="mitra-lock-mark" aria-hidden="true">✧</div><h2 id="mitraPrivacyTitle" style="margin:0 0 8px;font-size:24px">میترا در حالت استراحت</h2><p style="color:#c9c3d6;margin:0 0 22px">برای حفظ حریم خصوصی، محتوای صفحه موقتاً پوشانده شده است.</p><button class="btn btn-primary" id="mitraPrivacyResume" type="button">بازگشت به میترا</button><div style="margin-top:12px;font-size:11px;color:#8a829c">این پرده حریم خصوصی است و جایگزین احراز هویت حساب نیست.</div></div>
+  <div><div class="mitra-lock-mark" aria-hidden="true" data-icon="shield"></div><h2 id="mitraPrivacyTitle" style="margin:0 0 8px;font-size:24px">میترا در حالت استراحت</h2><p style="color:#c9c3d6;margin:0 0 22px">برای حفظ حریم خصوصی، محتوای صفحه موقتاً پوشانده شده است.</p><button class="btn btn-primary" id="mitraPrivacyResume" type="button">بازگشت به میترا</button><div style="margin-top:12px;font-size:11px;color:#8a829c">این پرده حریم خصوصی است و جایگزین احراز هویت حساب نیست.</div></div>
 </div>
 <div id="updateWelcomeModal" style="display:none;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;padding:18px;background:rgba(5,2,12,.72);backdrop-filter:blur(8px)">
   <div role="dialog" aria-modal="true" aria-labelledby="updateWelcomeTitle" style="width:min(100%,520px);max-height:88vh;overflow-y:auto;padding:24px 20px;text-align:center;border-radius:24px;border:1px solid rgba(214,183,124,.45);background:linear-gradient(145deg,#211633,#100b1b);box-shadow:0 20px 70px rgba(0,0,0,.45)">
