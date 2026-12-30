@@ -2973,7 +2973,7 @@ async function showFirstVisitUpdateNotice(){
       catch(error){console.warn("Update notice progress save:",error);localStorage.setItem(progressKey,APP_BUILD);}
       modal.style.display="none";
     }catch(error){
-      localStorage.setItem(progressKey,APP_VERSION);
+      localStorage.setItem(progressKey,APP_BUILD);
       modal.style.display="none";
       close.disabled=false;
       console.warn("Update notice acknowledgement fallback:",error);
